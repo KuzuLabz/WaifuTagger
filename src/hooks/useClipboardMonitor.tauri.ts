@@ -1,55 +1,90 @@
 import { useEffect } from "react";
-import { readImage } from "@tauri-apps/plugin-clipboard-manager";
-import { type as osType } from "@tauri-apps/plugin-os";
 import { ImageController } from "../utils/selector";
 import { useSettingsStore } from "../store/settings";
 import { useImageStore } from "../store/image";
-import { getCurrentPlatform } from "../utils/platform";
+import { startWatch, onClipboardChange, stopWatch, FileItem, ReadImage } from 'tauri-plugin-clipboard-next-api';
+import { getLocalImage, getRemoteImage } from "../utils/commands";
 import { getHash } from "../utils/hash";
 
-const POLL_INTERVAL_MS = 3000;
-
-let isChecking = false;
-
-const checkClipboard = async () => {
-    if (isChecking) {
-        return;
-    }
-    isChecking = true;
-    try {
-        const image = await readImage();
-        if (!image) {
-            return;
+const handle_html = async (html: string) => {
+    if (html.startsWith("<img")) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const url = doc.querySelector('img')?.getAttribute('src');
+        const currentHash = useImageStore.getState().currentHash;
+        
+        if (url) {
+            try {
+                const arrayBuffer = await getRemoteImage(url);
+                const hash = await getHash(arrayBuffer);
+                if (currentHash === hash) { return }
+                await ImageController.fromUrl(url);
+            } catch (e) {
+                console.warn(e);
+            }
         }
-        const rgbaBytes = await image.rgba();
-        const buffer = rgbaBytes.buffer.slice(
-            rgbaBytes.byteOffset,
-            rgbaBytes.byteOffset + rgbaBytes.byteLength
-        );
-        const hash = await getHash(buffer);
-        const { clipboardHash, setClipboardHash } = useImageStore.getState();
-        if (!hash || hash === clipboardHash) {
-            return;
-        }
-        setClipboardHash(hash);
-        await ImageController.fromPaste();
-    } catch (e) {
-        console.warn(e);
-    } finally {
-        isChecking = false;
     }
 };
 
+const handle_files = async (file: FileItem) => {
+    if (file.mime.includes('image')) {
+        const currentHash = useImageStore.getState().currentHash;
+        const img = await getLocalImage(file.path.replace("file://", ""));
+        const hash = await getHash(img);
+        if (currentHash === hash) { return }
+        await ImageController.fromDrop(file.path);
+    }
+};
+
+const handleImage = async (image: ReadImage) => {
+    const currentHash = useImageStore.getState().currentHash;
+    const img = await getLocalImage(image.path);
+    const hash = await getHash(img);
+
+    if (currentHash === hash) { return }
+
+    await ImageController.fromDrop(image.path);
+};
+
 export const useClipboardMonitor = () => {
-    const clipboardMonitor = useSettingsStore(state => state.clipboardMonitor);
+    const isEnabled = useSettingsStore(state => state.clipboardMonitor);
 
     useEffect(() => {
-        if (getCurrentPlatform() !== 'desktop' || osType() === 'linux' || !clipboardMonitor) {
-            return;
+        if (!isEnabled) return;
+
+        let isCancelled = false;
+        let unlisten: (() => void) | undefined;
+        
+        const setupWatcher = async () => {
+            await startWatch();
+
+            const stopListening = await onClipboardChange(async (clipboard) => {
+                if (!isCancelled && clipboard.image) {
+                    await handleImage(clipboard.image.value);
+                    return;
+                }
+                if (!isCancelled && clipboard.files) {
+                    await handle_files(clipboard.files.value.files[0]);
+                    return;
+                }
+                if (!isCancelled && clipboard.html) {
+                    await handle_html(clipboard.html.value);
+                    return;
+                }
+            });
+
+            if (isCancelled) {
+                stopListening();
+            } else {
+                unlisten = stopListening;
+            }
         }
 
-        const interval = setInterval(checkClipboard, POLL_INTERVAL_MS);
-        checkClipboard();
-        return () => clearInterval(interval);
-    }, [clipboardMonitor]);
+        setupWatcher();
+
+        return () => {
+            isCancelled = true;
+            unlisten?.();
+            void stopWatch();
+        };
+    },[isEnabled]);
 };

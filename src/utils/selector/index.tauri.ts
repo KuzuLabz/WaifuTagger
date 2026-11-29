@@ -5,19 +5,10 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { useSettingsStore } from "../../store/settings";
 import { SelectedImage, useImageStore } from "../../store/image";
 import { t } from "@lingui/core/macro";
-import { readImage, readText } from '@tauri-apps/plugin-clipboard-manager';
 import { sendToast } from "../toast";
-import { getRemoteImage as getRemoteImageTauri } from '../commands'
+import { getLocalImage, getRemoteImage as getRemoteImageTauri } from '../commands'
+import { readImage, readText } from "tauri-plugin-clipboard-next-api";
 import { getHash } from "../hash";
-
-const getLocalImage = (path: string) => {
-    try {
-        return invoke<ArrayBuffer>('get_local_image', {path: decodeURIComponent(path)});
-    } catch (e) {
-        console.warn(e);
-        sendToast({title: e})
-    }
-};
 
 const getRemoteImage = async (url: string) => {
     try {
@@ -26,30 +17,13 @@ const getRemoteImage = async (url: string) => {
     } catch (error) {
         console.warn(error);
     }
-    
 };
 
 const getClipboardImage = async (): Promise<SelectedImage | null> => {
     try {
         const image = await readImage();
         if (image) {
-            const size = await image.size();
-            const rgbaBytes = await image.rgba();
-            const canvas = new OffscreenCanvas(size.width, size.height);
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return null;
-
-            const clampedArray = new Uint8ClampedArray(
-                rgbaBytes.buffer,
-                rgbaBytes.byteOffset,
-                rgbaBytes.byteLength
-            );
-
-            ctx.putImageData(new ImageData(clampedArray, size.width, size.height), 0, 0);
-            const blob = await canvas.convertToBlob({ type: 'image/png' });
-            const uri = URL.createObjectURL(blob);
-            const hash = await getHash(await blob.arrayBuffer());
-            return { uri, hash, ...size };
+            return await getImageFromLocalPath(image.path);
         }
     } catch (e) {
         console.warn(e);
@@ -60,7 +34,7 @@ const getClipboardImage = async (): Promise<SelectedImage | null> => {
 const getClipboardUrl = async (): Promise<string | null> => {
     try {
         const url = await readText();
-        if (url) {
+        if (url.startsWith("http")) {
             return url
         } else {
             return null;
@@ -83,7 +57,7 @@ const getSelectedImageData = async (arrayBuffer: ArrayBuffer, fileName?: string)
 
 const getImageFromLocalPath = async (path: string): Promise<SelectedImage> => {
     try {
-        const imageBuffer = await getLocalImage(path);
+        const imageBuffer = await getLocalImage(path.replace("file://", ""));
         const fileName = path.split('/').at(-1);
         return await getSelectedImageData(imageBuffer, fileName);
     } catch (e) {
@@ -122,7 +96,7 @@ export const ImageController: ImageControllerType = {
     },
     fromDrop: async (filePath) => {
         try {
-            if (!filePath) {
+            if (!filePath || filePath.startsWith("http")) {
                 return;
             }
             sendToast({title: t`Processing image...`, preset: 'none', duration: 2});
@@ -146,14 +120,9 @@ export const ImageController: ImageControllerType = {
             }
 
             if (url) {
-                if (url.startsWith('file:')) {
-                    const data = await getImageFromLocalPath(url.trim());
-                    useImageStore.getState().setSelectedImage(data, url);
-                } else {
-                    const img = await getRemoteImage(url);
-                    const data = await getSelectedImageData(img, url.split('/').at(-1) ?? 'temp');
-                    useImageStore.getState().setSelectedImage(data, url);
-                }
+                const img = await getRemoteImage(url);
+                const data = await getSelectedImageData(img, url.split('/').at(-1) ?? 'temp');
+                useImageStore.getState().setSelectedImage(data, url);
                 return url;
             }
 
