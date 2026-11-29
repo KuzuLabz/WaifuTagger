@@ -113,6 +113,11 @@ export const getRemoteImage = async (url: string) => {
     return await invoke<ArrayBuffer>('get_remote_image', {url});
 };
 
+// Local Image
+export const getLocalImage = async (path: string) => {
+    return invoke<ArrayBuffer>('get_local_image', {path: decodeURIComponent(path)});
+};
+
 // Memory
 interface TauriMemoryInfo {
     total_ram: number; 
