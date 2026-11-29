@@ -2,7 +2,6 @@ import * as Clipboard from 'expo-clipboard';
 import * as WebBrowser from 'expo-web-browser';
 import { Linking, Platform, Share } from 'react-native';
 import { share, canShare } from "@vnidrop/tauri-plugin-share";
-import { readText, writeText } from '@tauri-apps/plugin-clipboard-manager';
 import { getCurrentPlatform } from './platform';
 import { t } from '@lingui/core/macro';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
@@ -13,6 +12,7 @@ import * as tauriPath from '@tauri-apps/api/path';
 import { ModelKey, SupportedModels, VariantType } from '../types';
 import { MODEL_CATALOG } from '../constants';
 import { filesize } from 'filesize';
+import { readText, writeText } from 'tauri-plugin-clipboard-next-api';
 
 const openUrlWindow = (url: string, title?: string) => {
     if (useSettingsStore.getState().extBrowser) {
