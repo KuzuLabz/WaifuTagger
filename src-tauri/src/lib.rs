@@ -480,11 +480,11 @@ pub fn run() {
         .plugin(tauri_plugin_persisted_scope::init())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_vnidrop_share::init())
+        .plugin(tauri_plugin_clipboard_next::init())
         .plugin(tauri_plugin_prevent_default::debug())
         .manage(onnx::AppState {
             session: Mutex::new(None).into(),

@@ -1,12 +1,13 @@
 use image::DynamicImage;
 use ndarray::Array4;
+use ort::environment::Environment;
 use ort::ep::{self, ExecutionProvider};
 use ort::{
     session::{builder::GraphOptimizationLevel, Session},
     value::Tensor,
 };
 use serde::Serialize;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 use tauri::{ipc::Response, AppHandle, Emitter, State};
 
 // #[path = "./process.rs"]
@@ -25,6 +26,19 @@ pub struct AppState {
 pub struct ModelStatusPayload {
     pub is_loading: bool,
     pub is_loaded: bool,
+}
+
+static ORT_ENV: OnceLock<Result<Arc<Environment>, String>> = OnceLock::new();
+
+fn get_ort_env() -> Result<Arc<Environment>, String> {
+    ORT_ENV
+        .get_or_init(|| {
+            ort::init()
+                .build()
+                .map(Arc::new)
+                .map_err(|e| e.to_string())
+        })
+        .clone()
 }
 
 fn process_image_tensor(image_bytes: Vec<u8>) -> Result<Tensor<u8>, String> {
@@ -54,6 +68,7 @@ pub async fn load_model(
     path: String,
     prefer_gpu: bool,
 ) -> Result<String, String> {
+    let env = get_ort_env()?;
     let old_session = {
         let mut guard = state.session.lock().map_err(|e| e.to_string())?;
         if let Some(ref current_model) = *guard {
@@ -93,7 +108,7 @@ pub async fn load_model(
             std::thread::sleep(std::time::Duration::from_millis(100));
         }
 
-        let mut builder = Session::builder()?;
+        let mut builder = Session::builder(&*env)?;
         let mut attempted_provider = "CPU".to_string();
 
         if prefer_gpu {

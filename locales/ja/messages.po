@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/models.tsx:291
+#: src/app/models.tsx:305
 msgid "{recVariant} is recommended for your device."
 msgstr "{recVariant} はお使いのデバイスに推奨されています。"
 
@@ -21,7 +21,7 @@ msgstr "{recVariant} はお使いのデバイスに推奨されています。"
 msgid "{tagLength} Tags"
 msgstr "{tagLength} 個のタグ"
 
-#: src/components/content/settings.tsx:280
+#: src/components/content/settings.tsx:286
 msgid "About"
 msgstr "アプリについて"
 
@@ -34,25 +34,29 @@ msgstr "アプリのアップデート"
 msgid "Artist"
 msgstr "絵師"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:251
+msgid "Auto copy tags"
+msgstr "タグを自動コピー"
+
+#: src/components/content/settings.tsx:250
 msgid "Auto inference"
 msgstr "自動推論"
 
-#: src/app/(dialogs)/config.tsx:110
+#: src/app/(dialogs)/config.tsx:109
 #: src/components/common/alert.android.tsx:38
 msgid "Cancel"
 msgstr "キャンセル"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:241
+#: src/components/content/settings.tsx:243
 msgid "Categories"
 msgstr "カテゴリ"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:242
 msgid "Change model"
 msgstr "モデルを変更"
 
-#: src/app/models.tsx:261
+#: src/app/models.tsx:275
 msgid "Change model directory"
 msgstr "モデルディレクトリを変更"
 
@@ -60,7 +64,7 @@ msgstr "モデルディレクトリを変更"
 msgid "Character"
 msgstr "キャラクター"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:257
 msgid "Check for updates on startup"
 msgstr "起動時に更新を確認"
 
@@ -72,7 +76,7 @@ msgstr "閉じる"
 msgid "Content"
 msgstr "コンテンツ"
 
-#: src/components/content/settings.tsx:269
+#: src/components/content/settings.tsx:275
 msgid "Contrast"
 msgstr "コントラスト"
 
@@ -96,7 +100,7 @@ msgstr "元ネタ・作品名"
 msgid "Created by KuzuLabz ❤️"
 msgstr "作成者: KuzuLabz ❤️"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:263
 msgid "Dark mode"
 msgstr "ダークモード"
 
@@ -104,7 +108,7 @@ msgstr "ダークモード"
 msgid "Default"
 msgstr "デフォルト"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Deselect"
 msgstr "選択解除"
 
@@ -114,15 +118,15 @@ msgstr "選択解除"
 msgid "Done"
 msgstr "完了"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Download"
 msgstr "ダウンロード"
 
-#: src/utils/selector/index.tauri.ts:115
+#: src/utils/selector/index.tauri.ts:119
 msgid "Error loading URL"
 msgstr "URLの読み込みエラー"
 
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:245
 msgid "Execution Provider"
 msgstr "実行プロバイダー"
 
@@ -130,7 +134,7 @@ msgstr "実行プロバイダー"
 msgid "Expressive"
 msgstr "エクスプレッシブ"
 
-#: src/components/content/settings.tsx:258
+#: src/components/content/settings.tsx:264
 msgid "Expressive palette"
 msgstr "表現豊かなパレット"
 
@@ -164,7 +168,7 @@ msgstr "フィデリティ"
 msgid "Fruit Salad"
 msgstr "フルーツサラダ"
 
-#: src/components/content/settings.tsx:246
+#: src/components/content/settings.tsx:248
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "一般"
@@ -211,8 +215,8 @@ msgid "Max General Tags"
 msgstr "一般タグの最大数"
 
 #: src/app/(dialogs)/config.native.tsx:76
-#: src/app/(dialogs)/config.tsx:67
-#: src/app/(dialogs)/config.tsx:120
+#: src/app/(dialogs)/config.tsx:66
+#: src/app/(dialogs)/config.tsx:119
 msgid "Max tags"
 msgstr "最大タグ数"
 
@@ -229,8 +233,8 @@ msgid "Meta"
 msgstr "メタ"
 
 #: src/app/(dialogs)/config.native.tsx:88
-#: src/app/(dialogs)/config.tsx:79
-#: src/app/(dialogs)/config.tsx:131
+#: src/app/(dialogs)/config.tsx:78
+#: src/app/(dialogs)/config.tsx:130
 msgid "Minimum thresholds"
 msgstr "最小しきい値"
 
@@ -246,7 +250,7 @@ msgstr "モデル"
 msgid "Model is too large for this device."
 msgstr "モデルがこのデバイスに対して大きすぎます。"
 
-#: src/app/models.tsx:249
+#: src/app/models.tsx:263
 msgid "Model Manager"
 msgstr "モデルマネージャー"
 
@@ -257,14 +261,18 @@ msgstr "モデルが見つかりません！"
 
 #: src/app/(dialogs)/config.native.tsx:59
 #: src/app/(dialogs)/config.native.tsx:112
-#: src/app/(dialogs)/config.tsx:51
-#: src/app/(dialogs)/config.tsx:102
+#: src/app/(dialogs)/config.tsx:50
+#: src/app/(dialogs)/config.tsx:101
 msgid "Model Settings"
 msgstr "モデル設定"
 
-#: src/components/content/settings.tsx:238
+#: src/components/content/settings.tsx:240
 msgid "Models"
 msgstr "モデル"
+
+#: src/components/content/settings.tsx:253
+msgid "Monitor clipboard for images"
+msgstr "クリップボードの画像変更を監視"
 
 #: src/hooks/translations/useThemeVariantNames.ts:12
 msgid "Monochrome"
@@ -282,12 +290,12 @@ msgstr "結果がありません"
 msgid "No update available"
 msgstr "利用可能なアップデートはありません"
 
-#: src/app/models.tsx:272
+#: src/app/models.tsx:286
 msgid "Open model directory"
 msgstr "モデルディレクトリを開く"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:284
+#: src/components/content/settings.tsx:290
 msgid "Open source licenses"
 msgstr "オープンソースライセンス"
 
@@ -295,19 +303,19 @@ msgstr "オープンソースライセンス"
 msgid "Paste"
 msgstr "貼り付け"
 
-#: src/components/imageSelector.tsx:86
+#: src/components/imageSelector.tsx:87
 msgid "Paste Image from Clipboard"
 msgstr "クリップボードから画像を貼り付ける"
 
-#: src/app/models.tsx:256
+#: src/app/models.tsx:270
 msgid "Please download and select a model to get started!"
 msgstr "開始するにはモデルをダウンロードして選択してください！"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:244
 msgid "Prefer GPU"
 msgstr "GPUを優先"
 
-#: src/components/content/settings.tsx:285
+#: src/components/content/settings.tsx:291
 msgid "Privacy policy"
 msgstr "プライバシーポリシー"
 
@@ -315,7 +323,7 @@ msgstr "プライバシーポリシー"
 msgid "Probability"
 msgstr "確率"
 
-#: src/utils/selector/index.tauri.ts:124
+#: src/utils/selector/index.tauri.ts:128
 msgid "Processing image..."
 msgstr "画像を処理中..."
 
@@ -335,7 +343,7 @@ msgstr "RAM - アプリ使用量"
 msgid "Rank"
 msgstr "ランク"
 
-#: src/components/content/settings.tsx:249
+#: src/components/content/settings.tsx:255
 msgid "Rank mode"
 msgstr "ランクモード"
 
@@ -349,12 +357,12 @@ msgstr "低"
 
 #: src/app/(dialogs)/config.native.tsx:70
 #: src/app/(dialogs)/config.native.tsx:134
-#: src/app/(dialogs)/config.tsx:62
-#: src/app/(dialogs)/config.tsx:105
+#: src/app/(dialogs)/config.tsx:61
+#: src/app/(dialogs)/config.tsx:104
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:89
+#: src/components/header.tsx:77
 msgid "Reset"
 msgstr "リセット"
 
@@ -362,18 +370,18 @@ msgstr "リセット"
 msgid "Reset progress?"
 msgstr "進捗をリセットしますか？"
 
-#: src/app/(app)/index.tsx:125
+#: src/app/(app)/index.tsx:147
 msgid "Run Inference"
 msgstr "推論を実行"
 
 #: src/app/(dialogs)/config.native.tsx:65
 #: src/app/(dialogs)/config.native.tsx:133
-#: src/app/(dialogs)/config.tsx:57
-#: src/app/(dialogs)/config.tsx:114
+#: src/app/(dialogs)/config.tsx:56
+#: src/app/(dialogs)/config.tsx:113
 msgid "Save"
 msgstr "保存"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Select"
 msgstr "選択"
 
@@ -410,7 +418,7 @@ msgstr "スペース"
 msgid "Statistics"
 msgstr "統計"
 
-#: src/app/models.tsx:277
+#: src/app/models.tsx:291
 msgid "Storage"
 msgstr "ストレージ"
 
@@ -426,11 +434,11 @@ msgstr "タグ数"
 msgid "Text"
 msgstr "テキスト"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:261
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/components/content/settings.tsx:260
+#: src/components/content/settings.tsx:266
 msgid "Theme mode"
 msgstr "テーマモード"
 
@@ -454,7 +462,7 @@ msgstr "トラッカー"
 msgid "Underscore"
 msgstr "アンダースコア"
 
-#: src/app/models.tsx:281
+#: src/app/models.tsx:295
 msgid "Unknown"
 msgstr "不明"
 
@@ -463,15 +471,15 @@ msgstr "不明"
 msgid "Update"
 msgstr "アップデート"
 
-#: src/components/content/settings.tsx:283
+#: src/components/content/settings.tsx:289
 msgid "Update history"
 msgstr "更新履歴"
 
-#: src/components/imageSelector.tsx:82
+#: src/components/imageSelector.tsx:83
 msgid "Upload Image"
 msgstr "画像をアップロード"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:256
 msgid "Use external browser"
 msgstr "外部ブラウザを使用"
 

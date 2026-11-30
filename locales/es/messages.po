@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/models.tsx:291
+#: src/app/models.tsx:305
 msgid "{recVariant} is recommended for your device."
 msgstr "Se recomienda {recVariant} para tu dispositivo."
 
@@ -21,7 +21,7 @@ msgstr "Se recomienda {recVariant} para tu dispositivo."
 msgid "{tagLength} Tags"
 msgstr "{tagLength} etiquetas"
 
-#: src/components/content/settings.tsx:280
+#: src/components/content/settings.tsx:286
 msgid "About"
 msgstr "Acerca de"
 
@@ -34,25 +34,29 @@ msgstr "Actualización de la aplicación"
 msgid "Artist"
 msgstr "Artista"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:251
+msgid "Auto copy tags"
+msgstr "Copiar etiquetas automáticamente"
+
+#: src/components/content/settings.tsx:250
 msgid "Auto inference"
 msgstr "Inferencia automática"
 
-#: src/app/(dialogs)/config.tsx:110
+#: src/app/(dialogs)/config.tsx:109
 #: src/components/common/alert.android.tsx:38
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:241
+#: src/components/content/settings.tsx:243
 msgid "Categories"
 msgstr "Categorías"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:242
 msgid "Change model"
 msgstr "Cambiar modelo"
 
-#: src/app/models.tsx:261
+#: src/app/models.tsx:275
 msgid "Change model directory"
 msgstr "Cambiar directorio de modelos"
 
@@ -60,7 +64,7 @@ msgstr "Cambiar directorio de modelos"
 msgid "Character"
 msgstr "Personaje"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:257
 msgid "Check for updates on startup"
 msgstr "Buscar actualizaciones al iniciar"
 
@@ -72,7 +76,7 @@ msgstr "Cerrar"
 msgid "Content"
 msgstr "Contenido"
 
-#: src/components/content/settings.tsx:269
+#: src/components/content/settings.tsx:275
 msgid "Contrast"
 msgstr "Contraste"
 
@@ -96,7 +100,7 @@ msgstr "Derechos de autor"
 msgid "Created by KuzuLabz ❤️"
 msgstr "Creado por KuzuLabz ❤️"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:263
 msgid "Dark mode"
 msgstr "Modo oscuro"
 
@@ -104,7 +108,7 @@ msgstr "Modo oscuro"
 msgid "Default"
 msgstr "Predeterminado"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Deselect"
 msgstr "Deseleccionar"
 
@@ -114,15 +118,15 @@ msgstr "Deseleccionar"
 msgid "Done"
 msgstr "Listo"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Download"
 msgstr "Descargar"
 
-#: src/utils/selector/index.tauri.ts:115
+#: src/utils/selector/index.tauri.ts:119
 msgid "Error loading URL"
 msgstr "Error al cargar la URL"
 
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:245
 msgid "Execution Provider"
 msgstr "Proveedor de ejecución"
 
@@ -130,7 +134,7 @@ msgstr "Proveedor de ejecución"
 msgid "Expressive"
 msgstr "Expresivo"
 
-#: src/components/content/settings.tsx:258
+#: src/components/content/settings.tsx:264
 msgid "Expressive palette"
 msgstr "Paleta expresiva"
 
@@ -164,7 +168,7 @@ msgstr "Fidelidad"
 msgid "Fruit Salad"
 msgstr "Ensalada de frutas"
 
-#: src/components/content/settings.tsx:246
+#: src/components/content/settings.tsx:248
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "General"
@@ -211,8 +215,8 @@ msgid "Max General Tags"
 msgstr "Etiquetas generales máximas"
 
 #: src/app/(dialogs)/config.native.tsx:76
-#: src/app/(dialogs)/config.tsx:67
-#: src/app/(dialogs)/config.tsx:120
+#: src/app/(dialogs)/config.tsx:66
+#: src/app/(dialogs)/config.tsx:119
 msgid "Max tags"
 msgstr "Etiquetas máximas"
 
@@ -229,8 +233,8 @@ msgid "Meta"
 msgstr "Meta"
 
 #: src/app/(dialogs)/config.native.tsx:88
-#: src/app/(dialogs)/config.tsx:79
-#: src/app/(dialogs)/config.tsx:131
+#: src/app/(dialogs)/config.tsx:78
+#: src/app/(dialogs)/config.tsx:130
 msgid "Minimum thresholds"
 msgstr "Umbrales mínimos"
 
@@ -246,7 +250,7 @@ msgstr "Modelo"
 msgid "Model is too large for this device."
 msgstr "El modelo es demasiado grande para este dispositivo."
 
-#: src/app/models.tsx:249
+#: src/app/models.tsx:263
 msgid "Model Manager"
 msgstr "Gestor de modelos"
 
@@ -257,14 +261,18 @@ msgstr "¡Modelo no encontrado!"
 
 #: src/app/(dialogs)/config.native.tsx:59
 #: src/app/(dialogs)/config.native.tsx:112
-#: src/app/(dialogs)/config.tsx:51
-#: src/app/(dialogs)/config.tsx:102
+#: src/app/(dialogs)/config.tsx:50
+#: src/app/(dialogs)/config.tsx:101
 msgid "Model Settings"
 msgstr "Configuración del modelo"
 
-#: src/components/content/settings.tsx:238
+#: src/components/content/settings.tsx:240
 msgid "Models"
 msgstr "Modelos"
+
+#: src/components/content/settings.tsx:253
+msgid "Monitor clipboard for images"
+msgstr "Supervisar el portapapeles en busca de imágenes"
 
 #: src/hooks/translations/useThemeVariantNames.ts:12
 msgid "Monochrome"
@@ -282,12 +290,12 @@ msgstr "Sin resultados"
 msgid "No update available"
 msgstr "No hay actualizaciones disponibles"
 
-#: src/app/models.tsx:272
+#: src/app/models.tsx:286
 msgid "Open model directory"
 msgstr "Abrir directorio de modelos"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:284
+#: src/components/content/settings.tsx:290
 msgid "Open source licenses"
 msgstr "Licencias de código abierto"
 
@@ -295,19 +303,19 @@ msgstr "Licencias de código abierto"
 msgid "Paste"
 msgstr "Pegar"
 
-#: src/components/imageSelector.tsx:86
+#: src/components/imageSelector.tsx:87
 msgid "Paste Image from Clipboard"
 msgstr "Insertar una imagen desde el portapapeles"
 
-#: src/app/models.tsx:256
+#: src/app/models.tsx:270
 msgid "Please download and select a model to get started!"
 msgstr "¡Descarga y selecciona un modelo para comenzar!"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:244
 msgid "Prefer GPU"
 msgstr "Preferir GPU"
 
-#: src/components/content/settings.tsx:285
+#: src/components/content/settings.tsx:291
 msgid "Privacy policy"
 msgstr "Política de privacidad"
 
@@ -315,7 +323,7 @@ msgstr "Política de privacidad"
 msgid "Probability"
 msgstr "Probabilidad"
 
-#: src/utils/selector/index.tauri.ts:124
+#: src/utils/selector/index.tauri.ts:128
 msgid "Processing image..."
 msgstr "Procesando imagen..."
 
@@ -335,7 +343,7 @@ msgstr "RAM - Uso de la aplicación"
 msgid "Rank"
 msgstr "Rango"
 
-#: src/components/content/settings.tsx:249
+#: src/components/content/settings.tsx:255
 msgid "Rank mode"
 msgstr "Modo de clasificación"
 
@@ -349,12 +357,12 @@ msgstr "Reducido"
 
 #: src/app/(dialogs)/config.native.tsx:70
 #: src/app/(dialogs)/config.native.tsx:134
-#: src/app/(dialogs)/config.tsx:62
-#: src/app/(dialogs)/config.tsx:105
+#: src/app/(dialogs)/config.tsx:61
+#: src/app/(dialogs)/config.tsx:104
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:89
+#: src/components/header.tsx:77
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -362,18 +370,18 @@ msgstr "Restablecer"
 msgid "Reset progress?"
 msgstr "¿Restablecer progreso?"
 
-#: src/app/(app)/index.tsx:125
+#: src/app/(app)/index.tsx:147
 msgid "Run Inference"
 msgstr "Ejecutar inferencia"
 
 #: src/app/(dialogs)/config.native.tsx:65
 #: src/app/(dialogs)/config.native.tsx:133
-#: src/app/(dialogs)/config.tsx:57
-#: src/app/(dialogs)/config.tsx:114
+#: src/app/(dialogs)/config.tsx:56
+#: src/app/(dialogs)/config.tsx:113
 msgid "Save"
 msgstr "Guardar"
 
-#: src/app/models.tsx:191
+#: src/app/models.tsx:203
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -410,7 +418,7 @@ msgstr "Espacio"
 msgid "Statistics"
 msgstr "Estadísticas"
 
-#: src/app/models.tsx:277
+#: src/app/models.tsx:291
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -426,11 +434,11 @@ msgstr "Cantidad de etiquetas"
 msgid "Text"
 msgstr "Texto"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:261
 msgid "Theme"
 msgstr "Tema"
 
-#: src/components/content/settings.tsx:260
+#: src/components/content/settings.tsx:266
 msgid "Theme mode"
 msgstr "Modo del tema"
 
@@ -454,7 +462,7 @@ msgstr "Rastreadores"
 msgid "Underscore"
 msgstr "Guion bajo"
 
-#: src/app/models.tsx:281
+#: src/app/models.tsx:295
 msgid "Unknown"
 msgstr "Desconocido"
 
@@ -463,15 +471,15 @@ msgstr "Desconocido"
 msgid "Update"
 msgstr "Actualizar"
 
-#: src/components/content/settings.tsx:283
+#: src/components/content/settings.tsx:289
 msgid "Update history"
 msgstr "Historial de actualizaciones"
 
-#: src/components/imageSelector.tsx:82
+#: src/components/imageSelector.tsx:83
 msgid "Upload Image"
 msgstr "Subir imagen"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:256
 msgid "Use external browser"
 msgstr "Usar navegador externo"
 
