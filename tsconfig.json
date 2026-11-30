@@ -3,4 +3,8 @@
 	"compilerOptions": {
 		"strict": false
 	},
+    "exclude": [
+        "./node_modules",
+        "./src-tauri"
+    ]
 }
