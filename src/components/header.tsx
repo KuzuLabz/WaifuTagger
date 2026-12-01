@@ -29,7 +29,7 @@ export const RootHeader = () => {
                                     source={require('../../assets/adaptive-icon.png')}
                                     style={{ height: 38, aspectRatio: 1 }}
                                 />
-                                <Text variant="titleLarge" selectable={false}>
+                                <Text variant="titleLarge" selectable={false} style={{fontWeight: "800"}}>
                                     {Constants.expoConfig?.name}
                                 </Text>
                             </View>

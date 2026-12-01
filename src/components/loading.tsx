@@ -1,10 +1,10 @@
 import { Text } from 'react-native-paper';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTheme } from '../providers/theme';
-import { Platform, View } from 'react-native';
-import { CircularProgress } from './common/progressBar';
+import { View } from 'react-native';
 import { useModelsStore } from '../store/models';
 import { MODEL_CATALOG } from '../constants';
+import { LoadingIndicator } from './common/loadingIndicator';
 
 const LoadingView = () => {
     const { colors } = useAppTheme();
@@ -27,8 +27,8 @@ const LoadingView = () => {
                 backgroundColor: colors.surface
 			}}
 		>
-			<CircularProgress hosted={Platform.OS !== 'web'} value={0} indeterminate matchContents />
-            <Text>{t`Loading ${modelName}`}</Text>
+            <LoadingIndicator hosted />
+            <Text variant='headlineMedium'>{t`Loading `}<Text  variant='headlineMedium' style={{fontStyle: 'italic'}}>{modelName}...</Text></Text>
 		</View>
 	);
 };
