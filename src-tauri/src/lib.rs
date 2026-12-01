@@ -12,6 +12,9 @@ use tauri_plugin_http::reqwest;
 use tokio::fs::File;
 use tokio::io::AsyncWriteExt;
 
+use image::GenericImageView;
+use fast_dhash::Dhash;
+
 mod memory;
 mod onnx;
 
@@ -473,6 +476,18 @@ fn get_model_path(
     Ok(target_path.to_string_lossy().into_owned())
 }
 
+#[tauri::command]
+fn get_image_dhash(bytes: Vec<u8>) -> Result<String, String> {
+    let img = image::load_from_memory(&bytes).map_err(|e| e.to_string())?;
+    let (width, height) = img.dimensions();
+    let channels = img.color().channel_count();
+
+    let hash = Dhash::new(img.as_bytes(), width, height, channels);
+
+    Ok(format!("{hash}"))
+}
+
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -503,6 +518,7 @@ pub fn run() {
             check_tags,
             get_model_path,
             get_tags_json,
+            get_image_dhash,
             memory::get_app_memory,
             memory::get_memory_info,
             memory::get_vram_memory,
