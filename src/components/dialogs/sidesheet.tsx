@@ -15,44 +15,90 @@ export const SideSheet = ({ title, children, isPresented, scrollable, actions, a
 
     const Scrollable = scrollable ? ScrollViewStyled : View;
 
-    const entering = useMemo(() => {
-        return Platform.OS === 'web' ? FadeIn.duration(200) : SlideInRight;
-    },[]);
+    const entering = useMemo(
+        () => SlideInRight.duration(200),
+        [],
+    );
 
-    const exiting = useMemo(() => {
-        return Platform.OS === 'web' ? FadeOut.duration(200) : SlideOutRight;
-    },[]);
+    const exiting = useMemo(
+        () => SlideOutRight.duration(200),
+        [],
+    );
 
-    if (!isPresented) {
-        return null;
-    }
-    
-    return(
+    return (
         <WebThemeProvider>
-            <View style={{width: '100%', height: '100%', alignItems: 'flex-end'}}>
-                <Pressable style={{ position: 'absolute', width: '100%', height}} onPress={onDismiss}>
-                    <Animated.View entering={FadeIn} exiting={FadeOut} style={{ height: '100%', width: '100%', backgroundColor: 'rgba(0,0,0,0.4)' }} />
-                </Pressable>
-                {isPresented && 
-                <Animated.View entering={entering} exiting={exiting} style={{ height: height - bottom - 24, width: '45%', overflow: 'hidden', backgroundColor: colors.surfaceContainerLow, borderRadius: 24, marginVertical: 16, marginTop: top + 16, marginRight: 16}}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 24 }}>
-                        <Text variant="titleLarge">{title}</Text>
-                        <IconButton icon="close" onPress={onDismiss} />
-                    </View>
-                    <Scrollable contentContainerStyle={{paddingHorizontal: 16}}>
-                        {children}
-                    </Scrollable>
-                    {actions && <View style={{gap: 12}}>
-                        <Divider />
-                        {actionHeader}
-                        <View style={{flexDirection: 'row', gap: 16, paddingHorizontal: 16, paddingVertical: 16}}>
-                            {actions.map((action, idx) => (
-                                <Button key={idx} mode={action.mode} onPress={action.onPress} disabled={action.disabled}>{action.title}</Button>
-                            ))}
+            {isPresented && (
+                <View style={{ width: "100%", height: "100%", alignItems: "flex-end" }}>
+                    <Pressable
+                        style={{ position: "absolute", width: "100%", height }}
+                        onPress={onDismiss}
+                    >
+                        <Animated.View
+                            entering={FadeIn.duration(200)}
+                            exiting={FadeOut.duration(200)}
+                            style={{
+                                height: "100%",
+                                width: "100%",
+                                backgroundColor: "rgba(0,0,0,0.4)",
+                            }}
+                        />
+                    </Pressable>
+
+                    <Animated.View
+                        entering={entering}
+                        exiting={exiting}
+                        style={{
+                            height: height - bottom - 24,
+                            width: "45%",
+                            overflow: "hidden",
+                            backgroundColor: colors.surfaceContainerLow,
+                            borderRadius: 24,
+                            marginVertical: 16,
+                            marginTop: top + 16,
+                            marginRight: 16,
+                        }}
+                    >
+                        <View style={{
+                            flexDirection: "row",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            paddingHorizontal: 24,
+                            paddingTop: 24,
+                        }}>
+                            <Text variant="titleLarge">{title}</Text>
+                            <IconButton icon="close" onPress={onDismiss} />
                         </View>
-                    </View>}
-                </Animated.View>}
-            </View>
+
+                        <Scrollable contentContainerStyle={{ paddingHorizontal: 16 }}>
+                            {children}
+                        </Scrollable>
+
+                        {actions && (
+                            <View style={{ gap: 12 }}>
+                                <Divider />
+                                {actionHeader}
+                                <View style={{
+                                    flexDirection: "row",
+                                    gap: 16,
+                                    paddingHorizontal: 16,
+                                    paddingVertical: 16,
+                                }}>
+                                    {actions.map((action, idx) => (
+                                        <Button
+                                            key={idx}
+                                            mode={action.mode}
+                                            onPress={action.onPress}
+                                            disabled={action.disabled}
+                                        >
+                                            {action.title}
+                                        </Button>
+                                    ))}
+                                </View>
+                            </View>
+                        )}
+                    </Animated.View>
+                </View>
+            )}
         </WebThemeProvider>
     );
 };

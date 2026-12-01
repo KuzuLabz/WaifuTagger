@@ -42,92 +42,110 @@ pub fn get_dir_bytes<P: AsRef<Path>>(path: P) -> std::io::Result<u64> {
 }
 
 #[tauri::command]
-pub fn get_dir_size(path: String) -> Result<u64, String> {
-    get_dir_bytes(&path).map_err(|e| format!("Failed to read directory: {}", e))
+pub async fn get_dir_size(path: String) -> Result<u64, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        get_dir_bytes(&path).map_err(|e| format!("Failed to read directory: {}", e))
+    })
+    .await
+    .map_err(|e| format!("Failed to join directory scan task: {}", e))?
 }
 
 #[tauri::command]
-pub fn get_storage(path: String) -> Result<StorageInfo, String> {
-    let target_path = Path::new(&path);
+pub async fn get_storage(path: String) -> Result<StorageInfo, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let target_path = Path::new(&path);
 
-    // Refresh system disk information
-    let disks = Disks::new_with_refreshed_list();
+        // Refresh system disk information off the async worker threads
+        let disks = Disks::new_with_refreshed_list();
 
-    // Find the disk mount point that best matches (longest prefix) the requested path
-    let mut best_match = None;
-    let mut max_prefix_len = 0;
+        // Find the disk mount point that best matches (longest prefix) the requested path
+        let mut best_match = None;
+        let mut max_prefix_len = 0;
 
-    for disk in disks.list() {
-        let mount_point = disk.mount_point();
-        if target_path.starts_with(mount_point) {
-            let len = mount_point.as_os_str().len();
-            if len >= max_prefix_len {
-                max_prefix_len = len;
-                best_match = Some(disk);
+        for disk in disks.list() {
+            let mount_point = disk.mount_point();
+            if target_path.starts_with(mount_point) {
+                let len = mount_point.as_os_str().len();
+                if len >= max_prefix_len {
+                    max_prefix_len = len;
+                    best_match = Some(disk);
+                }
             }
         }
-    }
 
-    if let Some(disk) = best_match {
-        let total_bytes = disk.total_space();
-        let available_bytes = disk.available_space();
-        let used_bytes = total_bytes.saturating_sub(available_bytes);
+        if let Some(disk) = best_match {
+            let total_bytes = disk.total_space();
+            let available_bytes = disk.available_space();
+            let used_bytes = total_bytes.saturating_sub(available_bytes);
 
-        Ok(StorageInfo {
-            free: available_bytes,
-            total: total_bytes,
-            used: used_bytes,
-        })
-    } else {
-        Err(format!("No disk mount point found matching path: {}", path))
-    }
+            Ok(StorageInfo {
+                free: available_bytes,
+                total: total_bytes,
+                used: used_bytes,
+            })
+        } else {
+            Err(format!("No disk mount point found matching path: {}", path))
+        }
+    })
+    .await
+    .map_err(|e| format!("Failed to join storage lookup task: {}", e))?
 }
 
 #[tauri::command]
-pub fn get_vram_memory() -> Option<MemoryInfo> {
-    let provider = OsVramProvider;
-    let system = provider.get_system_vram().ok();
+pub async fn get_vram_memory() -> Option<MemoryInfo> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let provider = OsVramProvider;
+        let system = provider.get_system_vram().ok()?;
 
-    if let Some(vram) = system {
         Some(MemoryInfo {
-            total_ram: vram.total_system_mb,
-            used_ram: vram.total_used_mb,
-            free_ram: vram.total_free_mb,
+            total_ram: system.total_system_mb,
+            used_ram: system.total_used_mb,
+            free_ram: system.total_free_mb,
         })
-    } else {
-        None
-    }
+    })
+    .await
+    .ok()
+    .flatten()
 }
 
 #[tauri::command]
-pub fn get_app_memory() -> Option<ProcessMemoryInfo> {
-    let mut sys = System::new();
-    let pid = Pid::from_u32(std::process::id());
+pub async fn get_app_memory() -> Option<ProcessMemoryInfo> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let mut sys = System::new();
+        let pid = Pid::from_u32(std::process::id());
 
-    // Start with 'nothing()' and enable ONLY memory tracking
-    let refresh_kind = ProcessRefreshKind::nothing().with_memory();
+        // Start with 'nothing()' and enable ONLY memory tracking
+        let refresh_kind = ProcessRefreshKind::nothing().with_memory();
 
-    sys.refresh_processes_specifics(ProcessesToUpdate::Some(&[pid]), true, refresh_kind);
+        sys.refresh_processes_specifics(ProcessesToUpdate::Some(&[pid]), true, refresh_kind);
 
-    if let Some(process) = sys.process(pid) {
-        Some(ProcessMemoryInfo {
+        sys.process(pid).map(|process| ProcessMemoryInfo {
             memory_bytes: process.memory(),
             // virtual_memory_bytes: process.virtual_memory(),
         })
-    } else {
-        None
-    }
+    })
+    .await
+    .ok()
+    .flatten()
 }
 
 #[tauri::command]
-pub fn get_memory_info() -> MemoryInfo {
-    let mut sys = System::new_all();
-    // Refresh memory metrics to get real-time values
-    sys.refresh_memory();
+pub async fn get_memory_info() -> MemoryInfo {
+    tauri::async_runtime::spawn_blocking(|| {
+        let mut sys = System::new_all();
+        // Refresh memory metrics to get real-time values
+        sys.refresh_memory();
 
-    MemoryInfo {
-        total_ram: sys.total_memory(), // in bytes
-        used_ram: sys.used_memory(),   // in bytes
-        free_ram: sys.free_memory(),   // in bytes
-    }
+        MemoryInfo {
+            total_ram: sys.total_memory(), // in bytes
+            used_ram: sys.used_memory(),   // in bytes
+            free_ram: sys.free_memory(),   // in bytes
+        }
+    })
+    .await
+    .unwrap_or_else(|_| MemoryInfo {
+        total_ram: 0,
+        used_ram: 0,
+        free_ram: 0,
+    })
 }

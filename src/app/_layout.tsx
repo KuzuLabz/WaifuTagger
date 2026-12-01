@@ -25,7 +25,7 @@ SplashScreen.preventAutoHideAsync();
 const dialogScreenOptions: NativeStackNavigationOptions = {
     presentation: Platform.OS === 'web' ? 'transparentModal' : undefined,
     headerShown: Platform.OS === 'web' ? false : true,
-    animation: Platform.OS === 'web' ? 'fade' : undefined,
+    animation: Platform.OS === 'web' ? 'none' : undefined,
 };
 
 const RootLayout = () => {
@@ -104,7 +104,7 @@ const RootLayout = () => {
                             </>
                         ) : null}
                     </React.Fragment>
-                    <Stack screenOptions={{ headerShown: false }}>
+                    <Stack id="root" screenOptions={{ headerShown: false }}>
                         <Stack.Screen name="(app)" options={{ headerShown: true, header: () => <RootHeader /> }} />
                         <Stack.Screen name="models" />
                         <Stack.Screen name="licenses" />
