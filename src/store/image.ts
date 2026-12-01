@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { useThemeStore } from './theme';
 import { ImageUtils } from 'material-color-react-native';
+import { getCurrentPlatform } from '../utils/platform';
+import { compareDHash } from '../utils/hash';
 
 export type SelectedImage = {
 	uri: string | null;
@@ -39,10 +41,11 @@ export const useImageStore = create<ImageState & ImageAction>(
     (set, get) => ({
         ...initialState,
         setSelectedImage(image) {
-            if (image.hash === get().currentHash) {
+            const currentHash = get().currentHash;
+            if ((image.hash === currentHash) || (getCurrentPlatform() === "desktop" && compareDHash(image.hash, currentHash))) {
                 set({isInferDisabled: true});
                 return;
-            } 
+            }
             set({image: image, isInferDisabled: false});
             ImageUtils.sourceHexColorFromImageUri(image.uri, {maxWidthOrHeight: 640}).then((color) => {
                 useThemeStore.getState().updateTheme({ color });
