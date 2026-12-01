@@ -71,7 +71,6 @@ const App = () => {
     ) : (
         <WebThemeProvider>
             <SafeAreaView
-                // @ts-expect-error
                 style={{
                     backgroundColor: colors.surface,
                     height: Platform.select({ web: '100vh', native: '100%' }),
@@ -119,7 +118,6 @@ const App = () => {
                                     icon={"clipboard-outline"}
                                     onPress={() => ImageController.fromPaste()}
                                     iconColor={isMonitoring ? colors.primary : undefined}
-                                    containerColor={isMonitoring ? colors.surfaceContainerLow : undefined}
                                 />
                             )}
                             {Platform.OS === 'web' && (
