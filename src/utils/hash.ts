@@ -3,9 +3,9 @@ import { File } from 'expo-file-system';
 
 export const getHash = async (data: string | File | ArrayBuffer): Promise<string | null> => {
     // Expo SDK 58 beta
-    // if (data instanceof File) {
-    //     return await data.digest('SHA-256');
-    // }
+    if (data instanceof File) {
+        return await data.digest('SHA-256');
+    }
     if (typeof data === 'string') {
         const base64Data = data.split(',').at(-1);
         if (base64Data.length < 1) {
@@ -19,4 +19,11 @@ export const getHash = async (data: string | File | ArrayBuffer): Promise<string
             .join('');
         return hash;
     }
+};
+
+/**
+ * @platform desktop
+ */
+export const compareDHash = (hash1?: string, hash2?: string): boolean => {
+    return false
 };
