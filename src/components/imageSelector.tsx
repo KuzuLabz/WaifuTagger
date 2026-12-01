@@ -10,7 +10,7 @@ import { useLingui } from '@lingui/react/macro';
 import { useImageStore } from '../store/image';
 import { useDragDrop } from '../hooks/useDragDrop';
 import { useAppTheme } from '../providers/theme';
-import { CircularProgress } from './common/progressBar';
+import { LoadingIndicator } from './common/loadingIndicator';
 
 const RankChip = ({ rank }: { rank: RankInfo }) => {
 	return (
@@ -102,11 +102,10 @@ const ImageSelector = ({ rank, isLoading, onImagePick, onPaste }: ImageSelectorP
 							alignItems: 'center',
 							justifyContent: 'center',
 							backgroundColor: 'transparent',
-                            paddingTop: 82
 						},
 					]}
 				>
-					<CircularProgress hosted={Platform.OS !== 'web'} value={0} indeterminate matchContents />
+                    <LoadingIndicator hosted variant='contained' />
 				</BlurView>
 			)}
 			{rank && isEnabled && (
