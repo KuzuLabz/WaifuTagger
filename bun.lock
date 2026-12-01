@@ -12,7 +12,7 @@
         "@kesha-antonov/react-native-background-downloader": "^4.6.1",
         "@lingui/core": "^6.5.0",
         "@lingui/react": "^6.5.0",
-        "@m3e/react": "^2.7.9",
+        "@m3e/react": "^2.13.8",
         "@material/material-color-utilities": "^0.4.0",
         "@react-native-async-storage/async-storage": "2.2.0",
         "@react-native-vector-icons/common": "^13.0.1",
@@ -417,7 +417,7 @@
 
     "@lit/reactive-element": ["@lit/reactive-element@2.1.2", "", { "dependencies": { "@lit-labs/ssr-dom-shim": "^1.5.0" } }, "sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A=="],
 
-    "@m3e/react": ["@m3e/react@2.8.2", "", { "peerDependencies": { "@lit/react": "^1.0.8", "@m3e/web": "^2.8.2", "lit": "^3.3.0", "react": ">=18" } }, "sha512-luXcZfb9Qfcy6wmw3l+vMGKVZkAhBTxvgG2Q2IJGw+c8GQl0pALzOm6JtmP5gXlum0h3j6N4IrF7b1scBmHy1A=="],
+    "@m3e/react": ["@m3e/react@2.13.8", "", { "peerDependencies": { "@lit/react": "^1.0.8", "@m3e/web": "^2.13.8", "lit": "^3.3.0", "react": ">=18" } }, "sha512-VFI/Zl/akvwcb3cSUGWlzM9piBn8XuYgT1SiFWWjBdqrjTF6bqXUWbX3xtqUV1eYiUQaroeE0Tlyqfzr7P7fcA=="],
 
     "@m3e/web": ["@m3e/web@2.8.2", "", { "dependencies": { "@floating-ui/dom": "^1.6.13", "@material/material-color-utilities": "^0.4.0", "composed-offset-position": "^0.0.6" }, "peerDependencies": { "lit": "^3.3.0", "tslib": "^2.8.1" } }, "sha512-ZeFsuLCPSMYcFAE1gyimZoCjwc/OuU5qvQhNGvfmwyXRoYRc1NmII6Lq4iAgn/BQg06bz2AKIUrA3mprH7k27A=="],
 
