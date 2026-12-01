@@ -4,7 +4,7 @@ import { useSettingsStore } from "../store/settings";
 import { useImageStore } from "../store/image";
 import { startWatch, onClipboardChange, stopWatch, FileItem, ReadImage } from 'tauri-plugin-clipboard-next-api';
 import { getLocalImage, getRemoteImage } from "../utils/commands";
-import { getHash } from "../utils/hash";
+import { compareDHash, getHash } from "../utils/hash";
 
 const handle_html = async (html: string) => {
     if (html.startsWith("<img")) {
@@ -14,9 +14,13 @@ const handle_html = async (html: string) => {
         
         if (url) {
             try {
-                const arrayBuffer = await getRemoteImage(url);
-                const hash = await getHash(arrayBuffer);
-                if (currentHash === hash) { return }
+                const img = await getRemoteImage(url);
+                
+                const hash = await getHash(img);
+                if (compareDHash(hash, currentHash)) { 
+                    return 
+                }
+
                 await ImageController.fromUrl(url);
             } catch (e) {
                 console.warn(e);
@@ -29,8 +33,12 @@ const handle_files = async (file: FileItem) => {
     if (file.mime.includes('image')) {
         const currentHash = useImageStore.getState().currentHash;
         const img = await getLocalImage(file.path.replace("file://", ""));
+        
         const hash = await getHash(img);
-        if (currentHash === hash) { return }
+        if (compareDHash(hash, currentHash)) { 
+            return 
+        }
+
         await ImageController.fromDrop(file.path);
     }
 };
@@ -38,9 +46,11 @@ const handle_files = async (file: FileItem) => {
 const handleImage = async (image: ReadImage) => {
     const currentHash = useImageStore.getState().currentHash;
     const img = await getLocalImage(image.path);
+    
     const hash = await getHash(img);
-
-    if (currentHash === hash) { return }
+    if (compareDHash(hash, currentHash)) { 
+        return 
+    }
 
     await ImageController.fromDrop(image.path);
 };
