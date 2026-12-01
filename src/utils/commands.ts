@@ -118,6 +118,16 @@ export const getLocalImage = async (path: string) => {
     return invoke<ArrayBuffer>('get_local_image', {path: decodeURIComponent(path)});
 };
 
+// Hash
+export const getImageHash = async (imageBytes: Uint8Array) => {
+    try {
+        const hash = await invoke<string>('get_image_dhash', { bytes: Array.from(imageBytes) });
+        return hash;
+    } catch (e) {
+        console.warn(e);
+    }
+};
+
 // Memory
 interface TauriMemoryInfo {
     total_ram: number; 
