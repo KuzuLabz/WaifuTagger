@@ -14,7 +14,7 @@ import { useSettingsStore } from './store/settings';
 class SessionManager {
     public isLoaded: boolean = false;
     private currentType: SelectedModel = null;
-    private tags: RawTags =  null;
+    public tags: RawTags =  null;
 
     async loadModel(selected: SelectedModel, gpu: boolean = false) {
         if (selected === null) {
