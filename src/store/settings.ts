@@ -24,6 +24,8 @@ export type SettingsState = TextSettings & {
     language: string;
     clipboardMonitor: boolean;
     categoryOrder: { category: keyof ModelSettings['thresholds']; enabled: boolean }[];
+    tagBlacklist: string[];
+    showBlTags: boolean;
 };
 
 type SettingsAction = {
@@ -31,6 +33,7 @@ type SettingsAction = {
 	updateSettings: (config: Partial<SettingsState>) => void;
     toggleIncluded: (category: TagCategoryType) => void;
     toggleCategory: (category: keyof ModelSettings['thresholds']) => void;
+    toggleBlacklistTag: (tag: string) => void;
 };
 
 const initialState: SettingsState = {
@@ -64,7 +67,9 @@ const initialState: SettingsState = {
         {category: 'meta', enabled: true}, 
         {category: 'rating', enabled: true}, 
         {category: 'year', enabled: true}
-    ]
+    ],
+    tagBlacklist: [],
+    showBlTags: true
 };
 
 export const useSettingsStore = create<SettingsState & SettingsAction>()(
@@ -88,6 +93,15 @@ export const useSettingsStore = create<SettingsState & SettingsAction>()(
                             : item
                     ),
                 }));
+            },
+            toggleBlacklistTag(tag) {
+                set((state) => {
+                    const list = state.tagBlacklist.includes(tag) ? state.tagBlacklist.filter((t) => t !== tag) : [tag, ...state.tagBlacklist];
+                    return {
+                        ...state,
+                        tagBlacklist: list,
+                    }
+                });
             },
 		}),
 		{
