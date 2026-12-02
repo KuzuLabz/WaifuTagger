@@ -10,6 +10,9 @@ export type ListItemProps = {
     mode?: 'action' | 'item';
     isFirst?: boolean;
     isLast?: boolean;
+    backgroundColor?: string;
+    textColor?: string;
+    disableHoverAnim?: boolean;
 };
 
 export type ListProps = {children: ReactNode; style?: ViewStyle};

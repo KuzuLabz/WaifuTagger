@@ -4,12 +4,12 @@ import { useAppTheme } from '../../../providers/theme';
 import { ListItemProps, ListProps } from './types';
 import { Icon, Text } from 'react-native-paper';
 
-export const ListItem = ({ title, description, leadingIcon, mode, onPress, trailing, isFirst, isLast }: ListItemProps) => {
+export const ListItem = ({ title, description, leadingIcon, mode, onPress, trailing, isFirst, isLast, textColor, backgroundColor, disableHoverAnim }: ListItemProps) => {
     const { colors } = useAppTheme();
 
     const getItemRadius = () => {
         const defaultRadius = 16;
-        const innerRadius = 4;
+        const innerRadius = disableHoverAnim ? 0 : 4;
 
         return {
             borderTopLeftRadius: isFirst ? defaultRadius : innerRadius,
@@ -19,12 +19,12 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
         };
     };
 
-    const backgroundColor =
+    const bgColor = backgroundColor ??
         mode === 'action'
             ? colors.surfaceContainer
             : colors.surfaceContainer;
 
-    const textColor =
+    const tColor = textColor ??
         mode === 'action'
             ? colors.onSurface
             : colors.onSurface;
@@ -37,7 +37,7 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
             style={[
                 styles.listItemContainer,
                 getItemRadius(),
-                { backgroundColor },
+                { backgroundColor: bgColor },
             ]}
         >
             {leadingIcon?.native && <View style={styles.leadingContainer}><Icon source={leadingIcon.native} size={16} /></View>}
@@ -45,7 +45,7 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
             <View style={styles.contentContainer}>
                 {title && <Text
                     variant="bodyLarge"
-                    style={[styles.title, { color: textColor }]}
+                    style={[styles.title, { color: tColor }]}
                     numberOfLines={1}
                 >
                     {title}
