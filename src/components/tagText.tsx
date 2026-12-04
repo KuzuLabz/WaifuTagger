@@ -7,7 +7,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTheme } from '../providers/theme';
 import Animated, { SequencedTransition, useAnimatedStyle, useSharedValue, withRepeat, withTiming, } from 'react-native-reanimated';
-import { getCurrentPlatform } from '../utils/platform';
+import { getPlatformOS } from '../utils/platform';
 import { useSettingsStore } from '../store/settings';
 import { canShare } from '@vnidrop/tauri-plugin-share';
 import { CATEGORY_COLORS } from '../constants';
@@ -106,14 +106,10 @@ type ControlBarProps = {
     categories: Record<TagCategoryType, boolean>;
 };
 const ControlBar = ({ text, categories }: ControlBarProps) => {
-    const platform = getCurrentPlatform();
     const { colors, dark } = useAppTheme();
-    const { t } = useLingui();
     const toggleIncluded = useSettingsStore((state) => state.toggleIncluded);
     const order = useSettingsStore((state) => state.categoryOrder);
     const included = useSettingsStore((state) => state.included);
-    const [isVis, setIsVis] = useState(false);
-    const [isSharable, setIsSharable] = useState(platform === 'mobile' || platform === 'web');
     const catTitles = useCategoryTitles();
 
     const theme = dark ? 'dark' : 'light';
@@ -123,12 +119,6 @@ const ControlBar = ({ text, categories }: ControlBarProps) => {
             .filter((item) => item.enabled)
             .map((item) => configMap.get(item.category))
             .filter((config): config is CategoryConfig => config !== undefined);
-
-    useEffect(() => {
-        if (platform === 'desktop') {
-            canShare().then((v) => setIsSharable(v));
-        }
-    },[])
 
     return(
         <View style={{flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', backgroundColor: colors.surfaceContainer, borderRadius: 12}}>
@@ -150,28 +140,6 @@ const ControlBar = ({ text, categories }: ControlBarProps) => {
                     </Tooltip>
                 );
             })}
-            {getCurrentPlatform() === 'mobile' ?
-                null
-                :
-                <>
-                    <View style={{width: 2, height: 35, backgroundColor: colors.outlineVariant}} />
-                    {isSharable && <Tooltip title={t`Share`} leaveTouchDelay={100}>
-                        <IconButton
-                            icon={'share-variant'}
-                            onPress={() => shareText(text)}
-                            disabled={!isSharable}
-                            style={{ alignSelf: 'flex-end' }}
-                        />
-                    </Tooltip>}
-                    <Tooltip title={t`Copy text`} leaveTouchDelay={100}>
-                        <IconButton
-                            icon={'content-copy'}
-                            onPress={() => copyToClipboard(text)}
-                            style={{ alignSelf: 'flex-end' }}
-                        />
-                    </Tooltip>
-                </>
-            }
         </View>
     );
 };
@@ -340,24 +308,36 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
                         ))}
                     </PulseView>
                 }
-                {Platform.OS !== 'web' && 
-                    <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 12}}>
-                        <View style={{paddingLeft: 10}}>
-                            <Text variant='labelLarge' style={{color: colors.onSurface}}>{t`${tagLength} Tags`}</Text>
-                        </View>
-                        <View style={{flexDirection: 'row'}}>
-                            <IconButton icon={'share-variant'} onPress={() => shareText(text)} />
-                            <IconButton icon={'content-copy'} onPress={() => copyToClipboard(text)} />
-                        </View>
+                <View 
+                    style={{
+                        flexDirection: 'row', 
+                        alignItems: 'center', 
+                        justifyContent: 'space-between', 
+                        backgroundColor: colors.surfaceContainerHigh, 
+                        borderRadius: 16,
+                        marginTop: 12
+                    }}
+                >
+                    <View style={{paddingLeft: 10}}>
+                        <Text variant='labelLarge' style={{color: colors.onSurface}}>{t`${tagLength} Tags`}</Text>
                     </View>
-                }
+                    <View style={{flexDirection: 'row'}}>
+                        {getPlatformOS() !== 'linux' && 
+                            <Tooltip title={t`Share`} leaveTouchDelay={100}>
+                                <IconButton icon={'share-variant'} onPress={() => shareText(text)} />
+                            </Tooltip>
+                        }
+                        <Tooltip title={t`Copy tags`} leaveTouchDelay={100}>
+                            <IconButton icon={'content-copy'} onPress={() => copyToClipboard(text)} />
+                        </Tooltip>
+                    </View>
+                </View>
                 <View
                     style={{
                         paddingTop: 6,
                         gap: 6
                     }}
                 >
-                    <Divider />
                     <IconActionView
                         text={text}
                         setFormat={setFormat}
