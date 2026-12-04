@@ -1,7 +1,9 @@
 import { Endpoints } from '@octokit/types';
 import ModelList from './model-list.json';
+import { Platform as TauriPlatform } from '@tauri-apps/plugin-os';
 
 export type Platform = 'desktop' | 'mobile' | 'web';
+export type PlatformOS = TauriPlatform | 'web';
 
 export type Rank = 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
