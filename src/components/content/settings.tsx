@@ -20,7 +20,7 @@ import { CircularProgress, ProgressBar } from "../common/progressBar";
 import { AppUpdater } from "../../utils/update";
 import { sendToast } from "../../utils/toast";
 import { type as osType } from '@tauri-apps/plugin-os';
-import { getCurrentPlatform } from "../../utils/platform";
+import { getCurrentPlatform, getPlatformOS } from "../../utils/platform";
 import { PaperIcon } from "../common/icon/paperIcon";
 import { PRIVACY_POLICY_URL, RELEASES_URL } from "../../constants";
 import { Variant } from "@material/material-color-utilities";
@@ -251,7 +251,7 @@ export const SettingsContent = () => {
             <PaperSection title={t`Models`} style={{gap: 6}}>
                 <List>
                     <ListItem title={t`Change model`} onPress={onChangeModel} />
-                    {Platform.OS === 'web' && platform !== 'linux' && <ListSwitch title={t`Prefer GPU`} value={preferGpu} onValueChange={(val) => updateSettings({preferGpu: val})} />}
+                    {Platform.OS === 'web' && getPlatformOS() !== 'linux' && <ListSwitch title={t`Prefer GPU`} value={preferGpu} onValueChange={(val) => updateSettings({preferGpu: val})} />}
                     {Platform.OS === 'web' && <ListItem title={t`Execution Provider`} description={execProvider} mode="item" />}
                 </List>
             </PaperSection>
