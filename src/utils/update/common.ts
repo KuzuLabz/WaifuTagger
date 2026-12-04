@@ -1,12 +1,12 @@
 import { Platform } from "react-native";
-import { RELEASES_URL, REPO_URL } from "../../constants";
+import { REPO_URL } from "../../constants";
 import { GithubReleaseResponse } from "../../types";
 import Constants from 'expo-constants';
-import { type } from '@tauri-apps/plugin-os';
 import { fetch as nativeFetch } from '@tauri-apps/plugin-http';
+import { getPlatformOS } from "../platform";
 
 export const getLatestGithubRelease= async() => {
-    const platform = Platform.OS === 'web' ? type() : Platform.OS;
+    const platform = getPlatformOS();
     const response = await (Platform.OS === 'web' ? nativeFetch : fetch)(REPO_URL + '/releases/latest');
     const data = await response.json() as GithubReleaseResponse;
     const newestVersion = data?.tag_name ?? null;
