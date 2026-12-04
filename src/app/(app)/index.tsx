@@ -49,7 +49,7 @@ const App = () => {
     const copyTagsToClipboard = useSettingsStore(state => state.copyTagsToClipboard);
     const clipboardMonitor = useSettingsStore(state => state.clipboardMonitor);
     const isMonitoring = getCurrentPlatform() === 'desktop' && clipboardMonitor;
-    const { text } = useFormattedTags(adjustedTags);
+    const { formattedTags, text } = useFormattedTags(adjustedTags);
     const lastCopiedText = useRef<string | null>(null);
 
     const onTagSelect = (tag: InferenceTag) => {
@@ -73,14 +73,13 @@ const App = () => {
             <SafeAreaView
                 style={{
                     backgroundColor: colors.surface,
-                    height: Platform.select({ web: '100vh', native: '100%' }),
+                    height: '100%',
                 }}
             >
                 <ScrollViewStyled
-                    contentContainerStyle={{ flexGrow: 1, zIndex: 1 }}
                     keyboardDismissMode="on-drag"
                 >
-                    <View style={{ flex: 1 }}>
+                    <View >
                         <ImageSelector
                             onImagePick={() => ImageController.fromImageDialog()}
                             onPaste={() => ImageController.fromPaste()}
@@ -157,7 +156,7 @@ const App = () => {
                                     {categoryOrder.map((item) =>  item.enabled && (hideEmpty ? adjustedTags[item.category].length > 0 : true) && (
                                         <ResultSection
                                             key={item.category}
-                                            tags={adjustedTags[item.category]}
+                                            tags={formattedTags[item.category]}
                                             title={item.category}
                                             onTagSelect={onTagSelect}
                                         />
@@ -165,8 +164,6 @@ const App = () => {
                                 </View>}
                             </>
                         ) : null}
-                        <View style={{ flex: 1 }} />
-                        <Footer />
                     </View>
                 </ScrollViewStyled>
                 <View
