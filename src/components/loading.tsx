@@ -13,6 +13,12 @@ const LoadingView = () => {
 
     const modelName = selected?.type ? MODEL_CATALOG[selected.type]?.name ?? '' : '';
 
+    const styledModelName = (
+        <Text variant="headlineMedium" style={{ fontStyle: "italic" }}>
+            {modelName}
+        </Text>
+    );
+
     if (!selected) {
         return null;
     }
@@ -28,7 +34,7 @@ const LoadingView = () => {
 			}}
 		>
             <LoadingIndicator hosted />
-            <Text variant='headlineMedium'>{t`Loading `}<Text  variant='headlineMedium' style={{fontStyle: 'italic'}}>{modelName}...</Text></Text>
+            <Text variant="headlineMedium">{t`Loading ${styledModelName}...`}</Text>
 		</View>
 	);
 };
