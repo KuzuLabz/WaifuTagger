@@ -63,6 +63,7 @@ export const PaperHeader = ({title, elevated, back, children}: {title: string; e
             {back && <Appbar.BackAction onPress={() => router.back()} />}
             <Appbar.Content
                 title={title}
+                titleStyle={{textTransform: 'capitalize'}}
             />
             {children}
         </Appbar.Header>
