@@ -109,6 +109,7 @@ const RootLayout = () => {
                         <Stack.Screen name="models" />
                         <Stack.Screen name="licenses" />
                         <Stack.Screen name="categories" options={{ headerShown: true }} />
+                        <Stack.Screen name="blacklist" options={{ headerShown: true }} />
                         <Stack.Screen name="(dialogs)/config" options={{ presentation: 'transparentModal', animation: 'fade' }} />
                         <Stack.Screen name="(dialogs)/settings" options={dialogScreenOptions} />
                         <Stack.Screen name="(dialogs)/stats" options={dialogScreenOptions} />
