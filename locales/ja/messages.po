@@ -17,11 +17,11 @@ msgstr ""
 msgid "{recVariant} is recommended for your device."
 msgstr "{recVariant} はお使いのデバイスに推奨されています。"
 
-#: src/components/tagText.tsx:316
+#: src/components/tagText.tsx:346
 msgid "{tagLength} Tags"
 msgstr "{tagLength} 個のタグ"
 
-#: src/components/content/settings.tsx:286
+#: src/components/content/settings.tsx:315
 msgid "About"
 msgstr "アプリについて"
 
@@ -34,11 +34,11 @@ msgstr "アプリのアップデート"
 msgid "Artist"
 msgstr "絵師"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:275
 msgid "Auto copy tags"
 msgstr "タグを自動コピー"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:283
 msgid "Auto inference"
 msgstr "自動推論"
 
@@ -48,11 +48,11 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:268
 msgid "Categories"
 msgstr "カテゴリ"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:261
 msgid "Change model"
 msgstr "モデルを変更"
 
@@ -64,9 +64,13 @@ msgstr "モデルディレクトリを変更"
 msgid "Character"
 msgstr "キャラクター"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:286
 msgid "Check for updates on startup"
 msgstr "起動時に更新を確認"
+
+#: src/components/content/settings.tsx:273
+msgid "Clipboard"
+msgstr "クリップボード"
 
 #: src/app/(dialogs)/settings.tsx:37
 msgid "Close"
@@ -76,7 +80,7 @@ msgstr "閉じる"
 msgid "Content"
 msgstr "コンテンツ"
 
-#: src/components/content/settings.tsx:275
+#: src/components/content/settings.tsx:304
 msgid "Contrast"
 msgstr "コントラスト"
 
@@ -88,7 +92,7 @@ msgstr "クリップボードにコピーしました"
 msgid "Copy"
 msgstr "コピー"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:166
 msgid "Copy text"
 msgstr "テキストをコピー"
 
@@ -96,11 +100,11 @@ msgstr "テキストをコピー"
 msgid "Copyright"
 msgstr "元ネタ・作品名"
 
-#: src/components/footer.tsx:30
+#: src/components/footer.tsx:29
 msgid "Created by KuzuLabz ❤️"
 msgstr "作成者: KuzuLabz ❤️"
 
-#: src/components/content/settings.tsx:263
+#: src/components/content/settings.tsx:292
 msgid "Dark mode"
 msgstr "ダークモード"
 
@@ -122,11 +126,15 @@ msgstr "完了"
 msgid "Download"
 msgstr "ダウンロード"
 
-#: src/utils/selector/index.tauri.ts:119
+#: src/app/blacklist.tsx:27
+msgid "Enter tag..."
+msgstr "タグを入力..."
+
+#: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
 msgstr "URLの読み込みエラー"
 
-#: src/components/content/settings.tsx:245
+#: src/components/content/settings.tsx:263
 msgid "Execution Provider"
 msgstr "実行プロバイダー"
 
@@ -134,7 +142,7 @@ msgstr "実行プロバイダー"
 msgid "Expressive"
 msgstr "エクスプレッシブ"
 
-#: src/components/content/settings.tsx:264
+#: src/components/content/settings.tsx:293
 msgid "Expressive palette"
 msgstr "表現豊かなパレット"
 
@@ -164,11 +172,15 @@ msgstr "ディレクトリを開けませんでした。"
 msgid "Fidelity"
 msgstr "フィデリティ"
 
+#: src/components/content/settings.tsx:266
+msgid "Filters"
+msgstr "フィルター"
+
 #: src/hooks/translations/useThemeVariantNames.ts:11
 msgid "Fruit Salad"
 msgstr "フルーツサラダ"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:281
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "一般"
@@ -202,9 +214,9 @@ msgstr "レベル"
 msgid "Level Info"
 msgstr "レベル情報"
 
-#: src/components/loading.tsx:31
-msgid "Loading {modelName}"
-msgstr "{modelName} を読み込み中"
+#: src/components/loading.tsx:37
+msgid "Loading {styledModelName}..."
+msgstr "{styledModelName} を読み込み中..."
 
 #: src/components/levelView.tsx:55
 msgid "Lvl."
@@ -224,7 +236,7 @@ msgstr "最大タグ数"
 msgid "Medium"
 msgstr "中"
 
-#: src/components/content/settings.tsx:150
+#: src/components/content/settings.tsx:160
 msgid "Memory"
 msgstr "メモリ"
 
@@ -266,11 +278,11 @@ msgstr "モデルが見つかりません！"
 msgid "Model Settings"
 msgstr "モデル設定"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:259
 msgid "Models"
 msgstr "モデル"
 
-#: src/components/content/settings.tsx:253
+#: src/components/content/settings.tsx:277
 msgid "Monitor clipboard for images"
 msgstr "クリップボードの画像変更を監視"
 
@@ -282,11 +294,11 @@ msgstr "モノクローム"
 msgid "Neutral"
 msgstr "ニュートラル"
 
-#: src/components/section.tsx:61
+#: src/components/section.tsx:71
 msgid "No Results"
 msgstr "結果がありません"
 
-#: src/components/content/settings.tsx:105
+#: src/components/content/settings.tsx:115
 msgid "No update available"
 msgstr "利用可能なアップデートはありません"
 
@@ -295,7 +307,7 @@ msgid "Open model directory"
 msgstr "モデルディレクトリを開く"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:290
+#: src/components/content/settings.tsx:319
 msgid "Open source licenses"
 msgstr "オープンソースライセンス"
 
@@ -311,11 +323,11 @@ msgstr "クリップボードから画像を貼り付ける"
 msgid "Please download and select a model to get started!"
 msgstr "開始するにはモデルをダウンロードして選択してください！"
 
-#: src/components/content/settings.tsx:244
+#: src/components/content/settings.tsx:262
 msgid "Prefer GPU"
 msgstr "GPUを優先"
 
-#: src/components/content/settings.tsx:291
+#: src/components/content/settings.tsx:320
 msgid "Privacy policy"
 msgstr "プライバシーポリシー"
 
@@ -323,11 +335,11 @@ msgstr "プライバシーポリシー"
 msgid "Probability"
 msgstr "確率"
 
-#: src/utils/selector/index.tauri.ts:128
+#: src/utils/selector/index.tauri.ts:102
 msgid "Processing image..."
 msgstr "画像を処理中..."
 
-#: src/components/tagText.tsx:192
+#: src/components/tagText.tsx:193
 msgid "Prompt"
 msgstr "プロンプト"
 
@@ -335,7 +347,7 @@ msgstr "プロンプト"
 msgid "Rainbow"
 msgstr "レインボー"
 
-#: src/components/content/settings.tsx:153
+#: src/components/content/settings.tsx:163
 msgid "RAM - App usage"
 msgstr "RAM - アプリ使用量"
 
@@ -343,7 +355,7 @@ msgstr "RAM - アプリ使用量"
 msgid "Rank"
 msgstr "ランク"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:284
 msgid "Rank mode"
 msgstr "ランクモード"
 
@@ -362,7 +374,7 @@ msgstr "低"
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:77
+#: src/components/header.tsx:78
 msgid "Reset"
 msgstr "リセット"
 
@@ -370,7 +382,7 @@ msgstr "リセット"
 msgid "Reset progress?"
 msgstr "進捗をリセットしますか？"
 
-#: src/app/(app)/index.tsx:147
+#: src/app/(app)/index.tsx:144
 msgid "Run Inference"
 msgstr "推論を実行"
 
@@ -391,9 +403,13 @@ msgstr "選択"
 msgid "Settings"
 msgstr "設定"
 
-#: src/components/tagText.tsx:157
+#: src/components/tagText.tsx:158
 msgid "Share"
 msgstr "共有"
+
+#: src/components/content/settings.tsx:270
+msgid "Show blacklisted tags"
+msgstr "ブラックリストのタグを表示"
 
 #: src/app/(dialogs)/updateChecker.tsx:44
 #: src/app/(dialogs)/updateChecker.tsx:105
@@ -404,11 +420,11 @@ msgstr "スキップ"
 msgid "Source"
 msgstr "ソース"
 
-#: src/components/footer.tsx:27
+#: src/components/footer.tsx:26
 msgid "Source code"
 msgstr "ソースコード"
 
-#: src/components/tagText.tsx:193
+#: src/components/tagText.tsx:194
 msgid "Space"
 msgstr "スペース"
 
@@ -422,23 +438,28 @@ msgstr "統計"
 msgid "Storage"
 msgstr "ストレージ"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Styled"
 msgstr "スタイル付き"
+
+#: src/app/blacklist.tsx:42
+#: src/components/content/settings.tsx:269
+msgid "Tag blacklist"
+msgstr "タグのブラックリスト"
 
 #: src/app/(dialogs)/tag.tsx:48
 msgid "Tag count"
 msgstr "タグ数"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Text"
 msgstr "テキスト"
 
-#: src/components/content/settings.tsx:261
+#: src/components/content/settings.tsx:290
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/components/content/settings.tsx:266
+#: src/components/content/settings.tsx:295
 msgid "Theme mode"
 msgstr "テーマモード"
 
@@ -458,7 +479,7 @@ msgstr "総推論数"
 msgid "Trackers"
 msgstr "トラッカー"
 
-#: src/components/tagText.tsx:194
+#: src/components/tagText.tsx:195
 msgid "Underscore"
 msgstr "アンダースコア"
 
@@ -471,7 +492,7 @@ msgstr "不明"
 msgid "Update"
 msgstr "アップデート"
 
-#: src/components/content/settings.tsx:289
+#: src/components/content/settings.tsx:318
 msgid "Update history"
 msgstr "更新履歴"
 
@@ -479,11 +500,11 @@ msgstr "更新履歴"
 msgid "Upload Image"
 msgstr "画像をアップロード"
 
-#: src/components/content/settings.tsx:256
+#: src/components/content/settings.tsx:285
 msgid "Use external browser"
 msgstr "外部ブラウザを使用"
 
-#: src/components/content/settings.tsx:112
+#: src/components/content/settings.tsx:122
 msgid "Version"
 msgstr "バージョン"
 

@@ -17,11 +17,11 @@ msgstr ""
 msgid "{recVariant} is recommended for your device."
 msgstr "{recVariant} is recommended for your device."
 
-#: src/components/tagText.tsx:316
+#: src/components/tagText.tsx:346
 msgid "{tagLength} Tags"
 msgstr "{tagLength} Tags"
 
-#: src/components/content/settings.tsx:286
+#: src/components/content/settings.tsx:315
 msgid "About"
 msgstr "About"
 
@@ -34,11 +34,11 @@ msgstr "App Update"
 msgid "Artist"
 msgstr "Artist"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:275
 msgid "Auto copy tags"
 msgstr "Auto copy tags"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:283
 msgid "Auto inference"
 msgstr "Auto inference"
 
@@ -48,11 +48,11 @@ msgid "Cancel"
 msgstr "Cancel"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:268
 msgid "Categories"
 msgstr "Categories"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:261
 msgid "Change model"
 msgstr "Change model"
 
@@ -64,9 +64,13 @@ msgstr "Change model directory"
 msgid "Character"
 msgstr "Character"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:286
 msgid "Check for updates on startup"
 msgstr "Check for updates on startup"
+
+#: src/components/content/settings.tsx:273
+msgid "Clipboard"
+msgstr "Clipboard"
 
 #: src/app/(dialogs)/settings.tsx:37
 msgid "Close"
@@ -76,7 +80,7 @@ msgstr "Close"
 msgid "Content"
 msgstr "Content"
 
-#: src/components/content/settings.tsx:275
+#: src/components/content/settings.tsx:304
 msgid "Contrast"
 msgstr "Contrast"
 
@@ -88,7 +92,7 @@ msgstr "Copied to Clipboard"
 msgid "Copy"
 msgstr "Copy"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:166
 msgid "Copy text"
 msgstr "Copy text"
 
@@ -96,11 +100,11 @@ msgstr "Copy text"
 msgid "Copyright"
 msgstr "Copyright"
 
-#: src/components/footer.tsx:30
+#: src/components/footer.tsx:29
 msgid "Created by KuzuLabz ❤️"
 msgstr "Created by KuzuLabz ❤️"
 
-#: src/components/content/settings.tsx:263
+#: src/components/content/settings.tsx:292
 msgid "Dark mode"
 msgstr "Dark mode"
 
@@ -122,11 +126,15 @@ msgstr "Done"
 msgid "Download"
 msgstr "Download"
 
-#: src/utils/selector/index.tauri.ts:119
+#: src/app/blacklist.tsx:27
+msgid "Enter tag..."
+msgstr "Enter tag..."
+
+#: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
 msgstr "Error loading URL"
 
-#: src/components/content/settings.tsx:245
+#: src/components/content/settings.tsx:263
 msgid "Execution Provider"
 msgstr "Execution Provider"
 
@@ -134,7 +142,7 @@ msgstr "Execution Provider"
 msgid "Expressive"
 msgstr "Expressive"
 
-#: src/components/content/settings.tsx:264
+#: src/components/content/settings.tsx:293
 msgid "Expressive palette"
 msgstr "Expressive palette"
 
@@ -164,11 +172,15 @@ msgstr "Failed to open directory."
 msgid "Fidelity"
 msgstr "Fidelity"
 
+#: src/components/content/settings.tsx:266
+msgid "Filters"
+msgstr "Filters"
+
 #: src/hooks/translations/useThemeVariantNames.ts:11
 msgid "Fruit Salad"
 msgstr "Fruit Salad"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:281
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "General"
@@ -202,9 +214,9 @@ msgstr "Level"
 msgid "Level Info"
 msgstr "Level Info"
 
-#: src/components/loading.tsx:31
-msgid "Loading {modelName}"
-msgstr "Loading {modelName}"
+#: src/components/loading.tsx:37
+msgid "Loading {styledModelName}..."
+msgstr "Loading {styledModelName}..."
 
 #: src/components/levelView.tsx:55
 msgid "Lvl."
@@ -224,7 +236,7 @@ msgstr "Max tags"
 msgid "Medium"
 msgstr "Medium"
 
-#: src/components/content/settings.tsx:150
+#: src/components/content/settings.tsx:160
 msgid "Memory"
 msgstr "Memory"
 
@@ -266,11 +278,11 @@ msgstr "Model not found!"
 msgid "Model Settings"
 msgstr "Model Settings"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:259
 msgid "Models"
 msgstr "Models"
 
-#: src/components/content/settings.tsx:253
+#: src/components/content/settings.tsx:277
 msgid "Monitor clipboard for images"
 msgstr "Monitor clipboard for images"
 
@@ -282,11 +294,11 @@ msgstr "Monochrome"
 msgid "Neutral"
 msgstr "Neutral"
 
-#: src/components/section.tsx:61
+#: src/components/section.tsx:71
 msgid "No Results"
 msgstr "No Results"
 
-#: src/components/content/settings.tsx:105
+#: src/components/content/settings.tsx:115
 msgid "No update available"
 msgstr "No update available"
 
@@ -295,7 +307,7 @@ msgid "Open model directory"
 msgstr "Open model directory"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:290
+#: src/components/content/settings.tsx:319
 msgid "Open source licenses"
 msgstr "Open source licenses"
 
@@ -311,11 +323,11 @@ msgstr "Paste Image from Clipboard"
 msgid "Please download and select a model to get started!"
 msgstr "Please download and select a model to get started!"
 
-#: src/components/content/settings.tsx:244
+#: src/components/content/settings.tsx:262
 msgid "Prefer GPU"
 msgstr "Prefer GPU"
 
-#: src/components/content/settings.tsx:291
+#: src/components/content/settings.tsx:320
 msgid "Privacy policy"
 msgstr "Privacy policy"
 
@@ -323,11 +335,11 @@ msgstr "Privacy policy"
 msgid "Probability"
 msgstr "Probability"
 
-#: src/utils/selector/index.tauri.ts:128
+#: src/utils/selector/index.tauri.ts:102
 msgid "Processing image..."
 msgstr "Processing image..."
 
-#: src/components/tagText.tsx:192
+#: src/components/tagText.tsx:193
 msgid "Prompt"
 msgstr "Prompt"
 
@@ -335,7 +347,7 @@ msgstr "Prompt"
 msgid "Rainbow"
 msgstr "Rainbow"
 
-#: src/components/content/settings.tsx:153
+#: src/components/content/settings.tsx:163
 msgid "RAM - App usage"
 msgstr "RAM - App usage"
 
@@ -343,7 +355,7 @@ msgstr "RAM - App usage"
 msgid "Rank"
 msgstr "Rank"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:284
 msgid "Rank mode"
 msgstr "Rank mode"
 
@@ -362,7 +374,7 @@ msgstr "Reduced"
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:77
+#: src/components/header.tsx:78
 msgid "Reset"
 msgstr "Reset"
 
@@ -370,7 +382,7 @@ msgstr "Reset"
 msgid "Reset progress?"
 msgstr "Reset progress?"
 
-#: src/app/(app)/index.tsx:147
+#: src/app/(app)/index.tsx:144
 msgid "Run Inference"
 msgstr "Run Inference"
 
@@ -391,9 +403,13 @@ msgstr "Select"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/components/tagText.tsx:157
+#: src/components/tagText.tsx:158
 msgid "Share"
 msgstr "Share"
+
+#: src/components/content/settings.tsx:270
+msgid "Show blacklisted tags"
+msgstr "Show blacklisted tags"
 
 #: src/app/(dialogs)/updateChecker.tsx:44
 #: src/app/(dialogs)/updateChecker.tsx:105
@@ -404,11 +420,11 @@ msgstr "Skip"
 msgid "Source"
 msgstr "Source"
 
-#: src/components/footer.tsx:27
+#: src/components/footer.tsx:26
 msgid "Source code"
 msgstr "Source code"
 
-#: src/components/tagText.tsx:193
+#: src/components/tagText.tsx:194
 msgid "Space"
 msgstr "Space"
 
@@ -422,23 +438,28 @@ msgstr "Statistics"
 msgid "Storage"
 msgstr "Storage"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Styled"
 msgstr "Styled"
+
+#: src/app/blacklist.tsx:42
+#: src/components/content/settings.tsx:269
+msgid "Tag blacklist"
+msgstr "Tag blacklist"
 
 #: src/app/(dialogs)/tag.tsx:48
 msgid "Tag count"
 msgstr "Tag count"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Text"
 msgstr "Text"
 
-#: src/components/content/settings.tsx:261
+#: src/components/content/settings.tsx:290
 msgid "Theme"
 msgstr "Theme"
 
-#: src/components/content/settings.tsx:266
+#: src/components/content/settings.tsx:295
 msgid "Theme mode"
 msgstr "Theme mode"
 
@@ -458,7 +479,7 @@ msgstr "Total Inferences"
 msgid "Trackers"
 msgstr "Trackers"
 
-#: src/components/tagText.tsx:194
+#: src/components/tagText.tsx:195
 msgid "Underscore"
 msgstr "Underscore"
 
@@ -471,7 +492,7 @@ msgstr "Unknown"
 msgid "Update"
 msgstr "Update"
 
-#: src/components/content/settings.tsx:289
+#: src/components/content/settings.tsx:318
 msgid "Update history"
 msgstr "Update history"
 
@@ -479,11 +500,11 @@ msgstr "Update history"
 msgid "Upload Image"
 msgstr "Upload Image"
 
-#: src/components/content/settings.tsx:256
+#: src/components/content/settings.tsx:285
 msgid "Use external browser"
 msgstr "Use external browser"
 
-#: src/components/content/settings.tsx:112
+#: src/components/content/settings.tsx:122
 msgid "Version"
 msgstr "Version"
 

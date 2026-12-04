@@ -17,11 +17,11 @@ msgstr ""
 msgid "{recVariant} is recommended for your device."
 msgstr "建議您的裝置使用 {recVariant}。"
 
-#: src/components/tagText.tsx:316
+#: src/components/tagText.tsx:346
 msgid "{tagLength} Tags"
 msgstr "{tagLength} 個標籤"
 
-#: src/components/content/settings.tsx:286
+#: src/components/content/settings.tsx:315
 msgid "About"
 msgstr "關於"
 
@@ -34,11 +34,11 @@ msgstr "應用程式更新"
 msgid "Artist"
 msgstr "繪師"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:275
 msgid "Auto copy tags"
 msgstr "自動複製標籤"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:283
 msgid "Auto inference"
 msgstr "自動推論"
 
@@ -48,11 +48,11 @@ msgid "Cancel"
 msgstr "取消"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:268
 msgid "Categories"
 msgstr "分類"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:261
 msgid "Change model"
 msgstr "變更模型"
 
@@ -64,9 +64,13 @@ msgstr "變更模型目錄"
 msgid "Character"
 msgstr "角色"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:286
 msgid "Check for updates on startup"
 msgstr "啟動時檢查更新"
+
+#: src/components/content/settings.tsx:273
+msgid "Clipboard"
+msgstr "剪貼簿"
 
 #: src/app/(dialogs)/settings.tsx:37
 msgid "Close"
@@ -76,7 +80,7 @@ msgstr "關閉"
 msgid "Content"
 msgstr "內容"
 
-#: src/components/content/settings.tsx:275
+#: src/components/content/settings.tsx:304
 msgid "Contrast"
 msgstr "對比度"
 
@@ -88,7 +92,7 @@ msgstr "已複製到剪貼簿"
 msgid "Copy"
 msgstr "複製"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:166
 msgid "Copy text"
 msgstr "複製文字"
 
@@ -96,11 +100,11 @@ msgstr "複製文字"
 msgid "Copyright"
 msgstr "作品"
 
-#: src/components/footer.tsx:30
+#: src/components/footer.tsx:29
 msgid "Created by KuzuLabz ❤️"
 msgstr "由 KuzuLabz 製作 ❤️"
 
-#: src/components/content/settings.tsx:263
+#: src/components/content/settings.tsx:292
 msgid "Dark mode"
 msgstr "深色模式"
 
@@ -122,11 +126,15 @@ msgstr "完成"
 msgid "Download"
 msgstr "下載"
 
-#: src/utils/selector/index.tauri.ts:119
+#: src/app/blacklist.tsx:27
+msgid "Enter tag..."
+msgstr "輸入標籤..."
+
+#: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
 msgstr "載入 URL 時發生錯誤"
 
-#: src/components/content/settings.tsx:245
+#: src/components/content/settings.tsx:263
 msgid "Execution Provider"
 msgstr "執行提供者"
 
@@ -134,7 +142,7 @@ msgstr "執行提供者"
 msgid "Expressive"
 msgstr "富有表現力"
 
-#: src/components/content/settings.tsx:264
+#: src/components/content/settings.tsx:293
 msgid "Expressive palette"
 msgstr "表現力調色板"
 
@@ -164,11 +172,15 @@ msgstr "無法開啟目錄。"
 msgid "Fidelity"
 msgstr "高保真"
 
+#: src/components/content/settings.tsx:266
+msgid "Filters"
+msgstr "篩選"
+
 #: src/hooks/translations/useThemeVariantNames.ts:11
 msgid "Fruit Salad"
 msgstr "水果沙拉"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:281
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "一般"
@@ -202,9 +214,9 @@ msgstr "等級"
 msgid "Level Info"
 msgstr "等級資訊"
 
-#: src/components/loading.tsx:31
-msgid "Loading {modelName}"
-msgstr "正在載入 {modelName}"
+#: src/components/loading.tsx:37
+msgid "Loading {styledModelName}..."
+msgstr "正在載入 {styledModelName}..."
 
 #: src/components/levelView.tsx:55
 msgid "Lvl."
@@ -224,7 +236,7 @@ msgstr "最大標籤數量"
 msgid "Medium"
 msgstr "中"
 
-#: src/components/content/settings.tsx:150
+#: src/components/content/settings.tsx:160
 msgid "Memory"
 msgstr "記憶體"
 
@@ -266,11 +278,11 @@ msgstr "找不到模型！"
 msgid "Model Settings"
 msgstr "模型設定"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:259
 msgid "Models"
 msgstr "模型"
 
-#: src/components/content/settings.tsx:253
+#: src/components/content/settings.tsx:277
 msgid "Monitor clipboard for images"
 msgstr "監聽剪貼簿中的影像"
 
@@ -282,11 +294,11 @@ msgstr "單色"
 msgid "Neutral"
 msgstr "中性"
 
-#: src/components/section.tsx:61
+#: src/components/section.tsx:71
 msgid "No Results"
 msgstr "無結果"
 
-#: src/components/content/settings.tsx:105
+#: src/components/content/settings.tsx:115
 msgid "No update available"
 msgstr "沒有可用的更新"
 
@@ -295,7 +307,7 @@ msgid "Open model directory"
 msgstr "開啟模型目錄"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:290
+#: src/components/content/settings.tsx:319
 msgid "Open source licenses"
 msgstr "開源授權"
 
@@ -311,11 +323,11 @@ msgstr "从剪贴板粘贴图片"
 msgid "Please download and select a model to get started!"
 msgstr "請下載並選擇一個模型以開始使用！"
 
-#: src/components/content/settings.tsx:244
+#: src/components/content/settings.tsx:262
 msgid "Prefer GPU"
 msgstr "優先使用 GPU"
 
-#: src/components/content/settings.tsx:291
+#: src/components/content/settings.tsx:320
 msgid "Privacy policy"
 msgstr "隱私權政策"
 
@@ -323,11 +335,11 @@ msgstr "隱私權政策"
 msgid "Probability"
 msgstr "機率"
 
-#: src/utils/selector/index.tauri.ts:128
+#: src/utils/selector/index.tauri.ts:102
 msgid "Processing image..."
 msgstr "正在處理圖片..."
 
-#: src/components/tagText.tsx:192
+#: src/components/tagText.tsx:193
 msgid "Prompt"
 msgstr "提示詞"
 
@@ -335,7 +347,7 @@ msgstr "提示詞"
 msgid "Rainbow"
 msgstr "彩虹"
 
-#: src/components/content/settings.tsx:153
+#: src/components/content/settings.tsx:163
 msgid "RAM - App usage"
 msgstr "RAM - 應用程式用量"
 
@@ -343,7 +355,7 @@ msgstr "RAM - 應用程式用量"
 msgid "Rank"
 msgstr "排名"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:284
 msgid "Rank mode"
 msgstr "排名模式"
 
@@ -362,7 +374,7 @@ msgstr "低"
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:77
+#: src/components/header.tsx:78
 msgid "Reset"
 msgstr "重設"
 
@@ -370,7 +382,7 @@ msgstr "重設"
 msgid "Reset progress?"
 msgstr "要重設進度嗎？"
 
-#: src/app/(app)/index.tsx:147
+#: src/app/(app)/index.tsx:144
 msgid "Run Inference"
 msgstr "執行推論"
 
@@ -391,9 +403,13 @@ msgstr "選擇"
 msgid "Settings"
 msgstr "設定"
 
-#: src/components/tagText.tsx:157
+#: src/components/tagText.tsx:158
 msgid "Share"
 msgstr "分享"
+
+#: src/components/content/settings.tsx:270
+msgid "Show blacklisted tags"
+msgstr "顯示黑名單標籤"
 
 #: src/app/(dialogs)/updateChecker.tsx:44
 #: src/app/(dialogs)/updateChecker.tsx:105
@@ -404,11 +420,11 @@ msgstr "略過"
 msgid "Source"
 msgstr "來源"
 
-#: src/components/footer.tsx:27
+#: src/components/footer.tsx:26
 msgid "Source code"
 msgstr "原始碼"
 
-#: src/components/tagText.tsx:193
+#: src/components/tagText.tsx:194
 msgid "Space"
 msgstr "空格"
 
@@ -422,23 +438,28 @@ msgstr "統計數據"
 msgid "Storage"
 msgstr "儲存空間"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Styled"
 msgstr "樣式文字"
+
+#: src/app/blacklist.tsx:42
+#: src/components/content/settings.tsx:269
+msgid "Tag blacklist"
+msgstr "標籤黑名單"
 
 #: src/app/(dialogs)/tag.tsx:48
 msgid "Tag count"
 msgstr "標籤計數"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Text"
 msgstr "純文字"
 
-#: src/components/content/settings.tsx:261
+#: src/components/content/settings.tsx:290
 msgid "Theme"
 msgstr "主題"
 
-#: src/components/content/settings.tsx:266
+#: src/components/content/settings.tsx:295
 msgid "Theme mode"
 msgstr "主題模式"
 
@@ -458,7 +479,7 @@ msgstr "總推論次數"
 msgid "Trackers"
 msgstr "追蹤器"
 
-#: src/components/tagText.tsx:194
+#: src/components/tagText.tsx:195
 msgid "Underscore"
 msgstr "底線"
 
@@ -471,7 +492,7 @@ msgstr "未知"
 msgid "Update"
 msgstr "更新"
 
-#: src/components/content/settings.tsx:289
+#: src/components/content/settings.tsx:318
 msgid "Update history"
 msgstr "更新歷史"
 
@@ -479,11 +500,11 @@ msgstr "更新歷史"
 msgid "Upload Image"
 msgstr "上傳圖片"
 
-#: src/components/content/settings.tsx:256
+#: src/components/content/settings.tsx:285
 msgid "Use external browser"
 msgstr "使用外部瀏覽器"
 
-#: src/components/content/settings.tsx:112
+#: src/components/content/settings.tsx:122
 msgid "Version"
 msgstr "版本"
 

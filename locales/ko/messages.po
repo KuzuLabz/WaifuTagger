@@ -17,11 +17,11 @@ msgstr ""
 msgid "{recVariant} is recommended for your device."
 msgstr "{recVariant}이(가) 기기에 권장됩니다."
 
-#: src/components/tagText.tsx:316
+#: src/components/tagText.tsx:346
 msgid "{tagLength} Tags"
 msgstr "태그 {tagLength}개"
 
-#: src/components/content/settings.tsx:286
+#: src/components/content/settings.tsx:315
 msgid "About"
 msgstr "정보"
 
@@ -34,11 +34,11 @@ msgstr "앱 업데이트"
 msgid "Artist"
 msgstr "작가"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:275
 msgid "Auto copy tags"
 msgstr "태그 자동 복사"
 
-#: src/components/content/settings.tsx:250
+#: src/components/content/settings.tsx:283
 msgid "Auto inference"
 msgstr "자동 추론"
 
@@ -48,11 +48,11 @@ msgid "Cancel"
 msgstr "취소"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:243
+#: src/components/content/settings.tsx:268
 msgid "Categories"
 msgstr "카테고리"
 
-#: src/components/content/settings.tsx:242
+#: src/components/content/settings.tsx:261
 msgid "Change model"
 msgstr "모델 변경"
 
@@ -64,9 +64,13 @@ msgstr "모델 디렉터리 변경"
 msgid "Character"
 msgstr "캐릭터"
 
-#: src/components/content/settings.tsx:257
+#: src/components/content/settings.tsx:286
 msgid "Check for updates on startup"
 msgstr "시작 시 업데이트 확인"
+
+#: src/components/content/settings.tsx:273
+msgid "Clipboard"
+msgstr "클립보드"
 
 #: src/app/(dialogs)/settings.tsx:37
 msgid "Close"
@@ -76,7 +80,7 @@ msgstr "닫기"
 msgid "Content"
 msgstr "콘텐츠"
 
-#: src/components/content/settings.tsx:275
+#: src/components/content/settings.tsx:304
 msgid "Contrast"
 msgstr "대비"
 
@@ -88,7 +92,7 @@ msgstr "클립보드에 복사되었습니다"
 msgid "Copy"
 msgstr "복사"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:166
 msgid "Copy text"
 msgstr "텍스트 복사"
 
@@ -96,11 +100,11 @@ msgstr "텍스트 복사"
 msgid "Copyright"
 msgstr "저작권 / 원작"
 
-#: src/components/footer.tsx:30
+#: src/components/footer.tsx:29
 msgid "Created by KuzuLabz ❤️"
 msgstr "KuzuLabz가 제작함 ❤️"
 
-#: src/components/content/settings.tsx:263
+#: src/components/content/settings.tsx:292
 msgid "Dark mode"
 msgstr "다크 모드"
 
@@ -122,11 +126,15 @@ msgstr "완료"
 msgid "Download"
 msgstr "다운로드"
 
-#: src/utils/selector/index.tauri.ts:119
+#: src/app/blacklist.tsx:27
+msgid "Enter tag..."
+msgstr "태그 입력..."
+
+#: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
 msgstr "URL을 로드하는 중 오류 발생"
 
-#: src/components/content/settings.tsx:245
+#: src/components/content/settings.tsx:263
 msgid "Execution Provider"
 msgstr "실행 공급자"
 
@@ -134,7 +142,7 @@ msgstr "실행 공급자"
 msgid "Expressive"
 msgstr "익스프레시브"
 
-#: src/components/content/settings.tsx:264
+#: src/components/content/settings.tsx:293
 msgid "Expressive palette"
 msgstr "표현력이 풍부한 팔레트"
 
@@ -164,11 +172,15 @@ msgstr "디렉터리를 열지 못했습니다."
 msgid "Fidelity"
 msgstr "피델리티"
 
+#: src/components/content/settings.tsx:266
+msgid "Filters"
+msgstr "필터"
+
 #: src/hooks/translations/useThemeVariantNames.ts:11
 msgid "Fruit Salad"
 msgstr "프루트 샐러드"
 
-#: src/components/content/settings.tsx:248
+#: src/components/content/settings.tsx:281
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "일반"
@@ -202,9 +214,9 @@ msgstr "레벨"
 msgid "Level Info"
 msgstr "레벨 정보"
 
-#: src/components/loading.tsx:31
-msgid "Loading {modelName}"
-msgstr "{modelName} 불러오는 중"
+#: src/components/loading.tsx:37
+msgid "Loading {styledModelName}..."
+msgstr "{styledModelName} 로드 중..."
 
 #: src/components/levelView.tsx:55
 msgid "Lvl."
@@ -224,7 +236,7 @@ msgstr "최대 태그 수"
 msgid "Medium"
 msgstr "중간"
 
-#: src/components/content/settings.tsx:150
+#: src/components/content/settings.tsx:160
 msgid "Memory"
 msgstr "메모리"
 
@@ -266,11 +278,11 @@ msgstr "모델을 찾을 수 없습니다!"
 msgid "Model Settings"
 msgstr "모델 설정"
 
-#: src/components/content/settings.tsx:240
+#: src/components/content/settings.tsx:259
 msgid "Models"
 msgstr "모델"
 
-#: src/components/content/settings.tsx:253
+#: src/components/content/settings.tsx:277
 msgid "Monitor clipboard for images"
 msgstr "클립보드에서 이미지 모니터링"
 
@@ -282,11 +294,11 @@ msgstr "모노크롬"
 msgid "Neutral"
 msgstr "뉴트럴"
 
-#: src/components/section.tsx:61
+#: src/components/section.tsx:71
 msgid "No Results"
 msgstr "결과 없음"
 
-#: src/components/content/settings.tsx:105
+#: src/components/content/settings.tsx:115
 msgid "No update available"
 msgstr "사용 가능한 업데이트가 없습니다"
 
@@ -295,7 +307,7 @@ msgid "Open model directory"
 msgstr "모델 디렉터리 열기"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:290
+#: src/components/content/settings.tsx:319
 msgid "Open source licenses"
 msgstr "오픈 소스 라이선스"
 
@@ -311,11 +323,11 @@ msgstr "클립보드의 이미지 붙여넣기"
 msgid "Please download and select a model to get started!"
 msgstr "시작하려면 모델을 다운로드하고 선택해 주세요!"
 
-#: src/components/content/settings.tsx:244
+#: src/components/content/settings.tsx:262
 msgid "Prefer GPU"
 msgstr "GPU 우선 사용"
 
-#: src/components/content/settings.tsx:291
+#: src/components/content/settings.tsx:320
 msgid "Privacy policy"
 msgstr "개인정보 처리방침"
 
@@ -323,11 +335,11 @@ msgstr "개인정보 처리방침"
 msgid "Probability"
 msgstr "확률"
 
-#: src/utils/selector/index.tauri.ts:128
+#: src/utils/selector/index.tauri.ts:102
 msgid "Processing image..."
 msgstr "이미지 처리 중..."
 
-#: src/components/tagText.tsx:192
+#: src/components/tagText.tsx:193
 msgid "Prompt"
 msgstr "프롬프트"
 
@@ -335,7 +347,7 @@ msgstr "프롬프트"
 msgid "Rainbow"
 msgstr "레인보우"
 
-#: src/components/content/settings.tsx:153
+#: src/components/content/settings.tsx:163
 msgid "RAM - App usage"
 msgstr "RAM - 앱 사용량"
 
@@ -343,7 +355,7 @@ msgstr "RAM - 앱 사용량"
 msgid "Rank"
 msgstr "순위"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:284
 msgid "Rank mode"
 msgstr "순위 모드"
 
@@ -362,7 +374,7 @@ msgstr "낮음"
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:77
+#: src/components/header.tsx:78
 msgid "Reset"
 msgstr "초기화"
 
@@ -370,7 +382,7 @@ msgstr "초기화"
 msgid "Reset progress?"
 msgstr "진행 상황을 초기화하시겠습니까?"
 
-#: src/app/(app)/index.tsx:147
+#: src/app/(app)/index.tsx:144
 msgid "Run Inference"
 msgstr "추론 실행"
 
@@ -391,9 +403,13 @@ msgstr "선택"
 msgid "Settings"
 msgstr "설정"
 
-#: src/components/tagText.tsx:157
+#: src/components/tagText.tsx:158
 msgid "Share"
 msgstr "공유"
+
+#: src/components/content/settings.tsx:270
+msgid "Show blacklisted tags"
+msgstr "차단된 태그 표시"
 
 #: src/app/(dialogs)/updateChecker.tsx:44
 #: src/app/(dialogs)/updateChecker.tsx:105
@@ -404,11 +420,11 @@ msgstr "건너뛰기"
 msgid "Source"
 msgstr "출처"
 
-#: src/components/footer.tsx:27
+#: src/components/footer.tsx:26
 msgid "Source code"
 msgstr "소스 코드"
 
-#: src/components/tagText.tsx:193
+#: src/components/tagText.tsx:194
 msgid "Space"
 msgstr "공백"
 
@@ -422,23 +438,28 @@ msgstr "통계"
 msgid "Storage"
 msgstr "저장공간"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Styled"
 msgstr "스타일 적용"
+
+#: src/app/blacklist.tsx:42
+#: src/components/content/settings.tsx:269
+msgid "Tag blacklist"
+msgstr "태그 차단 목록"
 
 #: src/app/(dialogs)/tag.tsx:48
 msgid "Tag count"
 msgstr "태그 개수"
 
-#: src/components/tagText.tsx:196
+#: src/components/tagText.tsx:197
 msgid "Text"
 msgstr "텍스트"
 
-#: src/components/content/settings.tsx:261
+#: src/components/content/settings.tsx:290
 msgid "Theme"
 msgstr "테마"
 
-#: src/components/content/settings.tsx:266
+#: src/components/content/settings.tsx:295
 msgid "Theme mode"
 msgstr "테마 모드"
 
@@ -458,7 +479,7 @@ msgstr "총 추론 횟수"
 msgid "Trackers"
 msgstr "추적기"
 
-#: src/components/tagText.tsx:194
+#: src/components/tagText.tsx:195
 msgid "Underscore"
 msgstr "언더스코어"
 
@@ -471,7 +492,7 @@ msgstr "알 수 없음"
 msgid "Update"
 msgstr "업데이트"
 
-#: src/components/content/settings.tsx:289
+#: src/components/content/settings.tsx:318
 msgid "Update history"
 msgstr "업데이트 내역"
 
@@ -479,11 +500,11 @@ msgstr "업데이트 내역"
 msgid "Upload Image"
 msgstr "이미지 업로드"
 
-#: src/components/content/settings.tsx:256
+#: src/components/content/settings.tsx:285
 msgid "Use external browser"
 msgstr "외부 브라우저 사용"
 
-#: src/components/content/settings.tsx:112
+#: src/components/content/settings.tsx:122
 msgid "Version"
 msgstr "버전"
 
