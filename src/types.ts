@@ -26,6 +26,7 @@ export type TagCategoryType = keyof typeof TagCategories;
 
 export type InferenceTag = {
     label: string;
+    raw_tag: string;
 	probability: number;
     count: number;
     rank?: Omit<RankInfo, 'xp'>

@@ -45,7 +45,7 @@ export const parseResults = (
 
                 const categoryKey = categoryMap[info[1]];
                 const rank = CategoriesUnranked.includes(categoryKey) ? undefined : getTagRank(info[2]);
-                const probTag: InferenceTag = { label: info[0], probability: prob, count: info[2], rank };
+                const probTag: InferenceTag = { label: info[0], raw_tag: info[0], probability: prob, count: info[2], rank };
                 
                 categorizedTags[categoryKey]?.push(probTag);
             }
@@ -59,7 +59,7 @@ export const parseResults = (
 
                 const categoryKey = categoryMap[info[1]];
                 const rank = CategoriesUnranked.includes(categoryKey) ? undefined : getTagRank(info[2]);
-                const probTag: InferenceTag = { label: info[0], probability: prob, count: info[2], rank };
+                const probTag: InferenceTag = { label: info[0], raw_tag: info[0], probability: prob, count: info[2], rank };
                 
                 categorizedTags[categoryKey]?.push(probTag);
             }
