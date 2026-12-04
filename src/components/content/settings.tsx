@@ -27,15 +27,7 @@ import { Variant } from "@material/material-color-utilities";
 import { MaterialColor, MaterialColorOptions } from "material-color-react-native";
 import { useContrastNames } from "../../hooks/translations/useContrastNames";
 import Footer from "../footer";
-
-const PaperSection = (props: ListSectionProps) => {
-    const { colors } = useAppTheme();
-    return(
-        <PaperList.Section {...props} titleStyle={[{color: colors.primary}, props.titleStyle]}>
-            {props.children}
-        </PaperList.Section>
-    );
-};
+import { PaperSection } from "../listSection";
 
 const ExpressiveStyles = [Variant.TONAL_SPOT, Variant.NEUTRAL, Variant.VIBRANT, Variant.EXPRESSIVE];
 const ThemeModeSelection = () => {
@@ -61,7 +53,7 @@ const ThemeModeSelection = () => {
                     }}
                     style={{ margin: 5 }}
                     textStyle={{ textTransform: 'capitalize' }}
-                    disabled={colorSpec === '2025' && Platform.OS !== 'web' && !ExpressiveStyles.includes(Number(mode))}
+                    disabled={colorSpec === '2025' && !ExpressiveStyles.includes(Number(mode))}
                 >
                     {variantNames[mode]}
                 </Chip>
@@ -290,7 +282,7 @@ export const SettingsContent = () => {
             <PaperSection title={t`Theme`}>
                 <List>
                     <ListSwitch title={t`Dark mode`} value={darkMode} onValueChange={onDarkMode} />
-                    {Platform.OS !== 'web' && <ListSwitch title={t`Expressive palette`} value={colorSpec === '2025'} onValueChange={onColorSpec} />}
+                    <ListSwitch title={t`Expressive palette`} value={colorSpec === '2025'} onValueChange={onColorSpec} />
                     <ListItem
                         title={t`Theme mode`}
                         mode="item"
