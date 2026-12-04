@@ -12,7 +12,6 @@ const Footer = () => {
 				flex: 1,
 				justifyContent: 'flex-end',
 				alignItems: 'center',
-				marginTop: 50,
 				paddingBottom: 10,
 				height: '100%',
 			}}
