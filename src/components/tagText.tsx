@@ -15,6 +15,7 @@ import { router } from 'expo-router';
 import { ButtonGroup } from './common/buttonGroup';
 import { useStatsStore } from '../store/stats';
 import { useCategoryTitles } from '../hooks/translations/useCategoryTitles';
+import { TagContextMenuTrigger } from './tagContext';
 
 type CategoryConfig = {
     key: TagCategoryType;
@@ -225,26 +226,51 @@ const IconActionView = ({
     );
 };
 
-const TagItem = ({tag, category, textColor, subtitleColor, bgColor, showRank, rankBgColor, rankColor}: {tag: InferenceTag; category: TagCategoryType; textColor: string; subtitleColor: string; bgColor: string; showRank: boolean; rankBgColor: string; rankColor: string}) => {
+type TagItemProps = {
+    tag: InferenceTag; 
+    category: TagCategoryType; 
+    textColor: string; 
+    subtitleColor: string; 
+    bgColor: string; 
+    showRank: boolean; 
+    rankBgColor: string; 
+    rankColor: string;
+    isBlacklisted: boolean;
+};
+const TagItem = ({
+    tag, category, showRank, isBlacklisted,
+    textColor, subtitleColor, bgColor, rankBgColor, rankColor
+}: TagItemProps) => {
+
     return(
-        <Animated.View layout={SequencedTransition.duration(200)} style={{ overflow: 'hidden', backgroundColor: bgColor, borderWidth: 0.5, borderColor: textColor,  borderRadius: 6}}>
-            <Pressable 
-                style={{paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center'}} 
-                onPress={() => router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } })}
-                onLongPress={() => Platform.OS !== 'web' ? copyToClipboard(tag.label) : null}
-                disabled={(category === 'rating' || category === 'year')}
+        <TagContextMenuTrigger tag={tag} location='bottom' isRating={category === 'rating'} isBlacklisted={isBlacklisted}>
+            <Animated.View 
+                layout={SequencedTransition.duration(200)} 
+                style={{ 
+                    overflow: 'hidden', 
+                    backgroundColor: bgColor, 
+                    borderWidth: 0.5, borderColor: isBlacklisted ? 'transparent' : textColor,  borderRadius: 6
+                }}
             >
-                <Text variant={Platform.OS !== 'web' ? 'labelMedium' : undefined} style={{color: textColor,}}>
-                    {tag.label}
-                </Text>
-                <View style={{paddingLeft: 6,}}>
-                        <Text variant='labelSmall' style={{color: subtitleColor}}>{(tag.probability * 100).toFixed(0)}%</Text>
-                    </View>
-                    {tag.rank && showRank && <View style={{ marginLeft: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius:4, backgroundColor: rankBgColor}}>
-                        <Text variant='labelSmall' style={{color: rankColor}}>{tag.rank.rank}</Text>
-                    </View>}
-            </Pressable>
-        </Animated.View>
+                <Pressable 
+                    style={{paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center'}} 
+                    onPress={() => router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } })}
+                    onLongPress={() => Platform.OS !== 'web' ? copyToClipboard(tag.label) : null}
+                    disabled={(category === 'rating' || category === 'year') || isBlacklisted}
+                >
+                    <Text variant={Platform.OS !== 'web' ? 'labelMedium' : undefined} style={{color: textColor,}}>
+                        {tag.label}
+                    </Text>
+                    <View style={{paddingLeft: 6,}}>
+                            <Text variant='labelSmall' style={{color: subtitleColor}}>{(tag.probability * 100).toFixed(0)}%</Text>
+                        </View>
+                        {tag.rank && showRank && <View style={{ marginLeft: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius:4, backgroundColor: rankBgColor}}>
+                            <Text variant='labelSmall' style={{color: rankColor}}>{tag.rank.rank}</Text>
+                        </View>}
+                </Pressable>
+                {isBlacklisted && <View style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}} />}
+            </Animated.View>
+         </TagContextMenuTrigger>
     );
 };
 type TagTextProps = {
@@ -256,9 +282,11 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
     const { t } = useLingui();
 	const { formattedTags, text, setFormat } = useFormattedTags(tags);
     const isPlainText = useSettingsStore(state => state.tagPlainText);
+    const tagBlacklist = useSettingsStore(state => state.tagBlacklist);
+    const showBlacklisted = useSettingsStore(state => state.showBlTags);
     const rankEnabled = useStatsStore(state => state.isEnabled);
 
-    const categoryKeys = Object.keys(formattedTags);
+    const categoryKeys = Object.keys(tags);
     const categories = Object.fromEntries(
         Object.keys(TagCategories).map(key => [
             key, 
@@ -268,7 +296,7 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
 
     const theme = dark ? 'dark' : 'light';
 
-    const tagData = tags && formattedTags ? categoryKeys
+    const tagData = formattedTags ? categoryKeys
       .filter((cat) => cat !== 'rank')
       .flatMap((cat) =>
         (formattedTags[cat as TagCategoryType] ?? []).map((it) => ({
@@ -277,8 +305,9 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
           category: cat as TagCategoryType,
           textColor: CATEGORY_COLORS[theme][cat as TagCategoryType]?.color ?? colors.onSurface,
           bgColor: CATEGORY_COLORS[theme][cat as TagCategoryType]?.backgroundColor ?? colors.surfaceContainer,
+          blacklisted: tagBlacklist.includes(it.raw_tag)
         }))
-      ) : [];
+      ).filter((v) => showBlacklisted ? true : !v.blacklisted) : [];
 
     const tagLength = tagData.length;
 
@@ -306,6 +335,7 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
                                 showRank={rankEnabled}
                                 rankColor={colors.onSurface}
                                 rankBgColor={colors.surfaceContainerLow}
+                                isBlacklisted={item.blacklisted}
                             />
                         ))}
                     </PulseView>
