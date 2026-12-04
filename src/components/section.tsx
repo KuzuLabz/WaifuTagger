@@ -1,12 +1,13 @@
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { InferenceTag, InferenceTags } from '../types';
 import { Text, useTheme } from 'react-native-paper';
 import Result from './result';
-import { copyToClipboard } from '../utils/utils';
 import { useLingui } from '@lingui/react/macro';
 import { ModelSettings } from '../store/models';
 import { useStatsStore } from '../store/stats';
 import { useCategoryTitles } from '../hooks/translations/useCategoryTitles';
+import { useSettingsStore } from '../store/settings';
+import { TagContextMenuTrigger } from './tagContext';
 
 type RatingsProps = {
 	title: keyof ModelSettings['thresholds'];
@@ -20,13 +21,15 @@ const ResultSection = ({ tags, title, onTagSelect }: RatingsProps) => {
 	const { colors } = useTheme();
     const { t } = useLingui();
     const categoryTrans = useCategoryTitles();
+    const tagBlacklist = useSettingsStore(state => state.tagBlacklist);
+    const showBlacklisted = useSettingsStore(state => state.showBlTags);
     const isRankEnabled = useStatsStore((state) => state.isEnabled);
 
 	if (!tags) return;
 
 	return (
-		<View style={{ marginVertical: 10 }}>
-			<View style={{ marginLeft: 10, flexDirection: 'row', alignItems: 'center' }}>
+		<View style={{paddingVertical: 10 }}>
+			<View style={{ marginLeft: 12, flexDirection: 'row', alignItems: 'center' }}>
 				<Text variant="headlineSmall">{categoryTrans[title]}</Text>
 				<View
                     style={{
@@ -45,18 +48,25 @@ const ResultSection = ({ tags, title, onTagSelect }: RatingsProps) => {
 			</View>
 			<View style={{ alignSelf: 'center', width: '95%', padding: 10 }}>
 				{tags.length > 0 ? (
-					tags.map((tag, idx) => (
-						<Pressable
-							key={idx}
-							onPress={() => {
-								!nonBooruTags.includes(title) && onTagSelect(tag);
-							}}
-							onLongPress={() => copyToClipboard(tag.label)}
-							disabled={title === 'rating'}
-						>
-							<Result {...tag} rank={isRankEnabled ? tag.rank : undefined} />
-						</Pressable>
-					))
+					tags.map((tag, idx) => {
+                        const isBlacklisted = tagBlacklist.includes(tag.label)
+                        if (isBlacklisted && !showBlacklisted) {
+                            return;
+                        }
+                        return(
+                            <TagContextMenuTrigger key={idx} tag={tag} isRating={title === 'rating'} isBlacklisted={isBlacklisted}>
+                                <Pressable
+                                    onPress={() => {
+                                        !nonBooruTags.includes(title) && onTagSelect(tag);
+                                    }}
+                                    // onLongPress={Platform.OS !== 'web' ? () => copyToClipboard(tag.label) : undefined}
+                                    disabled={title === 'rating'}
+                                >
+                                    <Result {...tag} rank={isRankEnabled ? tag.rank : undefined} isBlacklisted={isBlacklisted} />
+                                </Pressable>
+                            </TagContextMenuTrigger>
+                        );
+                    })
 				) : (
 					<Text>{t`No Results`}</Text>
 				)}
