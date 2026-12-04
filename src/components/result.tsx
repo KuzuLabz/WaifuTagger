@@ -2,7 +2,7 @@ import { Platform, View, ViewStyle } from 'react-native';
 import { Divider, ProgressBar, Text, useTheme } from 'react-native-paper';
 import { InferenceTag } from '../types';
 
-const Result = ({ label, probability, rank }: InferenceTag) => {
+const Result = ({ label, probability, rank, isBlacklisted }: InferenceTag & { isBlacklisted?: boolean }) => {
 	const { colors } = useTheme();
 	return (
 		<View
@@ -15,7 +15,7 @@ const Result = ({ label, probability, rank }: InferenceTag) => {
 		>
 			{Platform.OS === 'web' ? (
 				<View style={{ height: 6 }}>
-					<ProgressBar progress={probability} style={[{ borderRadius: 12 }]} />
+					<ProgressBar progress={probability} color={isBlacklisted && colors.surfaceVariant} style={[{ borderRadius: 12 }]} />
 				</View>
 			) : (
 				<ProgressBar progress={probability} style={[{ borderRadius: 12 }]} />
@@ -27,14 +27,14 @@ const Result = ({ label, probability, rank }: InferenceTag) => {
 					alignItems: 'center',
 				}}
 			>
-				<Text variant="titleMedium" style={{justifyContent: 'center'}}>
+				<Text variant="titleMedium" style={{justifyContent: 'center', color: isBlacklisted ? colors.onSurfaceVariant : colors.onSurface}}>
                     {label}
                 </Text>
                 {rank && <View style={{paddingHorizontal: 6, paddingVertical: 2, justifyContent: 'center', backgroundColor: colors.backdrop, marginLeft: 6, borderRadius: 6}}>
                         <Text variant='labelMedium'>{rank.rank}</Text>
                     </View>}
 				<View style={{ flex: 1, justifyContent: 'center', marginHorizontal: 10 }}>
-					<Divider style={{ backgroundColor: colors.primary }} />
+					<Divider style={{ backgroundColor: isBlacklisted ? colors.surfaceVariant : colors.primary }} />
 				</View>
 				<Text>{(probability * 100).toFixed(0)}%</Text>
 			</View>
