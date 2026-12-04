@@ -1,53 +1,38 @@
 import { WebThemeProvider } from '../../providers/webTheme';
-import { M3eDialog, M3eDialogAction, M3eDialogElement } from '@m3e/react/dialog';
-import { M3eButton } from '@m3e/react/button';
-import { ReactNode, useRef } from 'react';
 import { DialogProps } from './types';
 import { router } from 'expo-router';
+import { Button, Dialog as PaperDialog } from 'react-native-paper';
 
-const DialogAction = ({children, autoDismiss = true}: {children: ReactNode; autoDismiss?: boolean}) => {
-    if (autoDismiss) {
-        return(
-            <M3eDialogAction returnValue='ok'>
-                {children}
-            </M3eDialogAction>
-        );
-    }
+export const Dialog = (props: DialogProps) => {
+    const ContentContainer =  props.scrollable ? PaperDialog.ScrollArea : PaperDialog.Content;
 
-    return children
-};
-
-export const Dialog = ({ dismissable = true, ...props}: DialogProps) => {
-    const dialogRef = useRef<M3eDialogElement>(null); 
-
-    const handleClosed = (event: Event) => {
-        if (event.target === dialogRef.current || event.target === event.currentTarget) {
-            (new Promise(resolve => setTimeout(resolve, 100))).then(() => {
-                router.canGoBack() && router.back();
-            });
-            
-        }
+    const onDismiss = () => {
+        props.onDismiss?.();
+        router.back();
     };
 
-	return (
+    return(
+        // TODO: animate once react-native-paper v6 releases
         <WebThemeProvider>
-            <M3eDialog  
-                ref={dialogRef} 
-                open
-                dismissible={dismissable} 
-                onClosed={handleClosed}
-                //@ts-expect-error web only styles
-                style={{'--m3e-dialog-min-width': '75%', '--m3e-dialog-max-width': 1080}}
-            >
-                <span slot="header">{props.title}</span>
-                {props.children}
-                <div slot="actions" {...({ end: "" } as any)}>
-                    {props.actions.map((action, idx) => 
-                        <M3eButton autoFocus onClick={action.onPress} key={idx}><DialogAction autoDismiss={typeof action.autoDismiss === 'boolean' ? action.autoDismiss : true}>{action.title}</DialogAction></M3eButton>
+            <PaperDialog {...props} onDismiss={onDismiss} style={{alignSelf: 'center', width:'100%', maxWidth: 1080}}>
+                <PaperDialog.Title>{props.title}</PaperDialog.Title>
+                <ContentContainer>
+                    {props.children}
+                </ContentContainer>
+                <PaperDialog.Actions>
+                    {props.actions.map((action) => 
+                        <Button 
+                            key={action.title} 
+                            mode='text' 
+                            onPress={() => {action.onPress?.(); (typeof action.autoDismiss === 'boolean' ? action.autoDismiss : true) && router.back();}}
+                        >
+                            {action.title}
+                        </Button>
                     )}
-                </div>
-            </M3eDialog>
+                </PaperDialog.Actions>
+            </PaperDialog>
         </WebThemeProvider>
     );
 };
+
 
