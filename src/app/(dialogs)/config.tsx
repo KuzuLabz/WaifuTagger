@@ -12,6 +12,7 @@ import { useCategoryTitles } from "../../hooks/translations/useCategoryTitles";
 import { useWindowWidthClass, WindowWidthClass } from "../../hooks/useWindowWidthClass";
 import { SideSheet } from "../../components/dialogs/sidesheet";
 import { router } from "expo-router";
+import { PaperSection } from "../../components/listSection";
 
 const ConfigDialog = () => {
     const { t } = useLingui();
@@ -63,7 +64,7 @@ const ConfigDialog = () => {
                         }
                     ]}
                 >
-                    <PaperList.Section title={t`Max tags`}>
+                    <PaperSection title={t`Max tags`}>
                         <List>
                             <ListSlider 
                                 title={cats.general} 
@@ -74,8 +75,8 @@ const ConfigDialog = () => {
                                 onValueChange={(v) => updateMaxTags(v)} 
                             />
                         </List>
-                    </PaperList.Section>
-                    <PaperList.Section title={t`Minimum thresholds`}>
+                    </PaperSection>
+                    <PaperSection title={t`Minimum thresholds`}>
                         <List>
                             {categoryOrder.filter((c) => MODEL_CATALOG[selected.type].categories.includes(c.category)).map((c, idx) => c.enabled && (
                                 <ListSlider
@@ -89,7 +90,7 @@ const ConfigDialog = () => {
                                 />
                             ))}
                         </List>
-                    </PaperList.Section>
+                    </PaperSection>
                 </SideSheet>
             );
         }
