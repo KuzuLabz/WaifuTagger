@@ -12,7 +12,8 @@ const processTags = (
     tags: InferenceTags,
     order: SettingsState['categoryOrder'],
     included: SettingsState['included'],
-    textFormat: TextFormat
+    textFormat: TextFormat,
+    blacklist: string[],
 ) => {
     if (!tags) {
         return { formattedTags: null, text: '' };
@@ -46,7 +47,11 @@ const processTags = (
             const tag = categoryTags[i];
             const newLabel = transformLabel(tag.label);
             
-            formattedCategoryTags[i] = { ...tag, label: newLabel };
+            formattedCategoryTags[i] = { ...tag, label: newLabel, raw_tag: tag.label };
+
+            if (blacklist.includes(tag.raw_tag)) {
+                continue;
+            }
             textLabels.push(newLabel);
         }
 
@@ -59,7 +64,10 @@ const processTags = (
     };
 };
 
+
+
 export const useFormattedTags = (tags: InferenceTags) => {
+    const blacklist = useSettingsStore((state) => state.tagBlacklist);
     const textFormat = useSettingsStore((state) => state.textFormat);
     const included = useSettingsStore((state) => state.included);
     const order = useSettingsStore((state) => state.categoryOrder);
@@ -69,7 +77,7 @@ export const useFormattedTags = (tags: InferenceTags) => {
         return { formattedTags: null, text: '', setFormat: () => {} };
     }
 
-    const { formattedTags, text } = processTags(tags, order, included, textFormat);
+    const { formattedTags, text } = processTags(tags, order, included, textFormat, blacklist);
 
     const setFormat = () => {
         const currentIndex = FORMATS.indexOf(textFormat);
