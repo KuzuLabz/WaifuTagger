@@ -1,4 +1,4 @@
-import { Chip, List as PaperList, Text } from "react-native-paper";
+import { Chip, ListSectionProps, List as PaperList, Text } from "react-native-paper";
 import { ListSwitch } from "../common/switch";
 import { Platform, View } from "react-native";
 import { useLingui } from "@lingui/react/macro";
@@ -26,6 +26,16 @@ import { PRIVACY_POLICY_URL, RELEASES_URL } from "../../constants";
 import { Variant } from "@material/material-color-utilities";
 import { MaterialColor, MaterialColorOptions } from "material-color-react-native";
 import { useContrastNames } from "../../hooks/translations/useContrastNames";
+import Footer from "../footer";
+
+const PaperSection = (props: ListSectionProps) => {
+    const { colors } = useAppTheme();
+    return(
+        <PaperList.Section {...props} titleStyle={[{color: colors.primary}, props.titleStyle]}>
+            {props.children}
+        </PaperList.Section>
+    );
+};
 
 const ExpressiveStyles = [Variant.TONAL_SPOT, Variant.NEUTRAL, Variant.VIBRANT, Variant.EXPRESSIVE];
 const ThemeModeSelection = () => {
@@ -147,7 +157,7 @@ const MemoryViewer = () => {
     }
 
     return(
-        <PaperList.Section title={t`Memory`} titleStyle={{color: colors.primary}}>
+        <PaperSection title={t`Memory`}>
             <List>
                 <ListItem
                     title={t`RAM - App usage`}
@@ -177,13 +187,11 @@ const MemoryViewer = () => {
                     } 
                 />}
             </List>
-        </PaperList.Section>
+        </PaperSection>
     );
 };
 
 export const SettingsContent = () => {
-    const { colors } = useAppTheme();
-
     const autoInfer = useSettingsStore(state => state.autoInfer);
     const copyTagsToClipboard = useSettingsStore(state => state.copyTagsToClipboard);
     const clipboardMonitor = useSettingsStore(state => state.clipboardMonitor);
@@ -193,6 +201,8 @@ export const SettingsContent = () => {
     const autoUpdate = useSettingsStore(state => state.autoUpdate);
     const preferGpu = useSettingsStore(state => state.preferGpu);
     const updateSettings = useSettingsStore(state => state.updateSettings);
+
+    const showBlTags = useSettingsStore(state => state.showBlTags);
 
     // theme
     const darkMode = useThemeStore(state => state.darkMode);
@@ -217,6 +227,15 @@ export const SettingsContent = () => {
         router.navigate('categories');
     };
 
+    const onTagBlacklist = () => {
+        Platform.OS === 'web' && router.back();
+        router.navigate('blacklist');
+    };
+
+    const onBlacklistTagVis = (val: boolean) => {
+        updateSettings({showBlTags: val});
+    };
+
     const onDarkMode = (val: boolean) => {
         updateTheme({darkMode: val});
         if (getCurrentPlatform() === 'desktop') {
@@ -237,28 +256,38 @@ export const SettingsContent = () => {
 
     return(
         <View>
-            <PaperList.Section title={t`Models`} titleStyle={{color: colors.primary}} style={{gap: 6}}>
+            <PaperSection title={t`Models`} style={{gap: 6}}>
                 <List>
                     <ListItem title={t`Change model`} onPress={onChangeModel} />
-                    <ListItem title={t`Categories`} onPress={onCategoryOrder} />
                     {Platform.OS === 'web' && platform !== 'linux' && <ListSwitch title={t`Prefer GPU`} value={preferGpu} onValueChange={(val) => updateSettings({preferGpu: val})} />}
                     {Platform.OS === 'web' && <ListItem title={t`Execution Provider`} description={execProvider} mode="item" />}
                 </List>
-            </PaperList.Section>
-            <PaperList.Section title={t`General`} titleStyle={{color: colors.primary}}>
+            </PaperSection>
+            <PaperSection title={t`Filters`}>
                 <List>
-                    <ListSwitch title={t`Auto inference`} value={autoInfer} onValueChange={(val) => updateSettings({autoInfer: val})} />
+                    <ListItem title={t`Categories`} onPress={onCategoryOrder} />
+                    <ListItem title={t`Tag blacklist`} onPress={onTagBlacklist} />
+                    <ListSwitch title={t`Show blacklisted tags`} value={showBlTags} onValueChange={onBlacklistTagVis} />
+                </List>
+            </PaperSection>
+            <PaperSection title={t`Clipboard`}>
+                <List>
                     <ListSwitch title={t`Auto copy tags`} value={copyTagsToClipboard} onValueChange={(val) => updateSettings({copyTagsToClipboard: val})} />
                     {getCurrentPlatform() === 'desktop' && (
                         <ListSwitch title={t`Monitor clipboard for images`} value={clipboardMonitor} onValueChange={(val) => updateSettings({clipboardMonitor: val})} />
                     )}
+                </List>
+            </PaperSection>
+            <PaperSection title={t`General`}>
+                <List>
+                    <ListSwitch title={t`Auto inference`} value={autoInfer} onValueChange={(val) => updateSettings({autoInfer: val})} />
                     <ListSwitch title={t`Rank mode`} value={isRankEnabled} onValueChange={(val) => setIsRankEnabled(val)} />
                     <ListSwitch title={t`Use external browser`} value={extBrowser} onValueChange={(val) => updateSettings({extBrowser: val})} />
                     <ListSwitch title={t`Check for updates on startup`} value={autoUpdate} onValueChange={(val) => updateSettings({ autoUpdate: val })} />
                     <LanguageList />
                 </List>
-             </PaperList.Section>
-            <PaperList.Section title={t`Theme`} titleStyle={{color: colors.primary}}>
+             </PaperSection>
+            <PaperSection title={t`Theme`}>
                 <List>
                     <ListSwitch title={t`Dark mode`} value={darkMode} onValueChange={onDarkMode} />
                     {Platform.OS !== 'web' && <ListSwitch title={t`Expressive palette`} value={colorSpec === '2025'} onValueChange={onColorSpec} />}
@@ -281,16 +310,17 @@ export const SettingsContent = () => {
                         }
                     />
                 </List>
-            </PaperList.Section>
+            </PaperSection>
             <MemoryViewer />
-            <PaperList.Section title={t`About`} titleStyle={{color: colors.primary}}>
+            <PaperSection title={t`About`}>
                 <List>
                     <UpdateListItem />
                     <ListItem title={t`Update history`} onPress={() => openBrowser(RELEASES_URL, undefined, 'WaifuTagger - Releases')} />
                     {Platform.OS !== 'web' && <ListItem title={t`Open source licenses`} onPress={onLicense} />}
                     <ListItem title={t`Privacy policy`} onPress={() => openBrowser(PRIVACY_POLICY_URL, undefined, 'WaifuTagger - Privacy Policy')} />
                 </List>
-            </PaperList.Section>
+            </PaperSection>
+            <Footer />
         </View>
     );
 };
