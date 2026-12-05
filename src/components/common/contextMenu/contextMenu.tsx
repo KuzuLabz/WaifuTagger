@@ -53,7 +53,7 @@ export function ContextMenuTrigger<const T extends readonly ContextMenuAction[]>
 
     return (
         <div onContextMenu={handleContextMenu} style={{ display: "contents" }}>
-            {location === 'cursor' && children}
+            {(location === 'cursor' || disabled) && children}
             {!disabled && <Menu 
                 visible={vis}
                 onDismiss={() => setVis(false)}
