@@ -221,7 +221,7 @@ const TagItem = ({
                 }}
             >
                 <Pressable 
-                    style={{paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center'}} 
+                    style={{paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}} 
                     onPress={() => router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } })}
                     onLongPress={() => Platform.OS !== 'web' ? copyToClipboard(tag.label) : null}
                     disabled={(category === 'rating' || category === 'year') || isBlacklisted}
@@ -230,11 +230,13 @@ const TagItem = ({
                         {tag.label}
                     </Text>
                     <View style={{paddingLeft: 6,}}>
-                            <Text variant='labelSmall' style={{color: subtitleColor}}>{(tag.probability * 100).toFixed(0)}%</Text>
-                        </View>
-                        {tag.rank && showRank && <View style={{ marginLeft: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius:4, backgroundColor: rankBgColor}}>
+                        <Text variant='labelSmall' style={{color: subtitleColor}}>{(tag.probability * 100).toFixed(0)}%</Text>
+                    </View>
+                    {tag.rank && showRank && 
+                        <View style={{ marginLeft: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius:4, backgroundColor: rankBgColor}}>
                             <Text variant='labelSmall' style={{color: rankColor}}>{tag.rank.rank}</Text>
-                        </View>}
+                        </View>
+                    }
                 </Pressable>
                 {isBlacklisted && <View style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}} />}
             </Animated.View>
@@ -255,7 +257,7 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
     const showBlacklisted = useSettingsStore(state => state.showBlTags);
     const rankEnabled = useStatsStore(state => state.isEnabled);
 
-    const categoryKeys = Object.keys(tags);
+    const categoryKeys = Object.keys(formattedTags);
     const categories = Object.fromEntries(
         Object.keys(TagCategories).map(key => [
             key, 
