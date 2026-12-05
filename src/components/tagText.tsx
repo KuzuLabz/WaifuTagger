@@ -243,9 +243,10 @@ const TagItem = ({
 };
 type TagTextProps = {
 	tags: InferenceTags;
+    totalTags: number;
     isLoading: boolean;
 };
-const TagText = ({ tags, isLoading }: TagTextProps) => {
+const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
     const { colors, dark } = useAppTheme();
     const { t } = useLingui();
 	const { formattedTags, text, setFormat } = useFormattedTags(tags);
@@ -278,6 +279,7 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
       ).filter((v) => showBlacklisted ? true : !v.blacklisted) : [];
 
     const tagLength = tagData.length;
+    const tagAmountText = `${tagLength} / ${totalTags}`;
 
 	return (
 		<View style={{paddingBottom: 12}}>
@@ -319,7 +321,7 @@ const TagText = ({ tags, isLoading }: TagTextProps) => {
                     }}
                 >
                     <View style={{paddingLeft: 10}}>
-                        <Text variant='labelLarge' style={{color: colors.onSurface}}>{t`${tagLength} Tags`}</Text>
+                        <Text variant='labelLarge' style={{color: colors.onSurface}}>{t`${tagAmountText} Tags`}</Text>
                     </View>
                     <View style={{flexDirection: 'row'}}>
                         {getPlatformOS() !== 'linux' && 
