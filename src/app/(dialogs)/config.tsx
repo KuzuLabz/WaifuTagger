@@ -34,6 +34,7 @@ const ConfigDialog = () => {
 
     const onSave = () => {
         updateSettings(newConfig);
+        router.back();
     };
 
     const onClose = () => {
