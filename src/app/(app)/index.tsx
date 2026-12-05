@@ -52,6 +52,13 @@ const App = () => {
     const { formattedTags, text } = useFormattedTags(adjustedTags);
     const lastCopiedText = useRef<string | null>(null);
 
+    const totalTags = tags
+    ? Object.values(tags).reduce(
+        (total, value) => total + (Array.isArray(value) ? value.length : 0),
+        0,
+    )
+    : 0;
+
     const onTagSelect = (tag: InferenceTag) => {
         router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } });
     };
@@ -151,7 +158,7 @@ const App = () => {
                         </View>
                         {adjustedTags ? (
                             <>
-                                <TagText tags={adjustedTags} isLoading={isInferLoading} />
+                                <TagText tags={adjustedTags} totalTags={totalTags} isLoading={isInferLoading} />
                                 {isPlainText && <View>
                                     {categoryOrder.map((item) =>  item.enabled && (hideEmpty ? adjustedTags[item.category].length > 0 : true) && (
                                         <ResultSection
