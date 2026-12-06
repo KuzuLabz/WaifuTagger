@@ -78,12 +78,14 @@ const App = () => {
     ) : (
         <WebThemeProvider>
             <SafeAreaView
+                edges={['left', 'right', 'bottom']}
                 style={{
+                    flex: 1,
                     backgroundColor: colors.surface,
-                    height: '100%',
                 }}
             >
                 <ScrollViewStyled
+                    contentContainerStyle={{ paddingBottom: 24 }}
                     keyboardDismissMode="on-drag"
                 >
                     <View >
@@ -173,15 +175,6 @@ const App = () => {
                         ) : null}
                     </View>
                 </ScrollViewStyled>
-                <View
-                    style={{
-                        position: 'absolute',
-                        top: 0,
-                        width: '100%',
-                        height: StatusBar.currentHeight,
-                        backgroundColor: colors.surface,
-                    }}
-                />
             </SafeAreaView>
         </WebThemeProvider>
     );
