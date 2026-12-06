@@ -1,6 +1,17 @@
 import { Platform, View, ViewStyle } from 'react-native';
 import { Divider, ProgressBar, Text, useTheme } from 'react-native-paper';
 import { InferenceTag } from '../types';
+import { ReactNode } from 'react';
+
+const ProgressBarWrapper = ({children}: {children: ReactNode}) => {
+    if (Platform.OS === 'web') {
+        <View style={{ height: 6 }}>
+            {children}
+        </View>
+    }
+
+    return children;
+};
 
 const Result = ({ label, probability, rank, isBlacklisted }: InferenceTag & { isBlacklisted?: boolean }) => {
 	const { colors } = useTheme();
@@ -13,13 +24,9 @@ const Result = ({ label, probability, rank, isBlacklisted }: InferenceTag & { is
 				}),
 			]}
 		>
-			{Platform.OS === 'web' ? (
-				<View style={{ height: 6 }}>
-					<ProgressBar progress={probability} color={isBlacklisted && colors.surfaceVariant} style={[{ borderRadius: 12 }]} />
-				</View>
-			) : (
-				<ProgressBar progress={probability} style={[{ borderRadius: 12 }]} />
-			)}
+			<ProgressBarWrapper>
+                <ProgressBar progress={probability} color={isBlacklisted && colors.surfaceVariant} style={[{ borderRadius: 12 }]} />
+            </ProgressBarWrapper>
 			<View
 				style={{
 					flexDirection: 'row',
