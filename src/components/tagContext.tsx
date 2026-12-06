@@ -5,13 +5,15 @@ import { copyToClipboard } from "../utils/utils";
 import { ContextMenuTrigger } from "./common/contextMenu/contextMenu";
 
 type TagContextMenuTriggerProps = {
+    vis?: boolean;
+    onDismiss?: () => void;
     tag: InferenceTag; 
     isRating: boolean; 
     isBlacklisted: boolean; 
     children: ReactElement;
     location?: ComponentProps<typeof ContextMenuTrigger>['location'];
 };
-export const TagContextMenuTrigger = ({tag, location, isRating, isBlacklisted, children}: TagContextMenuTriggerProps) => {
+export const TagContextMenuTrigger = ({ vis, onDismiss, tag, location, isRating, isBlacklisted, children}: TagContextMenuTriggerProps) => {
     const onContextItemPress = (id: string) => {
         switch (id) {
             case 'copy':
@@ -27,6 +29,8 @@ export const TagContextMenuTrigger = ({tag, location, isRating, isBlacklisted, c
 
     return(
         <ContextMenuTrigger 
+            vis={vis}
+            onDismiss={onDismiss}
             actions={[
                 {id: 'copy', title: 'Copy', icon: 'content-copy'},
                 {id: 'blacklist', title: isBlacklisted ? 'Remove from blacklist' : 'Add to blacklist', icon: isBlacklisted ? 'tag-minus-outline' : 'tag-plus-outline'},
