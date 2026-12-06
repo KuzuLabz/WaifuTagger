@@ -1,7 +1,7 @@
-import { Text } from 'react-native-paper';
-import { useLingui } from '@lingui/react/macro';
+import { Text, TextProps } from 'react-native-paper';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useAppTheme } from '../providers/theme';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useModelsStore } from '../store/models';
 import { MODEL_CATALOG } from '../constants';
 import { LoadingIndicator } from './common/loadingIndicator';
@@ -13,11 +13,7 @@ const LoadingView = () => {
 
     const modelName = selected?.type ? MODEL_CATALOG[selected.type]?.name ?? '' : '';
 
-    const styledModelName = (
-        <Text variant="headlineMedium" style={{ fontStyle: "italic" }}>
-            {modelName}
-        </Text>
-    );
+    const textVariant: TextProps<any>['variant'] = Platform.OS === 'web' ? "headlineMedium" : 'titleLarge';
 
     if (!selected) {
         return null;
@@ -30,11 +26,15 @@ const LoadingView = () => {
 				justifyContent: 'center',
 				alignItems: 'center',
 				gap: 12,
-                backgroundColor: colors.surface
+                backgroundColor: colors.surface,
+                // flexWrap: 'wrap',
+                padding: 16,
 			}}
 		>
-            <LoadingIndicator hosted />
-            <Text variant="headlineMedium">{t`Loading ${styledModelName}...`}</Text>
+            <LoadingIndicator hosted size='large' />
+            <Trans>
+                <Text variant={textVariant} style={{textAlign: 'center'}}>Loading <Text variant={textVariant} style={{ fontStyle: "italic" }}>{modelName}...</Text></Text>
+            </Trans>
 		</View>
 	);
 };
