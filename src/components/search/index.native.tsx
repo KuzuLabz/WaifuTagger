@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { TextInputInstance, View } from "react-native";
-import { Searchbar } from "react-native-paper";
+import { ScrollView, TextInputInstance, View } from "react-native";
+import { Divider, Searchbar } from "react-native-paper";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { List, ListItem } from "../common/list";
 import { SearchBarViewProps } from "./types";
@@ -35,11 +35,12 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                 style={{backgroundColor: colors.surfaceContainerHigh}}
             />
             {isExpanded && query.length > 0 && 
-                <Animated.View entering={FadeIn} exiting={FadeOut} style={{position: 'absolute', top: barHeight + 4, width: '100%'}}>
+                <Animated.View entering={FadeIn} exiting={FadeOut} style={{position: 'absolute', zIndex: 1, top: barHeight + 4, width: '100%'}}>
                     <List style={{gap: 0}}>
                         <ListItem title={query} onPress={() => onSelection(query)} backgroundColor={colors.surfaceContainerHigh} disableHoverAnim />
+                        <Divider />
                         {results?.map((t, idx) => 
-                            <ListItem key={idx} title={t} backgroundColor={colors.surfaceContainerHigh} disableHoverAnim />
+                            <ListItem key={idx} title={t} backgroundColor={colors.surfaceContainerHigh} onPress={() => onSelection(t)} disableHoverAnim />
                         )}
                     </List>
                 </Animated.View>
