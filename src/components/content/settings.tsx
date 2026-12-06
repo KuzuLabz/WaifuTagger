@@ -37,13 +37,15 @@ const ThemeModeSelection = () => {
 
     const variantNames = useThemeVariantNames();
 
+    const isExpressiveSpec = colorSpec === '2025';
+
     const onModeSelect = (mode: string) => {
         updateTheme({colorMode: Number(mode)});
     };
 
     return (
         <>
-            {Object.keys(variantNames).sort().map((mode, idx) => (
+            {Object.keys(variantNames).sort().map((mode, idx) => colorSpec === '2025' && !ExpressiveStyles.includes(Number(mode)) ? null : (
                 <Chip
                     key={idx}
                     mode={Number(mode) === colorMode ? "flat" : 'outlined'}
@@ -53,7 +55,7 @@ const ThemeModeSelection = () => {
                     }}
                     style={{ margin: 5 }}
                     textStyle={{ textTransform: 'capitalize' }}
-                    disabled={colorSpec === '2025' && !ExpressiveStyles.includes(Number(mode))}
+                    disabled={isExpressiveSpec && !ExpressiveStyles.includes(Number(mode))}
                 >
                     {variantNames[mode]}
                 </Chip>
@@ -207,8 +209,6 @@ export const SettingsContent = () => {
     
     const { t } = useLingui();
 
-    const platform = Platform.OS === 'web' ? osType() : null;
-
     const onChangeModel = () => {
         Platform.OS === 'web' && router.back();
         router.navigate('models');
@@ -238,7 +238,10 @@ export const SettingsContent = () => {
 
     const onColorSpec = (val: boolean) => {
         const spec: MaterialColorOptions['specVersion'] = val ? '2025' : '2021';
-        useThemeStore.setState((state) => ({...state, colorSpec: spec, colorMode: (val && !ExpressiveStyles.includes(state.colorMode)) ? Variant.EXPRESSIVE : state.colorMode}))
+        updateTheme({
+            colorSpec: spec,
+        })
+        useThemeStore.setState((state) => ({...state, colorMode: (val && !ExpressiveStyles.includes(state.colorMode)) ? Variant.VIBRANT : state.colorMode}))
     };
 
     const onLicense = () => {
