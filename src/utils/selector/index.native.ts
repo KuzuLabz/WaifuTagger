@@ -3,7 +3,7 @@ import { useImageStore } from "../../store/image";
 import { ImageControllerType } from "./types";
 import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
-import { Platform } from "react-native";
+import { Image, Platform } from "react-native";
 import { useSettingsStore } from "../../store/settings";
 import { loadImage } from "react-native-nitro-image";
 import { t } from "@lingui/core/macro";
@@ -61,9 +61,10 @@ export const ImageController: ImageControllerType = {
     },
     fromUrl: fromUrl,
     fromIntent: async (uri) => {
-        const image = new File(uri);
+        const image = new File(uri.replace('file:/', 'file:///'));
         const hash = await getHash(image);
-        useImageStore.getState().setSelectedImage({uri: image.uri, hash});
+        const size = await Image.getSize(image.uri);
+        useImageStore.getState().setSelectedImage({uri: `data:${image.type};base64,${await image.base64()}`, ...size, mimeType: image.type, hash});
         useSettingsStore.getState().updateLastOpenedDir(image.uri);
     },
     fromPaste: async () => {
