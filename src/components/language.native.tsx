@@ -41,7 +41,7 @@ export const LanguageList = () => {
             title={t`Language`} 
             description={LANGUAGES[lang]} 
             onPress={onLaunch} 
-            trailing={<PaperIcon name="launch" size={24} color={colors.onSurface} />} 
+            trailing={<PaperIcon name="launch" size={24} color={colors.onSurfaceVariant} />} 
             isFirst={false} isLast={true} 
         />
     );
