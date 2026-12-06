@@ -44,13 +44,15 @@ const RootLayout = () => {
     }, []);
 
     useEffect(() => {
-        const handlePaste = (event: KeyboardEvent) => {
-            if (event.ctrlKey && event.key === 'v') {
-                ImageController.fromPaste();
-            }
-        };
-        window.addEventListener('keydown', handlePaste);
-        return () => window.removeEventListener('keydown', handlePaste);
+        if (Platform.OS === 'web') {
+            const handlePaste = (event: KeyboardEvent) => {
+                if (event.ctrlKey && event.key === 'v') {
+                    ImageController.fromPaste();
+                }
+            };
+            window.addEventListener('keydown', handlePaste);
+            return () => window.removeEventListener('keydown', handlePaste);
+        }
     }, []);
 
     useEffect(() => {
@@ -99,6 +101,10 @@ const RootLayout = () => {
                                 <style>{`
                                     div, span, input, textarea {
                                         font-family: 'RobotoFlex_400Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                                    }
+                                    body {
+                                        -webkit-user-select: none; /* Safari / Tauri WebView */
+                                        user-select: none;
                                     }
                                 `}</style>
                             </>
