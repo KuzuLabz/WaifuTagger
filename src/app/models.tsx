@@ -197,7 +197,7 @@ const ModelItem = ({ type }: {type: SupportedModels}) => {
                         disabled={isDownloading} 
                         icon={isSelected ? 'check' : downloads[modelKey] ?  undefined : 'download-outline'} 
                         onPress={onModelAction}
-                        mode="contained"
+                        mode="contained-tonal"
                         style={{flexGrow: 1}}
                     >
                         {!downloads[modelKey] ? t`Download` : isSelected ? t`Deselect` : t`Select`}
