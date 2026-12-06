@@ -6,6 +6,7 @@ import { useLingui } from "@lingui/react/macro";
 import { i18n } from "@lingui/core";
 import { dynamicActivate } from "../locale";
 import { useSettingsStore } from "../store/settings";
+import { useAppTheme } from "../providers/theme";
 
 const LanguageItem = ({ lang, onSelect }: { lang: string; onSelect: (locale: string) => Promise<void> }) => {
     
@@ -20,6 +21,7 @@ const LanguageItem = ({ lang, onSelect }: { lang: string; onSelect: (locale: str
 };
 
 export const LanguageList = () => {
+    const { colors } = useAppTheme();
     const [open, setOpen] = useState(false);
     const lang = useSettingsStore(state => state.language);
     const updateSettings = useSettingsStore(state => state.updateSettings);
@@ -32,7 +34,8 @@ export const LanguageList = () => {
     };
 
     return(
-        <M3eExpandableListItem open={open} onClick={() => setOpen(state => !state)}>
+        // @ts-expect-error
+        <M3eExpandableListItem open={open} onClick={() => setOpen(state => !state)} style={{'--m3e-list-item-container-color': colors.surfaceContainer}}>
             {t`Language`}
             <span slot="supporting-text">{LANGUAGES[lang]}</span>
             <div slot="items">

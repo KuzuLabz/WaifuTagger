@@ -1,6 +1,6 @@
 import { M3eSwitch } from '@m3e/react/switch';
-import { M3eListAction } from "@m3e/react/list";
 import { ListSwitchProps, NativeSwitchProps } from "./types";
+import { ListItem } from '../list';
 
 export const NativeSwitch = ({value, slot, onValueChange}:NativeSwitchProps) => {
     return(
@@ -10,9 +10,10 @@ export const NativeSwitch = ({value, slot, onValueChange}:NativeSwitchProps) => 
 
 export const ListSwitch = ({title, value, onValueChange}: ListSwitchProps) => {
     return(
-        <M3eListAction onClick={() => onValueChange(!value)}>
-            {title}
-            <NativeSwitch slot="trailing" value={value} />
-        </M3eListAction>
+        <ListItem 
+            title={title}
+            onPress={() => onValueChange(!value)}
+            trailing={<NativeSwitch slot='trailing' value={value} />}
+        />
     );
 };

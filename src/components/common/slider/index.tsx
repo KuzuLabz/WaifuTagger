@@ -2,8 +2,8 @@ import { M3eSlider, M3eSliderThumb } from '@m3e/react/slider';
 import { Text } from 'react-native-paper';
 import { Row } from '@expo/ui';
 import { useAppTheme } from '../../../providers/theme';
-import { M3eListItem } from '@m3e/react/list';
 import { ListSliderProps, NativeSliderProps } from './types';
+import { ListItem } from '../list';
 
 export const NativeSlider = ({ value, step, min, max, showValue = true, fractionDigits = 2, onValueChange }: NativeSliderProps) => {
     const { colors } = useAppTheme();
@@ -19,11 +19,11 @@ export const NativeSlider = ({ value, step, min, max, showValue = true, fraction
 
 export const ListSlider = ({ title, fractionDigits = 2, ...props }: ListSliderProps) => {
     return (
-        <M3eListItem>
-            {title}
-            <span slot="supporting-text">
+        <ListItem 
+            title={title}
+            description={
                 <NativeSlider {...props} fractionDigits={fractionDigits} />
-            </span>
-        </M3eListItem>
+            }
+        />
     );
 };
