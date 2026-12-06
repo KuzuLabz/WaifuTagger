@@ -12,7 +12,7 @@ export const getCurrentPlatform = (): Platform => {
 }
 
 export const getPlatformOS = (): PlatformOS => {
-    if (isTauri) {
+    if (isTauri()) {
         return platform();
     } else {
         return RNPlatform.OS;
