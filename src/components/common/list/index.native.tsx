@@ -37,7 +37,7 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
             style={[
                 styles.listItemContainer,
                 getItemRadius(),
-                { backgroundColor: bgColor },
+                { backgroundColor: bgColor, minHeight: 70 },
             ]}
         >
             {leadingIcon?.native && <View style={styles.leadingContainer}><Icon source={leadingIcon.native} size={16} /></View>}
