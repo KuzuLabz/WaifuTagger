@@ -239,7 +239,7 @@ const TagItem = ({
                         </View>
                     }
                 </Pressable>
-                {isBlacklisted && <View pointerEvents="none" style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}} />}
+                {isBlacklisted && <View pointerEvents="none" style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.4)'}} />}
             </Animated.View>
          </TagContextMenuTrigger>
     );
