@@ -11,7 +11,7 @@ export const LoadingIndicator = ({ hosted = false, variant = 'uncontained', size
 
     const Parent = ({children}: {children: ReactNode}) =>  
         hosted 
-        ? <Host matchContents={false} style={{width: '100%'}}>{children}</Host>
+        ? <Host matchContents={true} style={{width: '100%'}}>{children}</Host>
         : <>{children}</>;
     
     return(
