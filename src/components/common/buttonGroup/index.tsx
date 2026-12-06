@@ -7,13 +7,14 @@ export const ButtonGroup = ({ selectedIndex, actions, style = {}, onValueChange 
     return(
         //@ts-expect-error
         <M3eButtonGroup variant="connected" style={{'--md-sys-density-scale': '-2', ...style}}>
-            {actions.map(({label, icon}, idx) => 
+            {actions.map(({label, icon, disabled}, idx) => 
                 <M3eButton 
                     key={idx} 
                     selected={idx === selectedIndex} 
                     toggle 
                     onClick={() => onValueChange(idx)} 
                     variant="tonal"
+                    disabled={disabled}
                 >
                     {icon && <Icon name='database' slot='icon' />}
                     {label}
