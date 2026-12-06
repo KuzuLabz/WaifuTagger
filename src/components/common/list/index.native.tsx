@@ -19,8 +19,7 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
         };
     };
 
-    const bgColor = backgroundColor ??
-        mode === 'action'
+    const bgColor = mode === 'action'
             ? colors.surfaceContainer
             : colors.surfaceContainer;
 
@@ -37,7 +36,7 @@ export const ListItem = ({ title, description, leadingIcon, mode, onPress, trail
             style={[
                 styles.listItemContainer,
                 getItemRadius(),
-                { backgroundColor: bgColor, minHeight: 70 },
+                { backgroundColor: backgroundColor ?? bgColor, minHeight: 70 },
             ]}
         >
             {leadingIcon?.native && <View style={styles.leadingContainer}><Icon source={leadingIcon.native} size={16} /></View>}
@@ -78,8 +77,8 @@ export const List = ({ children, style }: ListProps) => {
         <View style={[styles.listWrapper, style]}>
             {validChildren.map((child, index) => {
                 return React.cloneElement(child as React.ReactElement<ListItemProps>, {
-                    isFirst: index === 0,
-                    isLast: index === totalItems - 1,
+                    isFirst: child.props?.['isFirst'] ?? index === 0,
+                    isLast: child.props?.['isLast'] ?? index === totalItems - 1,
                 });
             })}
         </View>
