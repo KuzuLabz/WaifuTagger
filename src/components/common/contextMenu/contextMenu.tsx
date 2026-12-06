@@ -3,6 +3,7 @@ import { ContextMenuAction, ContextMenuTriggerProps } from './types';
 import { Icon, Menu } from 'react-native-paper';
 import { useAppTheme } from '../../../providers/theme';
 import { Platform } from 'react-native';
+import { WTMenu, WTMenuItem } from './menu';
 
 export function ContextMenuTrigger<const T extends readonly ContextMenuAction[]>({ 
     children, 
@@ -12,7 +13,6 @@ export function ContextMenuTrigger<const T extends readonly ContextMenuAction[]>
     disabled,
     onItemPress
 }: ContextMenuTriggerProps<T>): ReactElement | null {
-    const { colors, fonts } = useAppTheme();
     const [vis, setVis] = useState(false);
     const [anchor, setAnchor] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -33,7 +33,7 @@ export function ContextMenuTrigger<const T extends readonly ContextMenuAction[]>
     };
 
     useEffect(() => {
-        if (!vis) return;
+        if (!vis || Platform.OS !== 'web') return;
 
         const onWindowContextMenu = (e: MouseEvent) => {
             e.preventDefault();
@@ -54,24 +54,21 @@ export function ContextMenuTrigger<const T extends readonly ContextMenuAction[]>
     return (
         <div onContextMenu={handleContextMenu} style={{ display: "contents" }}>
             {(location === 'cursor' || disabled) && children}
-            {!disabled && <Menu 
+            {!disabled && <WTMenu 
                 visible={vis}
                 onDismiss={() => setVis(false)}
                 anchor={location === 'cursor' ? anchor : children}
-                // @ts-expect-error
-                anchorPosition={location !== 'cursor' && location}
-                contentStyle={{backgroundColor: colors.tertiaryContainer, borderRadius: 16, overflow: 'hidden'}}
+                location={location}
             >
                 {actions.map((action) => 
-                    <Menu.Item 
+                    <WTMenuItem
                         key={action.id} 
                         title={action.title} 
-                        onPress={() => handleItemPress(action.id)} 
-                        titleStyle={{...fonts.labelLarge, color: colors.onTertiaryContainer}}
-                        leadingIcon={action.icon ? () => <Icon source={action.icon} size={20} /> : undefined}
+                        onPress={() => handleItemPress(action.id)}
+                        leadingIcon={action.icon as string}
                     />
                 )}
-            </Menu>}
+            </WTMenu>}
         </div>
     );
 };

@@ -12,7 +12,9 @@ export type ContextMenuAction = {
 };
 
 export type ContextMenuTriggerProps<T extends readonly ContextMenuAction[]> = {
+    vis?: boolean;
     actions: T;
+    onDismiss?: () => void;
     onItemPress: (id: T[number]['id']) => void;
     platforms?: typeof Platform.OS[];
     location?: 'cursor' | MenuProps['anchorPosition'];
