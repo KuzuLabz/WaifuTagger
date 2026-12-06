@@ -1,16 +1,17 @@
-import { Column, Host, Row, Text } from '@expo/ui';
-import { Slider as AndroidSlider } from '@expo/ui/jetpack-compose';
+import { Column, Host, Text } from '@expo/ui';
+import { Slider as AndroidSlider, Row } from '@expo/ui/jetpack-compose';
 import { Slider as IosSlider } from '@expo/ui/swift-ui';
 import { Platform } from 'react-native';
 import { useAppTheme } from '../../../providers/theme';
-import { weight } from '@expo/ui/jetpack-compose/modifiers';
+import { fillMaxWidth, weight } from '@expo/ui/jetpack-compose/modifiers';
 import { ReactNode } from 'react';
 import { ListSliderProps, NativeSliderProps } from './types';
+import { ListItem } from '../list';
 
 const Parent = ({children, isHosted}: {isHosted?: boolean; children: ReactNode}) =>  
-    isHosted 
-    ? <Host matchContents>{children}</Host>
-    : <>{children}</>;
+            isHosted 
+            ? <Host matchContents={{vertical: true}}>{children}</Host>
+            : <>{children}</>;
 
 export const NativeSlider = ({ value, max, min, step, fractionDigits = 2, showValue = true, hosted, onValueChange }: NativeSliderProps) => {
     const { colors } = useAppTheme();
@@ -21,7 +22,7 @@ export const NativeSlider = ({ value, max, min, step, fractionDigits = 2, showVa
     
     return(
         <Parent isHosted={hosted}>
-            <Row spacing={12} alignment='center'>
+            <Row verticalAlignment="center" horizontalArrangement={{ spacedBy: 8 }}>
                 {Platform.select({
                     android: 
                         <AndroidSlider 
@@ -37,7 +38,7 @@ export const NativeSlider = ({ value, max, min, step, fractionDigits = 2, showVa
                                 inactiveTickColor: colors.onSecondaryContainer,
                                 inactiveTrackColor: colors.secondaryContainer
                             }}
-                            modifiers={[ weight(0.9)]}
+                            modifiers={[ weight(0.9),]}
                         />,
                     ios: 
                         <IosSlider value={value} min={min} max={max} step={step} onValueChange={onValueChange} />,
@@ -49,14 +50,13 @@ export const NativeSlider = ({ value, max, min, step, fractionDigits = 2, showVa
 };
 
 export const ListSlider = ({ title, fractionDigits = 2, hosted, ...props }: ListSliderProps) => {
-    const { colors } = useAppTheme();
-
     return(
-        <Parent isHosted={hosted}>
-            <Column spacing={6}> 
-                <Text textStyle={{color: colors.onSurface}} style={{paddingTop: 12}}>{title}</Text>
-                <NativeSlider {...props} fractionDigits={fractionDigits} />
-            </Column>
-        </Parent>
+        <ListItem
+            title={title}
+            {...props}
+            description={
+                    <NativeSlider {...props} fractionDigits={fractionDigits} hosted />
+            }
+        />
     );
 };
