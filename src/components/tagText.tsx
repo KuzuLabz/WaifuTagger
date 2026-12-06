@@ -1,4 +1,4 @@
-import { IconButton, Chip, Tooltip, Divider, Text } from 'react-native-paper';
+import { IconButton, Chip, Tooltip, Text } from 'react-native-paper';
 import { copyToClipboard, shareText } from '../utils/utils';
 import { Platform, Pressable, TextStyle, View, ViewStyle } from 'react-native';
 import { useFormattedTags } from '../hooks/useFormattedText';
@@ -9,7 +9,6 @@ import { useAppTheme } from '../providers/theme';
 import Animated, { SequencedTransition, useAnimatedStyle, useSharedValue, withRepeat, withTiming, } from 'react-native-reanimated';
 import { getPlatformOS } from '../utils/platform';
 import { useSettingsStore } from '../store/settings';
-import { canShare } from '@vnidrop/tauri-plugin-share';
 import { CATEGORY_COLORS } from '../constants';
 import { router } from 'expo-router';
 import { ButtonGroup } from './common/buttonGroup';
@@ -172,7 +171,6 @@ const IconActionView = ({
 				<View
 					style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingBottom: 12, paddingTop: 6 }}
 				>
-					
                     <View style={{flex: 1}}>
                         <ButtonGroup 
                             selectedIndex={plainText ? 0 : 1} 
