@@ -82,7 +82,7 @@ const PulseText = ({ children, isLoading, style }: {children: string; isLoading:
 
     const animatedStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
-  return <Animated.Text style={[style, animatedStyle]}>{children}</Animated.Text>;
+  return <Animated.Text style={[style, animatedStyle]} selectable>{children}</Animated.Text>;
 }
 
 const PulseView = ({ children, isLoading, style }: {children: ReactNode | ReactNode[]; isLoading: boolean; style?: ViewStyle}) => {
@@ -209,9 +209,10 @@ const TagItem = ({
     tag, category, showRank, isBlacklisted,
     textColor, subtitleColor, bgColor, rankBgColor, rankColor
 }: TagItemProps) => {
+    const [vis, setVis] = useState(false);
 
     return(
-        <TagContextMenuTrigger tag={tag} location='bottom' isRating={category === 'rating'} isBlacklisted={isBlacklisted}>
+        <TagContextMenuTrigger vis={vis} onDismiss={() => setVis(false)} tag={tag} location='bottom' isRating={category === 'rating'} isBlacklisted={isBlacklisted}>
             <Animated.View 
                 layout={SequencedTransition.duration(200)} 
                 style={{ 
@@ -222,9 +223,9 @@ const TagItem = ({
             >
                 <Pressable 
                     style={{paddingHorizontal: 8, paddingVertical: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}} 
-                    onPress={() => router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } })}
-                    onLongPress={() => Platform.OS !== 'web' ? copyToClipboard(tag.label) : null}
-                    disabled={(category === 'rating' || category === 'year') || isBlacklisted}
+                    onPress={isBlacklisted ? undefined : () => router.navigate({ pathname: '/(dialogs)/tag', params: { tagJson: JSON.stringify(tag) } })}
+                    onLongPress={() => setVis(true)}
+                    disabled={(category === 'rating' || category === 'year')}
                 >
                     <Text variant={Platform.OS !== 'web' ? 'labelMedium' : undefined} style={{color: textColor,}}>
                         {tag.label}
@@ -238,7 +239,7 @@ const TagItem = ({
                         </View>
                     }
                 </Pressable>
-                {isBlacklisted && <View style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}} />}
+                {isBlacklisted && <View pointerEvents="none" style={{ position: 'absolute', width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}} />}
             </Animated.View>
          </TagContextMenuTrigger>
     );
