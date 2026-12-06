@@ -10,14 +10,12 @@ import { useAppTheme } from "../../providers/theme";
 export const SearchBarView = ({ query, placeholder, results = [], onQueryChange, onSelect }: SearchBarViewProps) => {
     const listRef = useRef<TextInputInstance>(null);
     const { colors } = useAppTheme();
-    const [isExpanded, setIsExpanded] = useState(false);
     const [barHeight, setBarHeight] = useState(1);
 
     const onSelection = (text: string) => {
         if (!listRef.current) return;
 
         onSelect(text);
-        setIsExpanded(false);
         onQueryChange('');
     };
 
@@ -28,16 +26,16 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                 value={query} 
                 placeholder={placeholder}
                 placeholderTextColor={colors.onSurfaceVariant}
-                onChangeText={onQueryChange} 
-                onFocus={() => setIsExpanded(true)}
-                onBlur={() => setIsExpanded(false)}
+                onChangeText={onQueryChange}
                 onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
-                style={{backgroundColor: colors.surfaceContainerHigh}}
+                style={{
+                    backgroundColor: colors.surfaceContainerHigh,
+                }}
             />
-            {isExpanded && query.length > 0 && 
+            {query.length > 0 && 
                 <Animated.View entering={FadeIn} exiting={FadeOut} style={{position: 'absolute', zIndex: 1, top: barHeight + 4, width: '100%'}}>
                     <List style={{gap: 0}}>
-                        <ListItem title={query} onPress={() => onSelection(query)} backgroundColor={colors.surfaceContainerHigh} disableHoverAnim />
+                        <ListItem title={query} onPress={() => onSelection(query)} mode="action" backgroundColor={colors.surfaceContainerHigh} disableHoverAnim />
                         <Divider />
                         {results?.map((t, idx) => 
                             <ListItem key={idx} title={t} backgroundColor={colors.surfaceContainerHigh} onPress={() => onSelection(t)} disableHoverAnim />
