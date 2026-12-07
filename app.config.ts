@@ -22,10 +22,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         'expo-font',
         'expo-status-bar',
 		'expo-web-browser',
-        'expo-router',
         'react-native-nitro-device-info',
         '@kesha-antonov/react-native-background-downloader',
         'react-native-legal',
+        [
+            'expo-router',
+            {
+                asyncRoutes: { web: false }
+            }
+        ],
         [
             'expo-localization',
             {
@@ -98,7 +103,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	web: {
 		favicon: './assets/favicon.png',
 		bundler: 'metro',
-        output: 'single'
+        output: 'single',
 	},
 	extra: {
 		eas: {
