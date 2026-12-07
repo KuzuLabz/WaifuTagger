@@ -16,12 +16,12 @@ export const SideSheet = ({ title, children, isPresented, scrollable, actions, a
     const Scrollable = scrollable ? ScrollViewStyled : View;
 
     const entering = useMemo(
-        () => SlideInRight.duration(200),
+        () => SlideInRight.duration(100),
         [],
     );
 
     const exiting = useMemo(
-        () => SlideOutRight.duration(200),
+        () => SlideOutRight.duration(100),
         [],
     );
 
