@@ -1,6 +1,6 @@
 import { Rank, TagCategoryType } from './types';
 import ModelCatalog from './model-list.json';
-import { DeviceInfoModule } from 'react-native-nitro-device-info';
+import Constants from 'expo-constants';
 
 const REPO_URL = 'https://api.github.com/repos/KuzuLabz/WaifuTagger';
 const RELEASES_URL = 'https://github.com/KuzuLabz/WaifuTagger/releases';
@@ -44,7 +44,7 @@ const KAOMOJIS = [
 ];
 
 // Return safebooru if on app store
-const BOORU_URL = DeviceInfoModule.installerPackageName !== 'unknown'
+const BOORU_URL = Constants.expoConfig.extra?.isStore
     ? 'https://safebooru.donmai.us'
     : 'https://danbooru.donmai.us';
 
