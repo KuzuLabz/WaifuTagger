@@ -9,7 +9,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	name: IS_DEV ? 'WaifuTagger Dev' : 'WaifuTagger',
 	slug: 'WaifuDetector',
 	scheme: IS_DEV ? 'waifutaggerdev' : 'waifutagger',
-	version: '3.0.0',
+	version: '3.1.0',
 	orientation: 'portrait',
 	icon: './assets/icon.png',
 	userInterfaceStyle: 'automatic',
