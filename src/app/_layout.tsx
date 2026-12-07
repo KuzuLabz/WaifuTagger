@@ -92,21 +92,6 @@ const RootLayout = () => {
                                     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
                                     rel="stylesheet"
                                 />
-                                <style type="text/css">{`
-                                    @font-face {
-                                    font-family: 'MaterialDesignIcons';
-                                    src: url(${require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf')}) format('truetype');
-                                    }
-                                `}</style>
-                                <style>{`
-                                    div, span, input, textarea {
-                                        font-family: 'RobotoFlex_400Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                                    }
-                                    body {
-                                        -webkit-user-select: none; /* Safari / Tauri WebView */
-                                        user-select: none;
-                                    }
-                                `}</style>
                             </>
                         ) : null}
                     </React.Fragment>
