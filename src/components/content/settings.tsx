@@ -93,6 +93,7 @@ const ContrastSelection = () => {
 const UpdateListItem = () => {
     const { t } = useLingui();
     const [isLoading, setIsLoading] = useState(false);
+    const { colors } = useAppTheme();
 
     const onUpdateCheck = async () => {
         setIsLoading(true);
@@ -119,7 +120,7 @@ const UpdateListItem = () => {
             isFirst
             trailing={isLoading ? 
                 <CircularProgress hosted variant="linear" value={0} indeterminate slot="trailing" style={{aspectRatio: 1, height: 24}} /> 
-                : <PaperIcon name="update" slot="trailing" />}
+                : <PaperIcon name="update" slot="trailing" color={colors.onSurfaceVariant} />}
         />
     );
 };
@@ -206,6 +207,8 @@ export const SettingsContent = () => {
     // rank
     const isRankEnabled = useStatsStore(state => state.isEnabled);
     const setIsRankEnabled = useStatsStore(state => state.setIsEnabled);
+
+    const { colors } = useAppTheme();
     
     const { t } = useLingui();
 
@@ -253,15 +256,15 @@ export const SettingsContent = () => {
         <View>
             <PaperSection title={t`Models`} style={{gap: 6}}>
                 <List>
-                    <ListItem title={t`Change model`} onPress={onChangeModel} />
+                    <ListItem title={t`Change model`} onPress={onChangeModel} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
                     {Platform.OS === 'web' && getPlatformOS() !== 'linux' && <ListSwitch title={t`Prefer GPU`} value={preferGpu} onValueChange={(val) => updateSettings({preferGpu: val})} />}
                     {Platform.OS === 'web' && <ListItem title={t`Execution Provider`} description={execProvider} mode="item" />}
                 </List>
             </PaperSection>
             <PaperSection title={t`Filters`}>
                 <List>
-                    <ListItem title={t`Categories`} onPress={onCategoryOrder} />
-                    <ListItem title={t`Tag blacklist`} onPress={onTagBlacklist} />
+                    <ListItem title={t`Categories`} onPress={onCategoryOrder} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
+                    <ListItem title={t`Tag blacklist`} onPress={onTagBlacklist} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
                     <ListSwitch title={t`Show blacklisted tags`} value={showBlTags} onValueChange={onBlacklistTagVis} />
                 </List>
             </PaperSection>
@@ -310,9 +313,23 @@ export const SettingsContent = () => {
             <PaperSection title={t`About`}>
                 <List>
                     <UpdateListItem />
-                    <ListItem title={t`Update history`} onPress={() => openBrowser(RELEASES_URL, undefined, 'WaifuTagger - Releases')} />
-                    {Platform.OS !== 'web' && <ListItem title={t`Open source licenses`} onPress={onLicense} />}
-                    <ListItem title={t`Privacy policy`} onPress={() => openBrowser(PRIVACY_POLICY_URL, undefined, 'WaifuTagger - Privacy Policy')} />
+                    {Platform.OS !== 'web' && 
+                    <ListItem 
+                        title={t`Open source licenses`} 
+                        onPress={onLicense} 
+                        trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />} 
+                    />
+                    }
+                    <ListItem 
+                        title={t`Update history`} 
+                        onPress={() => openBrowser(RELEASES_URL, undefined, 'WaifuTagger - Releases')} 
+                        trailing={<PaperIcon name="launch" size={24} color={colors.onSurfaceVariant} />} 
+                    />
+                    <ListItem 
+                        title={t`Privacy policy`} 
+                        onPress={() => openBrowser(PRIVACY_POLICY_URL, undefined, 'WaifuTagger - Privacy Policy')} 
+                        trailing={<PaperIcon name="launch" size={24} color={colors.onSurfaceVariant} />}  
+                    />
                 </List>
             </PaperSection>
             <Footer />
