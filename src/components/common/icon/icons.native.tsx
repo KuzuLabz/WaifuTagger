@@ -54,6 +54,11 @@ export const getIcon = (name: IconProps['name']) => {
                 android: import('@expo/material-symbols/license.xml'),
                 ios: undefined
             });
+        case 'chevron-right':
+            return Icon.select({
+                android: import('@expo/material-symbols/chevron_right.xml'),
+                ios: undefined
+            });
         default: 
             return null;
     }
