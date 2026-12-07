@@ -145,7 +145,7 @@ pub async fn load_model(
             // }
 
             #[cfg(target_os = "windows")]
-            if attempted_provider == "CPU" && ep::DirectML::default().is_available()? {
+            if attempted_provider == "CPU" && ep::DirectML::is_available()? {
                 match ep::DirectML::default().register(&mut builder) {
                     Ok(_) => attempted_provider = "DirectML".to_string(),
                     Err(e) => println!("DirectML registration failed: {:?}", e),
@@ -153,7 +153,7 @@ pub async fn load_model(
             }
 
             #[cfg(target_os = "macos")]
-            if attempted_provider == "CPU" && ep::CoreML::default().is_available()? {
+            if attempted_provider == "CPU" && ep::CoreML::is_available()? {
                 match ep::CoreML::default().register(&mut builder) {
                     Ok(_) => attempted_provider = "CoreML".to_string(),
                     Err(e) => println!("CoreML registration failed: {:?}", e),
