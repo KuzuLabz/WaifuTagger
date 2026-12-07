@@ -10,6 +10,8 @@ export const getIcon = (name: IconButtonProps['name']): string => {
             return 'person'
         case 'content-copy':
             return 'content_copy';
+        case 'chevron-right':
+            return 'chevron_right';
         default: 
             return name;
     }
