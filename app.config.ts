@@ -22,11 +22,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         'expo-font',
         'expo-status-bar',
 		'expo-web-browser',
-        'expo-localization',
         'expo-router',
         'react-native-nitro-device-info',
         '@kesha-antonov/react-native-background-downloader',
         'react-native-legal',
+        [
+            'expo-localization',
+            {
+                'supportedLocales': ['en', 'de', 'es', 'fr', 'ja', 'ko', 'zh-Hans', 'zh-Hant']
+            }
+        ],
 		[
 			'expo-sharing',
 			{
@@ -52,6 +57,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 				android: {
 					useLegacyPackaging: true,
                     minSdkVersion: 26,
+                    enableMinifyInReleaseBuilds: false
 				},
 			},
 		],
