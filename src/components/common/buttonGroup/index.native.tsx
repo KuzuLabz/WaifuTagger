@@ -3,6 +3,7 @@ import Animated from 'react-native-reanimated';
 import { ButtonGroupProps } from './types';
 import { useAppTheme } from '../../../providers/theme';
 import Color from 'color';
+import { Icon } from 'react-native-paper';
 
 type ButtonSize = "extra-small" | "small" | "medium" | "large" | "extra-large";
 type ConnectedButtonDensity = 'small' | 'regular' | 'medium' | 'high';
@@ -180,9 +181,17 @@ const ButtonGroupItem = ({
 					minWidth: minWidthHeight,
 					flexDirection: 'row',
 					minHeight: style.minHeight,
+                    gap: 8
 					// flex: 1,
 				}}
 			>
+                {action.icon && 
+                    <Icon 
+                        source={action.icon} 
+                        size={16} 
+                        color={selected ? colors.onSecondary : colors.onSecondaryContainer} 
+                    />
+                }
 				<Animated.Text
 					style={[
 						{
