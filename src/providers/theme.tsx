@@ -27,12 +27,18 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     });
 
     const themeColors = PaperColorAdapter.fromMaterialColor(colorTheme);
+    const paperFonts = configureFonts({
+        isV3: true,
+        config: {
+            fontFamily: 'RobotoFlex_400Regular',
+        },
+    });
 
     return (
         <PaperProvider theme={{
             colors: {...colorTheme.colorScheme, ...themeColors},
             dark: darkMode,
-            fonts: configureFonts({ config: { fontFamily: 'RobotoFlex_400Regular' } }),
+            fonts: paperFonts,
             isV3: true
         }} >
             {children}
