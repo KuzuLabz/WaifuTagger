@@ -28,6 +28,15 @@ import { MaterialColor, MaterialColorOptions } from "material-color-react-native
 import { useContrastNames } from "../../hooks/translations/useContrastNames";
 import Footer from "../footer";
 import { PaperSection } from "../listSection";
+import { IconProps } from "../common/icon/types";
+
+const SettingsListIcon = (props: IconProps) => {
+    const { colors } = useAppTheme();
+
+    return(
+        <PaperIcon {...props} size={Platform.OS !== 'web' ? 24 : undefined} color={colors.onSurfaceVariant} slot="trailing" />
+    )
+};
 
 const ExpressiveStyles = [Variant.TONAL_SPOT, Variant.NEUTRAL, Variant.VIBRANT, Variant.EXPRESSIVE];
 const ThemeModeSelection = () => {
@@ -93,7 +102,6 @@ const ContrastSelection = () => {
 const UpdateListItem = () => {
     const { t } = useLingui();
     const [isLoading, setIsLoading] = useState(false);
-    const { colors } = useAppTheme();
 
     const onUpdateCheck = async () => {
         setIsLoading(true);
@@ -120,7 +128,8 @@ const UpdateListItem = () => {
             isFirst
             trailing={isLoading ? 
                 <CircularProgress hosted variant="linear" value={0} indeterminate slot="trailing" style={{aspectRatio: 1, height: 24}} /> 
-                : <PaperIcon name="update" slot="trailing" color={colors.onSurfaceVariant} />}
+                : <SettingsListIcon name="update" />
+            }
         />
     );
 };
@@ -218,12 +227,10 @@ export const SettingsContent = () => {
     };
 
     const onCategoryOrder = () => {
-        Platform.OS === 'web' && router.back();
         router.navigate('categories');
     };
 
     const onTagBlacklist = () => {
-        Platform.OS === 'web' && router.back();
         router.navigate('blacklist');
     };
 
@@ -248,7 +255,6 @@ export const SettingsContent = () => {
     };
 
     const onLicense = () => {
-        Platform.OS === 'web' && router.back();
         router.navigate('licenses')
     };
 
@@ -256,15 +262,15 @@ export const SettingsContent = () => {
         <View>
             <PaperSection title={t`Models`} style={{gap: 6}}>
                 <List>
-                    <ListItem title={t`Change model`} onPress={onChangeModel} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
+                    <ListItem title={t`Change model`} onPress={onChangeModel} trailing={<SettingsListIcon name="chevron-right" />}  />
                     {Platform.OS === 'web' && getPlatformOS() !== 'linux' && <ListSwitch title={t`Prefer GPU`} value={preferGpu} onValueChange={(val) => updateSettings({preferGpu: val})} />}
                     {Platform.OS === 'web' && <ListItem title={t`Execution Provider`} description={execProvider} mode="item" />}
                 </List>
             </PaperSection>
             <PaperSection title={t`Filters`}>
                 <List>
-                    <ListItem title={t`Categories`} onPress={onCategoryOrder} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
-                    <ListItem title={t`Tag blacklist`} onPress={onTagBlacklist} trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />}  />
+                    <ListItem title={t`Categories`} onPress={onCategoryOrder} trailing={<SettingsListIcon name="chevron-right" />}  />
+                    <ListItem title={t`Tag blacklist`} onPress={onTagBlacklist} trailing={<SettingsListIcon name="chevron-right" />}  />
                     <ListSwitch title={t`Show blacklisted tags`} value={showBlTags} onValueChange={onBlacklistTagVis} />
                 </List>
             </PaperSection>
@@ -317,18 +323,18 @@ export const SettingsContent = () => {
                     <ListItem 
                         title={t`Open source licenses`} 
                         onPress={onLicense} 
-                        trailing={<PaperIcon name="chevron-right" size={24} color={colors.onSurfaceVariant} />} 
+                        trailing={<SettingsListIcon name="chevron-right" />} 
                     />
                     }
                     <ListItem 
                         title={t`Update history`} 
                         onPress={() => openBrowser(RELEASES_URL, undefined, 'WaifuTagger - Releases')} 
-                        trailing={<PaperIcon name="launch" size={24} color={colors.onSurfaceVariant} />} 
+                        trailing={<SettingsListIcon name="launch" />} 
                     />
                     <ListItem 
                         title={t`Privacy policy`} 
                         onPress={() => openBrowser(PRIVACY_POLICY_URL, undefined, 'WaifuTagger - Privacy Policy')} 
-                        trailing={<PaperIcon name="launch" size={24} color={colors.onSurfaceVariant} />}  
+                        trailing={<SettingsListIcon name="launch" />}  
                     />
                 </List>
             </PaperSection>
