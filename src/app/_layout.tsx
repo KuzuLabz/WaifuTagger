@@ -92,6 +92,12 @@ const RootLayout = () => {
                                     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
                                     rel="stylesheet"
                                 />
+                                <style>{`
+                                    body {
+                                        -webkit-user-select: none; /* Safari / Tauri WebView */
+                                        user-select: none;
+                                    }
+                                `}</style>
                             </>
                         ) : null}
                     </React.Fragment>
