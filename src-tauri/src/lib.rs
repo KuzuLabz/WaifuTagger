@@ -7,7 +7,7 @@ use std::{env, fs};
 use tauri::http::header::{ACCEPT, CONTENT_TYPE};
 
 use tauri::ipc::Response;
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 use tauri_plugin_http::reqwest;
 use tokio::fs::File;
 use tokio::io::AsyncWriteExt;
@@ -487,6 +487,22 @@ fn get_image_dhash(bytes: Vec<u8>) -> Result<String, String> {
     Ok(format!("{hash}"))
 }
 
+fn cleanup_temp_dir(dir: &PathBuf) -> std::io::Result<()> {
+    if !dir.exists() {
+        return Ok(());
+    }
+
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_file() {
+            fs::remove_file(&path)?;
+        } else if path.is_dir() {
+            fs::remove_dir_all(&path)?;
+        }
+    }
+    Ok(())
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -542,6 +558,24 @@ pub fn run() {
             }
 
             Ok(())
+        })
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { .. } = event {
+                match window.app_handle().path().app_data_dir() {
+                    Ok(app_data) => {
+                        let target_dir = app_data
+                            .join("tauri-plugin-clipboard-next")
+                            .join("file");
+
+                        if let Err(err) = cleanup_temp_dir(&target_dir) {
+                            eprintln!("Failed to clean {:?}: {}", target_dir, err);
+                        }
+                    }
+                    Err(err) => {
+                        eprintln!("Failed to resolve app_data_dir: {}", err);
+                    }
+                }
+            }
         })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
