@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TagCategoryType, TextFormat } from '../types';
 import { ModelSettings } from './models';
 import { getLocales } from 'expo-localization';
+import { IS_STORE } from '../constants';
 
 export type TextSettings = {
     included: Record<TagCategoryType, boolean>;
@@ -26,6 +27,7 @@ export type SettingsState = TextSettings & {
     categoryOrder: { category: keyof ModelSettings['thresholds']; enabled: boolean }[];
     tagBlacklist: string[];
     showBlTags: boolean;
+    allowNsfw: boolean; 
 };
 
 type SettingsAction = {
@@ -69,7 +71,8 @@ const initialState: SettingsState = {
         {category: 'year', enabled: true}
     ],
     tagBlacklist: [],
-    showBlTags: true
+    showBlTags: true,
+    allowNsfw: !IS_STORE,
 };
 
 export const useSettingsStore = create<SettingsState & SettingsAction>()(
