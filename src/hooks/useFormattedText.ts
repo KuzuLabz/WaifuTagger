@@ -1,5 +1,6 @@
 import { InferenceTag, InferenceTags, TagCategoryType, TextFormat } from '../types';
 import { SettingsState, useSettingsStore } from '../store/settings';
+import { getDefaultThresholds, useModelsStore } from '../store/models';
 
 const FORMATS: TextFormat[] = ['space', 'underscore', 'prompt'];
 const FORMAT_RULES: Record<TextFormat, (label: string) => string> = {
@@ -14,10 +15,16 @@ const processTags = (
     included: SettingsState['included'],
     textFormat: TextFormat,
     blacklist: string[],
+    allowNsfw: boolean,
 ) => {
     if (!tags) {
         return { formattedTags: null, text: '' };
     }
+
+    const selectedModel = useModelsStore.getState().selected;
+    const nsfwThreshold = getDefaultThresholds(selectedModel.type).rating;
+    
+    const isNsfw = !allowNsfw && tags?.rating.some((v) => ['explicit', 'questionable'].includes(v.label.toLowerCase()) && v.probability >= nsfwThreshold);
 
     const rankByCategory: Record<string, number> = {};
     for (let i = 0; i < order.length; i++) {
@@ -29,7 +36,7 @@ const processTags = (
     const textLabels: string[] = [];
 
     const categories = Object.keys(tags).filter(
-        (cat) => cat !== 'rank' && included[cat as TagCategoryType]
+        (cat) => cat !== 'rank' && included[cat as TagCategoryType] && (!isNsfw || cat !== 'general')
     );
 
     categories.sort((a, b) => {
@@ -71,13 +78,14 @@ export const useFormattedTags = (tags: InferenceTags) => {
     const textFormat = useSettingsStore((state) => state.textFormat);
     const included = useSettingsStore((state) => state.included);
     const order = useSettingsStore((state) => state.categoryOrder);
+    const allowNsfw = useSettingsStore((state) => state.allowNsfw);
     const updateSettings = useSettingsStore((state) => state.updateSettings);
 
     if (!tags) {
         return { formattedTags: null, text: '', setFormat: () => {} };
     }
 
-    const { formattedTags, text } = processTags(tags, order, included, textFormat, blacklist);
+    const { formattedTags, text } = processTags(tags, order, included, textFormat, blacklist, allowNsfw);
 
     const setFormat = () => {
         const currentIndex = FORMATS.indexOf(textFormat);
