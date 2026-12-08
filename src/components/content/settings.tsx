@@ -19,10 +19,9 @@ import { formatBytes, openBrowser } from "../../utils/utils";
 import { CircularProgress, ProgressBar } from "../common/progressBar";
 import { AppUpdater } from "../../utils/update";
 import { sendToast } from "../../utils/toast";
-import { type as osType } from '@tauri-apps/plugin-os';
 import { getCurrentPlatform, getPlatformOS } from "../../utils/platform";
 import { PaperIcon } from "../common/icon/paperIcon";
-import { PRIVACY_POLICY_URL, RELEASES_URL } from "../../constants";
+import { IS_STORE, PRIVACY_POLICY_URL, RELEASES_URL } from "../../constants";
 import { Variant } from "@material/material-color-utilities";
 import { MaterialColor, MaterialColorOptions } from "material-color-react-native";
 import { useContrastNames } from "../../hooks/translations/useContrastNames";
@@ -208,6 +207,8 @@ export const SettingsContent = () => {
 
     const showBlTags = useSettingsStore(state => state.showBlTags);
 
+    const allowNsfw = useSettingsStore(state => state.allowNsfw);
+
     // theme
     const darkMode = useThemeStore(state => state.darkMode);
     const colorSpec = useThemeStore(state => state.colorSpec);
@@ -236,6 +237,10 @@ export const SettingsContent = () => {
 
     const onBlacklistTagVis = (val: boolean) => {
         updateSettings({showBlTags: val});
+    };
+
+    const onToggleNsfw = (val: boolean) => {
+        updateSettings({allowNsfw: val});
     };
 
     const onDarkMode = (val: boolean) => {
@@ -286,6 +291,7 @@ export const SettingsContent = () => {
                 <List>
                     <ListSwitch title={t`Auto inference`} value={autoInfer} onValueChange={(val) => updateSettings({autoInfer: val})} />
                     <ListSwitch title={t`Rank mode`} value={isRankEnabled} onValueChange={(val) => setIsRankEnabled(val)} />
+                    {IS_STORE && <ListSwitch title={t`Show explicit content`} value={allowNsfw} onValueChange={onToggleNsfw} />}
                     <ListSwitch title={t`Use external browser`} value={extBrowser} onValueChange={(val) => updateSettings({extBrowser: val})} />
                     <ListSwitch title={t`Check for updates on startup`} value={autoUpdate} onValueChange={(val) => updateSettings({ autoUpdate: val })} />
                     <LanguageList />
