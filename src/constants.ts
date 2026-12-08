@@ -8,6 +8,8 @@ const PRIVACY_POLICY_URL = 'https://kuzulabz.com/docs/apps/WaifuTagger/privacy';
 
 const { '$schema': _, ...MODEL_CATALOG } = ModelCatalog;
 
+const IS_STORE = Constants.expoConfig.extra?.isStore;
+
 const LANGUAGES = {
     'en': 'English',
     'de': 'Deutsch',
@@ -44,7 +46,7 @@ const KAOMOJIS = [
 ];
 
 // Return safebooru if on app store
-const BOORU_URL = Constants.expoConfig.extra?.isStore
+const BOORU_URL = IS_STORE
     ? 'https://safebooru.donmai.us'
     : 'https://danbooru.donmai.us';
 
@@ -129,5 +131,6 @@ export {
     PRIVACY_POLICY_URL,
     TAGS_FILENAME,
     RANK_XP,
-    MODEL_CATALOG
+    MODEL_CATALOG,
+    IS_STORE
 };
