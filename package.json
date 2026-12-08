@@ -12,6 +12,7 @@
     "build-dev": "eas build --profile development --platform android",
     "desktop:dev": "TAURI_BUILD=true tauri dev",
     "desktop:build": "TAURI_BUILD=true tauri build",
+    "desktop:icon": "tauri icon ./assets/icon-desktop.png",
     "extract": "lingui extract",
     "compile": "lingui compile"
   },
