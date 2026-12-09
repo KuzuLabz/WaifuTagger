@@ -17,7 +17,7 @@ msgstr ""
 msgid "{recVariant} is recommended for your device."
 msgstr "推荐适用于您设备的版本为 {recVariant}。"
 
-#: src/components/tagText.tsx:328
+#: src/components/tagText.tsx:325
 msgid "{tagAmountText} Tags"
 msgstr "{tagAmountText} 个标签"
 
@@ -25,7 +25,7 @@ msgstr "{tagAmountText} 个标签"
 msgid "<0>Loading <1>{modelName}...</1></0>"
 msgstr "<0>正在加载 <1>{modelName}...</1></0>"
 
-#: src/components/content/settings.tsx:307
+#: src/components/content/settings.tsx:325
 msgid "About"
 msgstr "关于"
 
@@ -38,11 +38,11 @@ msgstr "应用更新"
 msgid "Artist"
 msgstr "画师"
 
-#: src/components/content/settings.tsx:267
+#: src/components/content/settings.tsx:284
 msgid "Auto copy tags"
 msgstr "自动复制标签"
 
-#: src/components/content/settings.tsx:275
+#: src/components/content/settings.tsx:292
 msgid "Auto inference"
 msgstr "自动推理"
 
@@ -52,11 +52,11 @@ msgid "Cancel"
 msgstr "取消"
 
 #: src/app/categories.tsx:39
-#: src/components/content/settings.tsx:260
+#: src/components/content/settings.tsx:277
 msgid "Categories"
 msgstr "分类"
 
-#: src/components/content/settings.tsx:253
+#: src/components/content/settings.tsx:270
 msgid "Change model"
 msgstr "更换模型"
 
@@ -68,11 +68,11 @@ msgstr "更改模型目录"
 msgid "Character"
 msgstr "角色"
 
-#: src/components/content/settings.tsx:278
+#: src/components/content/settings.tsx:296
 msgid "Check for updates on startup"
 msgstr "启动时检查更新"
 
-#: src/components/content/settings.tsx:265
+#: src/components/content/settings.tsx:282
 msgid "Clipboard"
 msgstr "剪贴板"
 
@@ -84,7 +84,7 @@ msgstr "关闭"
 msgid "Content"
 msgstr "内容"
 
-#: src/components/content/settings.tsx:296
+#: src/components/content/settings.tsx:314
 msgid "Contrast"
 msgstr "对比度"
 
@@ -96,7 +96,7 @@ msgstr "已复制到剪贴板"
 msgid "Copy"
 msgstr "复制"
 
-#: src/components/tagText.tsx:336
+#: src/components/tagText.tsx:333
 msgid "Copy tags"
 msgstr "复制标签"
 
@@ -108,7 +108,7 @@ msgstr "作品/版权"
 msgid "Created by KuzuLabz ❤️"
 msgstr "由 KuzuLabz 创建❤️"
 
-#: src/components/content/settings.tsx:284
+#: src/components/content/settings.tsx:302
 msgid "Dark mode"
 msgstr "深色模式"
 
@@ -138,7 +138,7 @@ msgstr "输入标签..."
 msgid "Error loading URL"
 msgstr "加载 URL 出错"
 
-#: src/components/content/settings.tsx:255
+#: src/components/content/settings.tsx:272
 msgid "Execution Provider"
 msgstr "执行提供程序"
 
@@ -146,7 +146,7 @@ msgstr "执行提供程序"
 msgid "Expressive"
 msgstr "表现力"
 
-#: src/components/content/settings.tsx:285
+#: src/components/content/settings.tsx:303
 msgid "Expressive palette"
 msgstr "表现力调色板"
 
@@ -176,7 +176,7 @@ msgstr "无法打开目录。"
 msgid "Fidelity"
 msgstr "高保真"
 
-#: src/components/content/settings.tsx:258
+#: src/components/content/settings.tsx:275
 msgid "Filters"
 msgstr "筛选"
 
@@ -184,7 +184,7 @@ msgstr "筛选"
 msgid "Fruit Salad"
 msgstr "水果沙拉"
 
-#: src/components/content/settings.tsx:273
+#: src/components/content/settings.tsx:290
 #: src/hooks/translations/useCategoryTitles.ts:11
 msgid "General"
 msgstr "常规"
@@ -206,7 +206,7 @@ msgid "Image URL"
 msgstr "图片 URL"
 
 #: src/components/language.native.tsx:41
-#: src/components/language.tsx:36
+#: src/components/language.tsx:39
 msgid "Language"
 msgstr "语言"
 
@@ -222,8 +222,8 @@ msgstr "等级信息"
 msgid "Lvl."
 msgstr "Lv."
 
-#: src/app/(dialogs)/config.native.tsx:79
-#: src/app/(dialogs)/config.native.tsx:115
+#: src/app/(dialogs)/config.native.tsx:75
+#: src/app/(dialogs)/config.native.tsx:111
 #: src/app/(dialogs)/config.tsx:68
 #: src/app/(dialogs)/config.tsx:121
 msgid "Max tags"
@@ -233,7 +233,7 @@ msgstr "最大标签数"
 msgid "Medium"
 msgstr "中"
 
-#: src/components/content/settings.tsx:152
+#: src/components/content/settings.tsx:163
 msgid "Memory"
 msgstr "内存"
 
@@ -241,8 +241,8 @@ msgstr "内存"
 msgid "Meta"
 msgstr "元数据"
 
-#: src/app/(dialogs)/config.native.tsx:91
-#: src/app/(dialogs)/config.native.tsx:127
+#: src/app/(dialogs)/config.native.tsx:87
+#: src/app/(dialogs)/config.native.tsx:123
 #: src/app/(dialogs)/config.tsx:80
 #: src/app/(dialogs)/config.tsx:132
 msgid "Minimum thresholds"
@@ -265,17 +265,17 @@ msgstr "模型管理器"
 msgid "Model not found!"
 msgstr "未找到模型！"
 
-#: src/app/(dialogs)/config.native.tsx:62
+#: src/app/(dialogs)/config.native.tsx:58
 #: src/app/(dialogs)/config.tsx:52
 #: src/app/(dialogs)/config.tsx:103
 msgid "Model Settings"
 msgstr "模型设置"
 
-#: src/components/content/settings.tsx:251
+#: src/components/content/settings.tsx:268
 msgid "Models"
 msgstr "模型"
 
-#: src/components/content/settings.tsx:269
+#: src/components/content/settings.tsx:286
 msgid "Monitor clipboard for images"
 msgstr "监听剪贴板中的图像"
 
@@ -287,11 +287,11 @@ msgstr "单色"
 msgid "Neutral"
 msgstr "中性"
 
-#: src/components/section.tsx:116
+#: src/components/section.tsx:97
 msgid "No Results"
 msgstr "无结果"
 
-#: src/components/content/settings.tsx:107
+#: src/components/content/settings.tsx:117
 msgid "No update available"
 msgstr "暂无可用更新"
 
@@ -300,7 +300,7 @@ msgid "Open model directory"
 msgstr "打开模型目录"
 
 #: src/app/licenses.tsx:137
-#: src/components/content/settings.tsx:311
+#: src/components/content/settings.tsx:330
 msgid "Open source licenses"
 msgstr "开源许可证"
 
@@ -316,11 +316,11 @@ msgstr "从剪贴板粘贴图片"
 msgid "Please download and select a model to get started!"
 msgstr "请先下载并选择一个模型以开始使用！"
 
-#: src/components/content/settings.tsx:254
+#: src/components/content/settings.tsx:271
 msgid "Prefer GPU"
 msgstr "优先使用 GPU"
 
-#: src/components/content/settings.tsx:312
+#: src/components/content/settings.tsx:341
 msgid "Privacy policy"
 msgstr "隐私政策"
 
@@ -332,7 +332,7 @@ msgstr "概率"
 msgid "Processing image..."
 msgstr "正在处理图片..."
 
-#: src/components/tagText.tsx:161
+#: src/components/tagText.tsx:160
 msgid "Prompt"
 msgstr "提示词"
 
@@ -340,7 +340,7 @@ msgstr "提示词"
 msgid "Rainbow"
 msgstr "彩虹"
 
-#: src/components/content/settings.tsx:155
+#: src/components/content/settings.tsx:166
 msgid "RAM - App usage"
 msgstr "内存 - 应用占用"
 
@@ -348,7 +348,7 @@ msgstr "内存 - 应用占用"
 msgid "Rank"
 msgstr "排名"
 
-#: src/components/content/settings.tsx:276
+#: src/components/content/settings.tsx:293
 msgid "Rank mode"
 msgstr "排名模式"
 
@@ -360,7 +360,7 @@ msgstr "分级"
 msgid "Reduced"
 msgstr "低"
 
-#: src/app/(dialogs)/config.native.tsx:73
+#: src/app/(dialogs)/config.native.tsx:69
 #: src/app/(dialogs)/config.tsx:63
 #: src/app/(dialogs)/config.tsx:106
 #: src/app/(dialogs)/stats.native.tsx:25
@@ -374,11 +374,11 @@ msgstr "重置"
 msgid "Reset progress?"
 msgstr "重置进度？"
 
-#: src/app/(app)/index.tsx:154
+#: src/app/(app)/index.tsx:153
 msgid "Run Inference"
 msgstr "运行推理"
 
-#: src/app/(dialogs)/config.native.tsx:68
+#: src/app/(dialogs)/config.native.tsx:64
 #: src/app/(dialogs)/config.tsx:58
 #: src/app/(dialogs)/config.tsx:115
 msgid "Save"
@@ -394,13 +394,17 @@ msgstr "选择"
 msgid "Settings"
 msgstr "设置"
 
-#: src/components/tagText.tsx:332
+#: src/components/tagText.tsx:329
 msgid "Share"
 msgstr "分享"
 
-#: src/components/content/settings.tsx:262
+#: src/components/content/settings.tsx:279
 msgid "Show blacklisted tags"
 msgstr "显示黑名单标签"
+
+#: src/components/content/settings.tsx:294
+msgid "Show explicit content"
+msgstr "显示色情或限制级内容"
 
 #: src/app/(dialogs)/updateChecker.tsx:44
 #: src/app/(dialogs)/updateChecker.tsx:105
@@ -415,7 +419,7 @@ msgstr "来源"
 msgid "Source code"
 msgstr "源代码"
 
-#: src/components/tagText.tsx:162
+#: src/components/tagText.tsx:161
 msgid "Space"
 msgstr "空格"
 
@@ -429,12 +433,12 @@ msgstr "统计数据"
 msgid "Storage"
 msgstr "存储"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:164
 msgid "Styled"
 msgstr "样式化"
 
 #: src/app/blacklist.tsx:42
-#: src/components/content/settings.tsx:261
+#: src/components/content/settings.tsx:278
 msgid "Tag blacklist"
 msgstr "标签黑名单"
 
@@ -442,15 +446,15 @@ msgstr "标签黑名单"
 msgid "Tag count"
 msgstr "标签数量"
 
-#: src/components/tagText.tsx:165
+#: src/components/tagText.tsx:164
 msgid "Text"
 msgstr "文本"
 
-#: src/components/content/settings.tsx:282
+#: src/components/content/settings.tsx:300
 msgid "Theme"
 msgstr "主题"
 
-#: src/components/content/settings.tsx:287
+#: src/components/content/settings.tsx:305
 msgid "Theme mode"
 msgstr "主题模式"
 
@@ -470,7 +474,7 @@ msgstr "总推理次数"
 msgid "Trackers"
 msgstr "追踪器"
 
-#: src/components/tagText.tsx:163
+#: src/components/tagText.tsx:162
 msgid "Underscore"
 msgstr "下划线"
 
@@ -483,7 +487,7 @@ msgstr "未知"
 msgid "Update"
 msgstr "更新"
 
-#: src/components/content/settings.tsx:310
+#: src/components/content/settings.tsx:336
 msgid "Update history"
 msgstr "更新历史"
 
@@ -491,11 +495,11 @@ msgstr "更新历史"
 msgid "Upload Image"
 msgstr "上传图片"
 
-#: src/components/content/settings.tsx:277
+#: src/components/content/settings.tsx:295
 msgid "Use external browser"
 msgstr "使用外部浏览器"
 
-#: src/components/content/settings.tsx:114
+#: src/components/content/settings.tsx:124
 msgid "Version"
 msgstr "版本"
 
