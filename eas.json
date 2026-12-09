@@ -1,33 +1,35 @@
 {
-	"cli": {
-		"version": ">= 7.1.2"
-	},
-	"build": {
-		"development": {
-			"ios": {
-				"simulator": true
-			},
-			"developmentClient": true,
-			"distribution": "internal",
-			"env": {
-				"APP_VARIANT": "development"
-			}
-		},
-		"preview": {
-            "bun": "1.4.0",
-			"env": {
-				"APP_VARIANT": "preview"
-			},
-			"distribution": "internal"
-		},
-		"production": {
-			"env": {
-				"APP_VARIANT": "store"
-			},
-            "distribution": "store"
-		}
-	},
-	"submit": {
-		"production": {}
-	}
+  "cli": {
+    "version": ">= 7.1.2",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "ios": {
+        "simulator": true
+      },
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "development"
+      }
+    },
+    "preview": {
+      "bun": "1.4.0",
+      "env": {
+        "APP_VARIANT": "preview"
+      },
+      "distribution": "internal"
+    },
+    "production": {
+      "env": {
+        "APP_VARIANT": "store"
+      },
+      "autoIncrement": true,
+      "distribution": "store"
+    }
+  },
+  "submit": {
+    "production": {}
+  }
 }
