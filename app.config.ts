@@ -98,7 +98,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
             'android.permission.RECORD_AUDIO'
         ],
 		versionCode: 4,
-		package: IS_DEV ? 'com.kuzulabz.WaifuTaggerDev' : 'com.kuzulabz.WaifuTagger',
+		package: IS_DEV ? 'com.kuzulabz.waifutagger.dev' : 'com.kuzulabz.waifutagger',
 	},
 	web: {
 		favicon: './assets/favicon.png',
