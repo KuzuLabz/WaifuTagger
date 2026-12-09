@@ -25,7 +25,6 @@
       "env": {
         "APP_VARIANT": "store"
       },
-      "autoIncrement": true,
       "distribution": "store"
     }
   },
