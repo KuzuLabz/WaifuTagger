@@ -96,7 +96,7 @@ const App = () => {
                             rank={tags?.rank}
                         />
                         <LevelView isLoading={isInferLoading} />
-                        <Divider bold />
+                        {!isRankEnabled && <Divider bold />}
                         <View
                             style={{
                                 flexDirection: 'row',
