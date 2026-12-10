@@ -296,18 +296,20 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
                     :
                     <PulseView isLoading={isLoading} style={{gap: 8, flexDirection: 'row', flexWrap: 'wrap', padding: 6, borderRadius: 12}}>
                         {tagData.map((item) => (
-                            <TagItem
-                                key={item.id}
-                                tag={item.tag}
-                                category={item.category}
-                                textColor={item.textColor}
-                                subtitleColor={(item.textColor === colors.onSurface || dark) ? colors.onSurfaceVariant : colors.surface}
-                                bgColor={item.bgColor}
-                                showRank={rankEnabled}
-                                rankColor={colors.onSurface}
-                                rankBgColor={colors.surfaceContainerLow}
-                                isBlacklisted={item.blacklisted}
-                            />
+                            <View key={item.id} style={{ maxWidth: '100%', flexShrink: 1 }}>
+                                <TagItem
+                                    key={item.id}
+                                    tag={item.tag}
+                                    category={item.category}
+                                    textColor={item.textColor}
+                                    subtitleColor={(item.textColor === colors.onSurface || dark) ? colors.onSurfaceVariant : colors.surface}
+                                    bgColor={item.bgColor}
+                                    showRank={rankEnabled}
+                                    rankColor={colors.onSurface}
+                                    rankBgColor={colors.surfaceContainerLow}
+                                    isBlacklisted={item.blacklisted}
+                                />
+                            </View>
                         ))}
                     </PulseView>
                 }
