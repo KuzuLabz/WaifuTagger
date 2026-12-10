@@ -97,7 +97,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         blockedPermissions: [
             'android.permission.RECORD_AUDIO'
         ],
-		versionCode: 4,
+		versionCode: 6,
 		package: IS_DEV ? 'com.kuzulabz.waifutagger.dev' : 'com.kuzulabz.waifutagger',
 	},
 	web: {
