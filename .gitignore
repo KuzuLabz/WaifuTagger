@@ -41,9 +41,6 @@ yarn-error.*
 .downloads/
 *.onnx
 
-# apks
-*.apk
-
 # desktop
 desktop/build/bin
 desktop/frontend/web-build
@@ -59,3 +56,5 @@ latest.json
 android/
 /\!build.txt
 /AGENTS.md
+*.apk
+*.aab
