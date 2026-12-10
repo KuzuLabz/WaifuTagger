@@ -58,3 +58,6 @@ android/
 /AGENTS.md
 *.apk
 *.aab
+
+# scripts
+*.sh
