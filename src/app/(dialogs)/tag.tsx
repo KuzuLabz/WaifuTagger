@@ -8,6 +8,7 @@ import { InferenceTag } from "../../types";
 import { useAppTheme } from "../../providers/theme";
 import { useStatsStore } from "../../store/stats";
 import { List, ListItem } from "../../components/common/list";
+import { View } from "react-native";
 
 const TagDialog = () => {
     const {tagJson} = useLocalSearchParams<{tagJson:string}>();
@@ -30,40 +31,43 @@ const TagDialog = () => {
 						: tag.label.replaceAll('_', ' ')
 					: tag.label}
             actions={[{title: t`Done`}]}
-        >
-			<List>
-                <ListItem
-                    title={t`Probability`} 
-                    mode="item" 
-                    description={(tag.probability * 100).toFixed(2) + ' %'} 
-                    leadingIcon={{web: 'percent', native: 'percent'}}
-                />
-                {isRankEnabled && <ListItem 
-                    title={t`Rank`} 
-                    mode="item" 
-                    description={tag.rank?.rank ?? ''} 
-                    leadingIcon={{web: 'trophy', native: 'trophy'}} 
-                />}
-                <ListItem 
-                    title={t`Tag count`} 
-                    mode="item" 
-                    description={tag.count.toLocaleString()} 
-                    leadingIcon={{native: 'tag-multiple', web: 'style'}}
-                />
-            </List>
-            <Button
-                mode="contained-tonal"
-                onPress={() =>
-                    openBrowser(`${BOORU_URL}/wiki_pages/${label}`, {
-                        toolbarColor: colors.surfaceContainer,
-                        showTitle: true,
-                    }, t`Wiki - ${label}`)
-                }
-                style={{marginTop: 6}}
-            >
-                {t`View Wiki`}
-            </Button>
-		</Dialog>
+            content={
+                <View>
+                    <List>
+                        <ListItem
+                            title={t`Probability`} 
+                            mode="item" 
+                            description={(tag.probability * 100).toFixed(2) + ' %'} 
+                            leadingIcon={{web: 'percent', native: 'percent'}}
+                        />
+                        {isRankEnabled && <ListItem 
+                            title={t`Rank`} 
+                            mode="item" 
+                            description={tag.rank?.rank ?? ''} 
+                            leadingIcon={{web: 'trophy', native: 'trophy'}} 
+                        />}
+                        <ListItem 
+                            title={t`Tag count`} 
+                            mode="item" 
+                            description={tag.count.toLocaleString()} 
+                            leadingIcon={{native: 'tag-multiple', web: 'style'}}
+                        />
+                    </List>
+                    <Button
+                        mode="tonal"
+                        onPress={() =>
+                            openBrowser(`${BOORU_URL}/wiki_pages/${label}`, {
+                                toolbarColor: colors.surfaceContainer,
+                                showTitle: true,
+                            }, t`Wiki - ${label}`)
+                        }
+                        style={{marginTop: 6}}
+                    >
+                        {t`View Wiki`}
+                    </Button>
+                </View>
+            }
+        />
 	);
 };
 

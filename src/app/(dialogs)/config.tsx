@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Dialog } from "../../components/dialogs/dialog";
 import { useLingui } from "@lingui/react/macro";
 import { ListSlider } from "../../components/common/slider";
-import { ScrollView } from "react-native";
+import { View } from "react-native";
 import { getDefaultThresholds, ModelSettings, useModelsStore } from "../../store/models";
 import { MAX_TAGS, MODEL_CATALOG } from "../../constants";
 import { useSettingsStore } from "../../store/settings";
@@ -57,7 +57,7 @@ const ConfigDialog = () => {
                         {
                             title: t`Save`,
                             onPress: onSave,
-                            mode: 'contained'
+                            mode: 'filled'
                         },
                         {
                             title: t`Reset`,
@@ -116,35 +116,37 @@ const ConfigDialog = () => {
                     onPress: onSave
                 }
             ]}
-        >
-            <ScrollView style={{paddingHorizontal: 16}}>
-                <PaperList.Section title={t`Max tags`}>
-                    <List>
-                        <ListSlider 
-                            title={cats.general} 
-                            value={newConfig.maxTags ?? MAX_TAGS} 
-                            min={20} max={80} fractionDigits={0} 
-                            step={1}
-                            onValueChange={(v) => updateMaxTags(v)} 
-                        />
-                    </List>
-                </PaperList.Section>
-                <PaperList.Section title={t`Minimum thresholds`}>
-                    <List>
-                        {categoryOrder.map((c, idx) => c.enabled && (
-                            <ListSlider
-                                key={idx}
-                                title={cats[c.category]}
-                                value={newConfig.thresholds[c.category]}
-                                min={0.25} max={1}
-                                step={0.01}
-                                onValueChange={(val) => updateThreshold(c.category, parseFloat(val.toFixed(2)))}
+            scrollable
+            content={
+                 <View style={{paddingHorizontal: 16}}>
+                    <PaperList.Section title={t`Max tags`}>
+                        <List>
+                            <ListSlider 
+                                title={cats.general} 
+                                value={newConfig.maxTags ?? MAX_TAGS} 
+                                min={20} max={80} fractionDigits={0} 
+                                step={1}
+                                onValueChange={(v) => updateMaxTags(v)} 
                             />
-                        ))}
-                    </List>
-                </PaperList.Section>
-            </ScrollView>
-        </Dialog>
+                        </List>
+                    </PaperList.Section>
+                    <PaperList.Section title={t`Minimum thresholds`}>
+                        <List>
+                            {categoryOrder.map((c, idx) => c.enabled && (
+                                <ListSlider
+                                    key={idx}
+                                    title={cats[c.category]}
+                                    value={newConfig.thresholds[c.category]}
+                                    min={0.25} max={1}
+                                    step={0.01}
+                                    onValueChange={(val) => updateThreshold(c.category, parseFloat(val.toFixed(2)))}
+                                />
+                            ))}
+                        </List>
+                    </PaperList.Section>
+                </View>
+            }
+        />
     );
 };
 

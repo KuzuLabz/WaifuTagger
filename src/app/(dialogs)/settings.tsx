@@ -1,12 +1,12 @@
 import { Dialog } from "../../components/dialogs/dialog";
 import { SettingsContent } from "../../components/content/settings";
-import { ScrollViewStyled } from "../../components/scrollview";
 import { useLingui } from "@lingui/react/macro";
 import { useWindowWidthClass, WindowWidthClass } from "../../hooks/useWindowWidthClass";
 import { SideSheet } from "../../components/dialogs/sidesheet";
 import { router } from "expo-router";
 import { useState } from "react";
 import { WebThemeProvider } from "../../providers/webTheme";
+import { View } from "react-native";
 
 const SettingsDialog = () => {
     const { t } = useLingui();
@@ -35,11 +35,13 @@ const SettingsDialog = () => {
             visible={true} 
             title={t`Settings`}
             actions={[{title: t`Close`}]}
-        >
-            <ScrollViewStyled contentContainerStyle={{paddingHorizontal: 12}}>
-                <SettingsContent />
-            </ScrollViewStyled>
-        </Dialog>
+            scrollable
+            content={
+                <View style={{paddingHorizontal: 12}}>
+                    <SettingsContent />
+                </View>
+            }
+        />
     );
 };
 

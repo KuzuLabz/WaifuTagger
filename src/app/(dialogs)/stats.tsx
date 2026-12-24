@@ -44,7 +44,7 @@ const StatsDialog = () => {
                         title={t`Statistics`} 
                         onDismiss={onDismiss} 
                         isPresented={isPresent}
-                        actions={[{title: t`Done`, onPress: onDismiss, mode: 'contained'}, {title: t`Reset`, onPress: onReset}]}
+                        actions={[{title: t`Done`, onPress: onDismiss, mode: 'filled'}, {title: t`Reset`, onPress: onReset}]}
                         scrollable
                     >
                         <StatsContent />
@@ -54,16 +54,15 @@ const StatsDialog = () => {
         }
 
     return (
-        <Dialog 
+        <Dialog
             visible={true} 
             title={t`Statistics`} 
             scrollable 
             actions={[{title: t`Reset`, onPress: onReset, autoDismiss: false}, {title: t`Done`}]}
-        >
-            <ScrollViewStyled scrollbarStyle={{ railColor: colors.elevation.level3 }}>
+            content={
                 <StatsContent />
-            </ScrollViewStyled>
-        </Dialog>
+            }
+        />
     );
 };
 
