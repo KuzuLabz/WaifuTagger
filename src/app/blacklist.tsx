@@ -30,7 +30,7 @@ const BlacklistSearch = ({tags, blacklist, onSelect}: BlacklistSearchProps) => {
 
 const BlacklistPage = () => {
     const { t } = useLingui();
-    const { colors } = useAppTheme();
+    const { colors, shapes } = useAppTheme();
     const blacklist = useSettingsStore(state => state.tagBlacklist);
     const toggleBlacklistTag = useSettingsStore(state => state.toggleBlacklistTag);
 
@@ -47,7 +47,9 @@ const BlacklistPage = () => {
                             <Chip 
                                 key={idx} 
                                 onClose={() => toggleBlacklistTag(t)} 
-                                closeIcon={() => <Icon size={14} source={'close'} />}
+                                closeIcon={'close'}
+                                mode="outlined"
+                                borderRadius={shapes.corner.medium}
                             >
                                 {t}
                             </Chip>
