@@ -13,13 +13,13 @@ import { MODEL_CATALOG } from "../constants";
 const openStats = () => router.navigate('/(dialogs)/stats');
 const openSettings = () => router.navigate('/(dialogs)/settings');
 
-export const RootHeader = () => {
+export const RootHeader = ({ isScrolled }: { isScrolled?: boolean }) => {
     const { colors, dark } = useAppTheme();
     const selected = useModelsStore(state => state.selected);
     const { isEnabled: isRankEnabled } = useStatsStore();
     return (
         <View style={{width: '100%', overflow: 'hidden'}}>
-            <Appbar.Header mode="small">
+            <Appbar.Header mode="small" isScrolled={isScrolled}>
                 <Appbar.Content
                     title={
                         <View>

@@ -25,6 +25,8 @@ import { useSettingsStore } from '../../store/settings';
 import { getCurrentPlatform } from '../../utils/platform';
 import { UrlInput } from '../../components/input';
 import { useFormattedTags } from '../../hooks/useFormattedText';
+import { RootHeader } from '../../components/header';
+import { useScrollDetect } from '../../hooks/useScrollDetect';
 
 const App = () => {
     const { isEnabled: isRankEnabled } = useStatsStore();
@@ -51,6 +53,8 @@ const App = () => {
     const { formattedTags, text } = useFormattedTags(adjustedTags);
     const lastCopiedText = useRef<string | null>(null);
 
+    const { isScrolled, scrollHandler } = useScrollDetect();
+
     const totalTags = tags
     ? Object.values(tags).reduce(
         (total, value) => total + (Array.isArray(value) ? value.length : 0),
@@ -76,6 +80,7 @@ const App = () => {
         </WebThemeProvider>
     ) : (
         <WebThemeProvider>
+            <Stack.Screen options={{ headerShown: true, header: () => <RootHeader isScrolled={isScrolled} /> }} />
             <SafeAreaView
                 edges={['left', 'right', 'bottom']}
                 style={{
@@ -86,8 +91,9 @@ const App = () => {
                 <ScrollViewStyled
                     contentContainerStyle={{ paddingBottom: 24 }}
                     keyboardDismissMode="on-drag"
+                    onScroll={scrollHandler}
                 >
-                    <View >
+                    <View>
                         <ImageSelector
                             onImagePick={() => ImageController.fromImageDialog()}
                             onPaste={() => ImageController.fromPaste()}

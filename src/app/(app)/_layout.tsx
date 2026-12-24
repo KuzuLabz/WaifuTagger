@@ -1,4 +1,4 @@
-import { router, Slot, useRootNavigationState } from "expo-router";
+import { router, Slot, Stack, useRootNavigationState } from "expo-router";
 import { useEffect } from "react";
 import { useSettingsStore } from "../../store/settings";
 import { AppUpdater } from "../../utils/update";
@@ -39,7 +39,7 @@ const RootLayout = () => {
         initializeApp();
     },[]);
 
-  return <Slot />;
+  return <Stack id="main" />
 }
 
 export default RootLayout;
