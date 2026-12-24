@@ -14,7 +14,7 @@ import { LoadingIndicator } from './common/loadingIndicator';
 
 const RankChip = ({ rank }: { rank: RankInfo }) => {
 	return (
-		<Chip compact mode="flat" elevated textStyle={{ fontWeight: '900' }}>
+		<Chip mode="flat" elevated textStyle={{ fontWeight: '900' }}>
 			{rank.rank} <Text variant="labelSmall">+ {rank.xp}</Text>
 		</Chip>
 	);

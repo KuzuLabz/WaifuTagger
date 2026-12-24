@@ -11,7 +11,7 @@ export const WTMenu = (props: MenuProps & {location?: ContextMenuTriggerProps<an
             statusBarHeight={4}
             // @ts-expect-error
             anchorPosition={props.location !== 'cursor' && props.location}
-            contentStyle={{backgroundColor: colors.tertiaryContainer, borderRadius: 16, overflow: 'hidden'}}
+            colorScheme="vibrant"
         />
     );
 };

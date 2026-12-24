@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { configureFonts, MD3Theme, PaperProvider, useTheme } from "react-native-paper";
+import { configureFonts, PaperProvider, Theme, useTheme } from "react-native-paper";
 import {
     ColorScheme,
     useMaterialColor,
@@ -23,12 +23,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         variant: colorMode, 
         platform: 'phone', 
         contrastLevel: contrast, 
-        specVersion: colorSpec
+        specVersion: colorSpec,
     });
 
     const themeColors = PaperColorAdapter.fromMaterialColor(colorTheme);
     const paperFonts = configureFonts({
-        isV3: true,
         config: {
             fontFamily: 'RobotoFlex_400Regular',
         },
@@ -38,8 +37,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         <PaperProvider theme={{
             colors: {...colorTheme.colorScheme, ...themeColors},
             dark: darkMode,
-            fonts: paperFonts,
-            isV3: true
+            fonts: paperFonts
         }} >
             {children}
             <StatusBar style={darkMode ? 'light' : 'dark'} animated />
@@ -48,4 +46,4 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     );
 };
 
-export const useAppTheme = useTheme<MD3Theme & { colors: ColorScheme }>;
+export const useAppTheme = useTheme<Theme & { colors: ColorScheme }>;

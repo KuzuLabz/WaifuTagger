@@ -127,15 +127,18 @@ const ControlBar = ({ text, categories }: ControlBarProps) => {
 
                 return (
                     <Tooltip key={key} title={`${catTitles[key]}`} leaveTouchDelay={100}>
-                        <IconButton
-                            icon={getIcon(isSelected)}
-                            onPress={() => toggleIncluded(key)}
-                            selected={isSelected}
-                            disabled={!isCategoryActive}
-                            iconColor={isSelected && isCategoryActive ? getIconColor(theme, colors, isSelected) : colors.onSurface}
-                            containerColor={isSelected && isCategoryActive ? getContainerColor(theme, colors, isSelected) : undefined}
-                            style={{ alignSelf: 'flex-end' }}
-                        />
+                        {(props) => 
+                            <IconButton
+                                {...props}
+                                icon={getIcon(isSelected)}
+                                onPress={() => toggleIncluded(key)}
+                                selected={isSelected}
+                                disabled={!isCategoryActive}
+                                iconColor={isSelected && isCategoryActive ? getIconColor(theme, colors, isSelected) : colors.onSurface}
+                                containerColor={isSelected && isCategoryActive ? getContainerColor(theme, colors, isSelected) : undefined}
+                                style={{ alignSelf: 'flex-end' }}
+                            />
+                        }
                     </Tooltip>
                 );
             })}
@@ -179,14 +182,16 @@ const IconActionView = ({
                         />
                     </View>
 					<Tooltip title="Format" leaveTouchDelay={100}>
-						<Chip
-							compact
-							mode="outlined"
-							onPress={setFormat}
-							textStyle={{ textTransform: 'capitalize' }}
-						>
-							{TextFormatNames[format]}
-						</Chip>
+						{(props) => 
+                            <Chip
+                                {...props}
+                                mode="outlined"
+                                onPress={setFormat}
+                                textStyle={{ textTransform: 'capitalize' }}
+                            >
+                                {TextFormatNames[format]}
+                            </Chip>
+                        }
 					</Tooltip>
 				</View>
     );
@@ -329,11 +334,16 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
                     <View style={{flexDirection: 'row'}}>
                         {getPlatformOS() !== 'linux' && 
                             <Tooltip title={t`Share`} leaveTouchDelay={100}>
-                                <IconButton icon={'share-variant'} onPress={() => shareText(text)} />
+                                {(props) => 
+                                    <IconButton {...props} icon={'share-variant'} onPress={() => shareText(text)} />
+                                }
                             </Tooltip>
                         }
                         <Tooltip title={t`Copy tags`} leaveTouchDelay={100}>
-                            <IconButton icon={'content-copy'} onPress={() => copyToClipboard(text)} />
+                            {(props) => 
+                                <IconButton {...props} icon={'content-copy'} onPress={() => copyToClipboard(text)} />
+                            }
+                            
                         </Tooltip>
                     </View>
                 </View>

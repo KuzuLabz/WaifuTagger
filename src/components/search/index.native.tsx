@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
-import { ScrollView, TextInputInstance, View } from "react-native";
-import { Divider, Searchbar } from "react-native-paper";
+import { useRef } from "react";
+import { TextInputInstance, View } from "react-native";
+import { List, Searchbar } from "react-native-paper";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
-import { List, ListItem } from "../common/list";
 import { SearchBarViewProps } from "./types";
 import { useAppTheme } from "../../providers/theme";
 
@@ -10,7 +9,6 @@ import { useAppTheme } from "../../providers/theme";
 export const SearchBarView = ({ query, placeholder, results = [], onQueryChange, onSelect }: SearchBarViewProps) => {
     const listRef = useRef<TextInputInstance>(null);
     const { colors } = useAppTheme();
-    const [barHeight, setBarHeight] = useState(1);
 
     const onSelection = (text: string) => {
         if (!listRef.current) return;
@@ -27,22 +25,32 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                 placeholder={placeholder}
                 placeholderTextColor={colors.onSurfaceVariant}
                 onChangeText={onQueryChange}
-                onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
-                style={{
-                    backgroundColor: colors.surfaceContainerHigh,
-                }}
             />
+            <View>
             {query.length > 0 && 
-                <Animated.View entering={FadeIn} exiting={FadeOut} style={{position: 'absolute', zIndex: 1, top: barHeight + 4, width: '100%'}}>
-                    <List style={{gap: 0}}>
-                        <ListItem title={query} onPress={() => onSelection(query)} mode="action" backgroundColor={colors.surfaceContainerHigh} disableHoverAnim />
-                        <Divider />
+                <Animated.View
+                    entering={FadeIn}
+                    exiting={FadeOut}
+                    style={{
+                        position: 'absolute',
+                        zIndex: 10,
+                        width: '98%',
+                        alignSelf: 'center',
+                        marginTop: 4,
+                    }}
+                >
+                    <Searchbar.Results>
+                        <List.Item 
+                            title={query} 
+                            onPress={() => onSelection(query)} 
+                        />
                         {results?.map((t, idx) => 
-                            <ListItem key={idx} title={t} backgroundColor={colors.surfaceContainerHigh} onPress={() => onSelection(t)} disableHoverAnim />
+                            <List.Item key={idx} title={t} onPress={() => onSelection(t)} />
                         )}
-                    </List>
+                    </Searchbar.Results>
                 </Animated.View>
             }
+            </View>
         </View>
     );
 };

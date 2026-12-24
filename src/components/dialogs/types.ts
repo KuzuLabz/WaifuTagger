@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { ButtonProps, DialogProps as PaperDialogProps } from "react-native-paper";
 
-export type DialogProps = Omit<PaperDialogProps, 'onDismiss'> & { 
+export type DialogProps = Omit<PaperDialogProps, 'onDismiss' | 'actions'> & { 
     title: string; 
     actions: {
         title: string; 

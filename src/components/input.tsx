@@ -59,14 +59,14 @@ export const UrlInput = ({ text, onTextChange }:{ text: string; onTextChange: (t
             <TextInput
                 id="input"
                 ref={inputRef}
-                mode="outlined"
+                variant="outlined"
                 label={t`Image URL`}
                 value={text}
                 {...({ onContextMenu: handleContextMenu } as any)}
                 onChangeText={onTextChange}
                 autoFocus={false}
-                right={
-                    text.length > 0 && <TextInput.Icon icon="close" onPress={() => onTextChange('')} />
+                endAccessory={
+                    (props) => text.length > 0 && <TextInput.Icon {...props} icon="close" onPress={() => onTextChange('')} />
                 }
                 onSubmitEditing={(e) => ImageController.fromUrl(e.nativeEvent.text)}
             />
