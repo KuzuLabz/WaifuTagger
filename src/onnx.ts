@@ -139,7 +139,8 @@ class SessionManager {
         } catch (e) {
             console.warn(e);
             await this.releaseSession();
-            sendToast({title: t`Model is too large for this device.`});
+            router.navigate({pathname: '(dialogs)/error', params: { title: 'Model failed to load.', error: `${e}`}});
+            // sendToast({title: t`Model is too large for this device.`});
             this.currentType = null;
             useModelsStore.setState({selected: null});
         }
