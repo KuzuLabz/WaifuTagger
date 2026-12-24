@@ -14,7 +14,6 @@ import ImageSelector from '../../components/imageSelector';
 import { LevelView } from '../../components/levelView';
 import TagText from '../../components/tagText';
 import ResultSection from '../../components/section';
-import Footer from '../../components/footer';
 import { router, Stack } from 'expo-router';
 import { ImageController } from '../../utils/selector';
 import { copyToClipboard } from '../../utils/utils';
@@ -96,7 +95,7 @@ const App = () => {
                             rank={tags?.rank}
                         />
                         <LevelView isLoading={isInferLoading} />
-                        {!isRankEnabled && <Divider bold />}
+                        {!isRankEnabled && <Divider />}
                         <View
                             style={{
                                 flexDirection: 'row',
@@ -145,7 +144,7 @@ const App = () => {
                             }}
                         >
                             <Button
-                                mode="contained-tonal"
+                                mode="tonal"
                                 onPress={() => runInference()}
                                 style={{ flexGrow: 1 }}
                                 disabled={(isRankEnabled && currentHash === image.hash) || !image.uri || isInferLoading}
