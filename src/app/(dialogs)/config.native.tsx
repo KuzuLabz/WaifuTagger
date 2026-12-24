@@ -15,6 +15,7 @@ import { List } from "../../components/common/list";
 import { useWindowWidthClass, WindowWidthClass } from "../../hooks/useWindowWidthClass";
 import { PaperSection } from "../../components/listSection";
 import { View } from "react-native";
+import { ThemedHost } from "../../components/common/host";
 
 const ConfigSheet = () => {
     const { t } = useLingui();
@@ -63,7 +64,7 @@ const ConfigSheet = () => {
                     {
                         title: t`Save`,
                         onPress: onSave,
-                        mode: 'contained'
+                        mode: 'filled'
                     },
                     {
                         title: t`Reset`,
@@ -104,7 +105,7 @@ const ConfigSheet = () => {
     }
 
     return(
-        <Host style={{ flex: 1 }} colorScheme={dark ? 'dark' : 'light'} seedColor={colors.primary}>
+        <ThemedHost style={{ flex: 1 }}>
             <BottomSheet isPresented={true} onDismiss={onClose} snapPoints={['full']} contentPadding={{left: 0, right: 0, bottom: 0}}>
                 <RNHostView>
                     <View style={{padding: 12}}>
@@ -138,7 +139,7 @@ const ConfigSheet = () => {
                     </View>
                 </RNHostView>
             </BottomSheet>
-        </Host>
+        </ThemedHost>
     );
 };
 

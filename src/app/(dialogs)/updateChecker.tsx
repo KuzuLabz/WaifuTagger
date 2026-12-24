@@ -13,6 +13,7 @@ import { ProgressBar } from "../../components/common/progressBar";
 import { Markdown } from "../../components/markdown";
 import { SideSheet } from "../../components/dialogs/sidesheet";
 import { useWindowWidthClass, WindowWidthClass } from "../../hooks/useWindowWidthClass";
+import { ThemedHost } from "../../components/common/host";
 
 const UpdateSideSheet = ({body, progress, onUpdate}: {body: string; progress: number | undefined; onUpdate: () => Promise<void>}) => {
     const { t } = useLingui();
@@ -38,7 +39,7 @@ const UpdateSideSheet = ({body, progress, onUpdate}: {body: string; progress: nu
                     title: t`Update`,
                     onPress: onUpdate,
                     disabled: progress > 0,
-                    mode: 'contained',
+                    mode: 'filled',
                 },
                 {
                     title: t`Skip`,
@@ -85,7 +86,7 @@ const UpdateDialog = () => {
     }
 
     return (
-        <Host style={{ flex: 1 }} colorScheme={dark ? 'dark' : 'light'} seedColor={colors.primary}>
+        <ThemedHost style={{ flex: 1 }} colorScheme={dark ? 'dark' : 'light'} seedColor={colors.primary}>
             <BottomSheet isPresented={isPresented} onDismiss={onDismiss} snapPoints={['full']}>
                 <Column spacing={12} modifiers={[weight(1)]}>
                     <Text textStyle={{...fonts.headlineMedium, color: colors.onSurface}}>{t`App Update`}</Text>
@@ -105,7 +106,7 @@ const UpdateDialog = () => {
                     <NativeButton label={t`Skip`} onPress={onDismiss} modifiers={[fillMaxWidth()]} variant="outlined" />
                 </Column>
             </BottomSheet>
-        </Host>
+        </ThemedHost>
     );
 };
 

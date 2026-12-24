@@ -9,6 +9,7 @@ import { Button, Column, Host, Text as NativeText, RNHostView, Row, ScrollView }
 import { useAppTheme } from "../providers/theme";
 import { BottomSheet } from "../components/common/bottomsheet";
 import { openBrowser } from "../utils/utils";
+import { ThemedHost } from "../components/common/host";
 
 const LibrarySheetContent = ({ library }: { library?: Library }) => {
     const { colors, fonts } = useAppTheme();
@@ -50,7 +51,7 @@ const LibrarySheetContent = ({ library }: { library?: Library }) => {
                         </Button>}
                         {library?.licenses?.[0]?.url &&
                             <RNHostView matchContents>
-                                <PaperButton mode="contained" onPress={() => openBrowser(library?.licenses[0].url)}>{t`View license`}</PaperButton>
+                                <PaperButton mode="filled" onPress={() => openBrowser(library?.licenses[0].url)}>{t`View license`}</PaperButton>
                             </RNHostView>
                         }
                     </Row>
@@ -141,7 +142,7 @@ const LicensesPage = () => {
                 renderItem={renderItem}
                 keyboardDismissMode="on-drag"
             />
-            <Host>
+            <ThemedHost>
                 <BottomSheet
                     isPresented={presented}
                     onDismiss={onDismiss}
@@ -149,7 +150,7 @@ const LicensesPage = () => {
                 >
                     <LibrarySheetContent library={selectedLib} />
                 </BottomSheet>
-            </Host>
+            </ThemedHost>
         </View>
     );
 };
