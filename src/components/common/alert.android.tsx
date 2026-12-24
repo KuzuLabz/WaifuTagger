@@ -2,6 +2,7 @@ import { Host } from '@expo/ui';
 import { AlertDialog, Text, TextButton } from '@expo/ui/jetpack-compose'
 import { useAppTheme } from '../../providers/theme';
 import { useLingui } from '@lingui/react/macro';
+import { ThemedHost } from './host';
 
 type AlertDialogProps = {
     visible: boolean;
@@ -17,18 +18,12 @@ export const NativeAlertDialog = ({ visible, title, message, confirmLabel, dismi
     const { t } = useLingui();
 
     return( visible &&
-        <Host>
+        <ThemedHost>
             <AlertDialog 
-                onDismissRequest={onDismiss} 
-                colors={{
-                    containerColor: colors.surfaceContainerHigh,
-                    iconContentColor: colors.secondary,
-                    textContentColor: colors.onSurfaceVariant,
-                    titleContentColor: colors.onSurface,
-                }}
+                onDismissRequest={onDismiss}
             >
                 <AlertDialog.Title>
-                    <Text>{title}</Text>
+                    <Text style={{fontFamily: 'Unbounded'}}>{title}</Text>
                 </AlertDialog.Title>
                 <AlertDialog.Text>
                     <Text>{message}</Text>
@@ -44,6 +39,6 @@ export const NativeAlertDialog = ({ visible, title, message, confirmLabel, dismi
                     </TextButton>
                 </AlertDialog.ConfirmButton>
             </AlertDialog>
-        </Host>
+        </ThemedHost>
     );
 };

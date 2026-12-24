@@ -8,15 +8,14 @@ import { weight } from '@expo/ui/jetpack-compose/modifiers';
 import { ListItem } from '../list';
 import { ListSwitchProps, NativeSwitchProps } from './types';
 import { ReactNode } from 'react';
+import { ThemedHost } from '../host';
 
 const Parent = ({children, isHosted}: {isHosted?: boolean; children: ReactNode}) =>  
             isHosted 
-            ? <Host matchContents>{children}</Host>
+            ? <ThemedHost matchContents>{children}</ThemedHost>
             : <>{children}</>;
 
 export const NativeSwitch = ({ label, value, hosted, onValueChange}:NativeSwitchProps) => {
-    const { colors } = useAppTheme();
-
     if (Platform.OS === 'ios') {
         return(
             <Parent>
@@ -31,14 +30,7 @@ export const NativeSwitch = ({ label, value, hosted, onValueChange}:NativeSwitch
                 {label && <Text modifiers={[weight(1)]}>{label}</Text>}
                 <Switch 
                     value={value} 
-                    onCheckedChange={onValueChange} 
-                    colors={{
-                        checkedTrackColor: colors.primary,
-                        checkedThumbColor: colors.onPrimary,
-                        uncheckedTrackColor: colors.surfaceContainerHighest,
-                        uncheckedThumbColor: colors.outline,
-                        uncheckedBorderColor: colors.outline
-                    }} 
+                    onCheckedChange={onValueChange}
                 />
             </Row>
         </Parent>

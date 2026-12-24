@@ -7,10 +7,11 @@ import { fillMaxWidth, weight } from '@expo/ui/jetpack-compose/modifiers';
 import { ReactNode } from 'react';
 import { ListSliderProps, NativeSliderProps } from './types';
 import { ListItem } from '../list';
+import { ThemedHost } from '../host';
 
 const Parent = ({children, isHosted}: {isHosted?: boolean; children: ReactNode}) =>  
             isHosted 
-            ? <Host matchContents={{vertical: true}}>{children}</Host>
+            ? <ThemedHost matchContents={{vertical: true}}>{children}</ThemedHost>
             : <>{children}</>;
 
 export const NativeSlider = ({ value, max, min, step, fractionDigits = 2, showValue = true, hosted, onValueChange }: NativeSliderProps) => {
