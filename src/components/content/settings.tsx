@@ -1,4 +1,4 @@
-import { Chip, ListSectionProps, List as PaperList, Text } from "react-native-paper";
+import { Chip, Text } from "react-native-paper";
 import { ListSwitch } from "../common/switch";
 import { Platform, View } from "react-native";
 import { useLingui } from "@lingui/react/macro";
