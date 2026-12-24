@@ -1,4 +1,4 @@
-import { Platform, View } from "react-native";
+import { ColorValue, Platform, View } from "react-native";
 import { useModelsStore } from "../store/models";
 import { useSettingsStore } from "../store/settings";
 import { router, Stack } from "expo-router";
@@ -16,7 +16,7 @@ import { ScrollViewStyled } from "../components/scrollview";
 import { WebThemeProvider } from "../providers/webTheme";
 import SessionManager from '../onnx';
 import { useModelWatch } from "../hooks/useModelWatch";
-import { ModelEntry, ModelKey, ModelListCatalog, SupportedModels, TagCategoryType, VariantType } from "../types";
+import { ModelEntry, ModelKey, SupportedModels, TagCategoryType, VariantType } from "../types";
 import { CATEGORY_COLORS, MODEL_CATALOG } from "../constants";
 import { useCategoryTitles } from "../hooks/translations/useCategoryTitles";
 import { ProgressBar } from "../components/common/progressBar";
@@ -27,7 +27,7 @@ import { List, ListItem } from "../components/common/list";
 import { PaperIcon } from "../components/common/icon/paperIcon";
 import { ButtonGroup } from "../components/common/buttonGroup";
 
-const ModelDescription = ({type, variant, fontSize, color}:  {type: SupportedModels, variant: VariantType, color: string; fontSize: number}) => {
+const ModelDescription = ({type, variant, fontSize, color}:  {type: SupportedModels, variant: VariantType, color: ColorValue; fontSize: number}) => {
     const { fonts, dark, colors } = useAppTheme();
     const { t } = useLingui();
     const categoryTitles = useCategoryTitles();
@@ -89,16 +89,14 @@ const ModelDescription = ({type, variant, fontSize, color}:  {type: SupportedMod
             </View>
             <View style={{flexDirection: 'row', gap: 8, paddingTop: 8}}>
                 <Chip 
-                    mode="outlined" 
-                    compact 
+                    mode="outlined"
                     icon={'link'} 
                     onPress={() => onOpenLink('mobileUrl')}
                 >
                     {t`Model`}
                 </Chip>
                 <Chip 
-                    mode="outlined" 
-                    compact 
+                    mode="outlined"
                     icon={'link'} 
                     onPress={() => onOpenLink('sourceUrl')}
                 >
@@ -197,7 +195,7 @@ const ModelItem = ({ type }: {type: SupportedModels}) => {
                         disabled={isDownloading} 
                         icon={isSelected ? 'check' : downloads[modelKey] ?  undefined : 'download-outline'} 
                         onPress={onModelAction}
-                        mode="contained-tonal"
+                        mode="tonal"
                         style={{flexGrow: 1}}
                     >
                         {!downloads[modelKey] ? t`Download` : isSelected ? t`Deselect` : t`Select`}

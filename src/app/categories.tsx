@@ -26,8 +26,8 @@ const CategoryOrderPage = () => {
             <PaperList.Item 
                 title={titleTranslations[item.category]} 
                 titleStyle={{textTransform: 'capitalize'}}
-                left={(props) => <PaperList.Icon icon={'drag'} {...props} />} 
-                right={(props) => <Sortable.Touchable {...props} onTap={() => toggleCategory(item.category)}><Checkbox status={item.enabled ? 'checked' : 'unchecked'} /></Sortable.Touchable>}
+                leading={<PaperList.Icon icon={'drag'} />} 
+                trailing={<Sortable.Touchable onTap={() => toggleCategory(item.category)}><Checkbox aria-label={`Enabled ${item.category} category`} status={item.enabled ? 'checked' : 'unchecked'} /></Sortable.Touchable>}
                 style={{ backgroundColor: colors.surfaceContainer, borderRadius: 20}} 
             />
         );
