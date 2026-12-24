@@ -12,15 +12,16 @@ type NativeAlertDialogProps = {
 export const NativeAlertDialog = ({ visible, title, message, confirmLabel, cancelLabel, onConfirm, onDismiss }: NativeAlertDialogProps) => {
 
     return (
-        <Dialog visible={visible}>
-            <Dialog.Title>{title}</Dialog.Title>
-            <Dialog.Content>
-                <Text>{message}</Text>
-            </Dialog.Content>
-            <Dialog.Actions>
-                <Button onPress={onDismiss}>{cancelLabel}</Button>
+        <Dialog 
+            visible={visible}
+            onDismiss={onDismiss}
+            title={title}
+            titleProps={{style: { fontFamily: 'Unbounded' }}}
+            content={message}
+            actions={[
+                <Button onPress={onDismiss}>{cancelLabel}</Button>,
                 <Button onPress={onConfirm}>{confirmLabel}</Button>
-            </Dialog.Actions>
-        </Dialog>
+            ]}
+        />
     );
 };
