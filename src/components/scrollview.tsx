@@ -1,6 +1,7 @@
 import { Platform, ScrollView, ScrollViewProps } from 'react-native';
 import { Ref } from 'react';
 import { useAppTheme } from '../providers/theme';
+import Animated from 'react-native-reanimated';
 
 export const ScrollViewStyled = (
 	props: ScrollViewProps & {
@@ -10,7 +11,7 @@ export const ScrollViewStyled = (
 ) => {
 	const { colors } = useAppTheme();
 	return (
-		<ScrollView
+		<Animated.ScrollView
 			{...props}
 			showsVerticalScrollIndicator={Platform.OS === 'web' ? true : false}
 			style={[
