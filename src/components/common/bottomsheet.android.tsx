@@ -58,7 +58,6 @@ function shouldSkipPartiallyExpanded(snapPoints: SnapPoint[] | undefined): boole
 export const BottomSheet = ({isPresented, showDragIndicator, contentPadding, snapPoints, modifiers, children, shouldDismissOnBackPress, onDismiss}: BottomSheetProps) => {
     const sheetRef = useRef<ModalBottomSheetRef>(null);
     const [mount, setMount] = useState(isPresented);
-    const { colors } = useAppTheme();
 
     useEffect(() => {
         if (isPresented) {
@@ -95,7 +94,6 @@ export const BottomSheet = ({isPresented, showDragIndicator, contentPadding, sna
             skipPartiallyExpanded={shouldSkipPartiallyExpanded(snapPoints)}
             properties={{ shouldDismissOnBackPress }}
             modifiers={modifiers}
-            containerColor={colors.surfaceContainerLow}
         >
             <Column modifiers={contentModifiers}>{children}</Column>
         </ModalBottomSheet>
