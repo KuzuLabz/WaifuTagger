@@ -5,7 +5,7 @@ import { dynamicActivate } from '../locale';
 import { ThemeProvider } from "../providers/theme";
 import { RootHeader } from "../components/header";
 import React, { useEffect, useState } from "react";
-import { Appearance, Platform } from "react-native";
+import { Platform } from "react-native";
 import { useFonts, RobotoFlex_400Regular } from '@expo-google-fonts/roboto-flex';
 import { syncDownloads, verifyModels } from "../utils/fs";
 import { useModelsStore } from "../store/models";
@@ -29,7 +29,11 @@ const dialogScreenOptions: NativeStackNavigationOptions = {
 };
 
 const RootLayout = () => {
-    const [fontsLoaded] = useFonts({ RobotoFlex_400Regular });
+    const [fontsLoaded] = useFonts({ 
+        RobotoFlex_400Regular,
+        'Unbounded': require('../../assets/fonts/Unbounded-Variable.ttf')
+     });
+
     const [langLoaded, setLangLoaded] = useState(false);
     useGlobalDrop();
     useClipboardMonitor();
@@ -110,6 +114,7 @@ const RootLayout = () => {
                         <Stack.Screen name="(dialogs)/config" options={{ presentation: 'transparentModal', animation: 'fade' }} />
                         <Stack.Screen name="(dialogs)/settings" options={dialogScreenOptions} />
                         <Stack.Screen name="(dialogs)/stats" options={dialogScreenOptions} />
+                        <Stack.Screen name="(dialogs)/error" options={{ presentation: 'transparentModal', animation: Platform.OS ==='web' ? undefined : 'fade' }} />
                         <Stack.Screen name="(dialogs)/tag" options={{ presentation: 'transparentModal', animation: Platform.OS ==='web' ? undefined : 'fade' }} />
                         <Stack.Screen name="(dialogs)/updateChecker" options={{ presentation: 'transparentModal', animation: DeviceInfoModule.isTablet ? 'none' : 'slide_from_bottom' }} />
                     </Stack>
