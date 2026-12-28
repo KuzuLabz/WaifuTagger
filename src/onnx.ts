@@ -15,6 +15,7 @@ import { router } from 'expo-router';
 import { getModelKey } from './utils/utils';
 import { sendToast } from './utils/toast';
 import { DeviceInfoModule } from 'react-native-nitro-device-info';
+import { verifyModel } from './utils/hash';
 
 function prepareImageBufferForONNX(
   pixelArray: Uint8Array,
@@ -94,6 +95,13 @@ class SessionManager {
     private currentType: SelectedModel = null;
     public tags: RawTags =  null;
 
+    async onError(error: any) {
+        await this.releaseSession();
+        router.navigate({pathname: '(dialogs)/error', params: { title: t`Failed to download model.`, error: `${error}`, reset: '1'}});
+        this.currentType = null;
+        useModelsStore.setState({selected: null});
+    }
+
     async loadModel(selected: SelectedModel, gpu: boolean = false) {
         if (selected === null) {
             return;
@@ -120,6 +128,11 @@ class SessionManager {
                 await this.releaseSession();
             }
 
+            const isValid = await verifyModel(selected, modelFile);
+            if (!isValid) {
+                return;
+            }
+
             // Load tags
             if (!tagFile.exists) {
                 await downloadTags(selected.type, store.modelsDir);
@@ -138,11 +151,7 @@ class SessionManager {
             useImageStore.setState({currentHash: undefined});
         } catch (e) {
             console.warn(e);
-            await this.releaseSession();
-            router.navigate({pathname: '(dialogs)/error', params: { title: 'Model failed to load.', error: `${e}`}});
-            // sendToast({title: t`Model is too large for this device.`});
-            this.currentType = null;
-            useModelsStore.setState({selected: null});
+            this.onError(e);
         }
     };
 
