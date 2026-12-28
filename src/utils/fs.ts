@@ -1,10 +1,11 @@
 import { Directory, File } from 'expo-file-system';
 import { createDownloadTask, completeHandler, getExistingDownloadTasks, setConfig } from '@kesha-antonov/react-native-background-downloader';
-import { getCurrentPlatform } from './platform';
 import { sendToast } from './toast';
 import { ModelKey, SupportedModels, VariantType } from '../types';
 import { MODEL_CATALOG } from '../constants';
 import { getAllModelKeys, getFromModelKey } from './utils';
+import { verifyModel } from './hash';
+import { t } from '@lingui/core/macro';
 
 export const downloadTags = async (type: SupportedModels, directory?: string) => {
     const tagsKey = `${type}:tags`;
@@ -26,7 +27,9 @@ export const downloadTags = async (type: SupportedModels, directory?: string) =>
     return tagsFile.uri;
 };
 
-export const downloadModel = async (type: SupportedModels, variant: VariantType, directory: string | null, onProgress: (progress: number) => void, onComplete: () => void) => {
+export const downloadModel = async (type: SupportedModels, variant: VariantType, directory: string | null, onProgress: (progress: number) => void, onComplete: () => void, onError: (title: string, message: string, errorCode?: number) => void) => {
+    const failTitle = t`Failed to download model.`;
+
     try {
         const modelKey = `${type}:${variant}` as ModelKey;
         const variantInfo = MODEL_CATALOG[type]['variants'][variant];
@@ -36,18 +39,16 @@ export const downloadModel = async (type: SupportedModels, variant: VariantType,
 
         const modelFile = new File(parentDir, variantInfo.filename);
 
-        if (getCurrentPlatform() === 'mobile') {
-            setConfig({
-                showNotificationsEnabled: true, 
-                notificationsGrouping: { 
-                    enabled: true, 
-                    mode: 'summaryOnly',
-                    texts: { 
-                        groupTitle: MODEL_CATALOG[type].name,
-                    } 
-                }
-            })
-        }
+        setConfig({
+            showNotificationsEnabled: true, 
+            notificationsGrouping: { 
+                enabled: true, 
+                mode: 'summaryOnly',
+                texts: { 
+                    groupTitle: MODEL_CATALOG[type].name,
+                } 
+            }
+        });
 
         downloadTags(type, parentDir.uri);
         const modelTask = createDownloadTask({
@@ -61,16 +62,38 @@ export const downloadModel = async (type: SupportedModels, variant: VariantType,
         }).progress(({ bytesTotal, bytesDownloaded }) => {
             onProgress(bytesDownloaded / bytesTotal)
         }).done(({ bytesDownloaded, bytesTotal, location }) => {
-            onComplete();
-            console.log(`Downloaded ${bytesDownloaded} to ${location}`);
-            completeHandler(modelKey);
+            void (async () => {
+                if (bytesDownloaded !== bytesTotal) {
+                    onError(
+                        failTitle,
+                        t`Failed to download all bytes: ${bytesDownloaded} / ${bytesTotal}`
+                    );
+                    parentDir.delete();
+                    return;
+                }
+
+                try {
+                    const isValid = await verifyModel({ type, variant }, modelFile.uri);
+                    if (!isValid) {
+                        onError(failTitle, t`The model may be corrupted or incomplete. Please try again.`, -1001);
+                        return;
+                    }
+
+                    onComplete();
+                    completeHandler(modelKey);
+                    console.log(`Downloaded ${bytesDownloaded} to ${location}`);
+                } catch (error) {
+                    onError(failTitle, String(error));
+                }
+            })();
         }).error(({ error, errorCode }) => {
-            sendToast({title: 'Failed to download model', preset: 'error'});
-            console.log('Download canceled due to error: ', { error, errorCode });
+            onError(failTitle, `${error}`, errorCode);
+            console.error('Download canceled due to error: ', { error, errorCode });
         });
         modelTask.start();
 
     } catch (e) {
+        onError(failTitle, String(e));
         console.warn(e);
     }
 };

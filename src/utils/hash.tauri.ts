@@ -23,6 +23,16 @@ const hammingDistanceHex = (hexA: string, hexB: string): number => {
   return distance;
 }
 
+// export const verifyModel = async (selected: SelectedModel, uri: string) => {
+//     const model = new File(uri);
+//     const currentHash = await model.digest('SHA-256');
+//     if (currentHash !== MODEL_CATALOG[selected.type].variants[selected.variant].sha256) {
+//         return false;
+//     }
+
+//     return true;
+// };
+
 /**
  * @platform desktop
  */
