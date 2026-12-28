@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/models.tsx:305
+#: src/app/models.tsx:116
 msgid "{recVariant} is recommended for your device."
 msgstr "推荐适用于您设备的版本为 {recVariant}。"
 
-#: src/components/tagText.tsx:325
+#: src/components/tagText.tsx:332
 msgid "{tagAmountText} Tags"
 msgstr "{tagAmountText} 个标签"
 
@@ -29,8 +29,8 @@ msgstr "<0>正在加载 <1>{modelName}...</1></0>"
 msgid "About"
 msgstr "关于"
 
-#: src/app/(dialogs)/updateChecker.tsx:31
-#: src/app/(dialogs)/updateChecker.tsx:91
+#: src/app/(dialogs)/updateChecker.tsx:32
+#: src/app/(dialogs)/updateChecker.tsx:92
 msgid "App Update"
 msgstr "应用更新"
 
@@ -47,7 +47,7 @@ msgid "Auto inference"
 msgstr "自动推理"
 
 #: src/app/(dialogs)/config.tsx:111
-#: src/components/common/alert.android.tsx:38
+#: src/components/common/alert.android.tsx:33
 msgid "Cancel"
 msgstr "取消"
 
@@ -60,7 +60,7 @@ msgstr "分类"
 msgid "Change model"
 msgstr "更换模型"
 
-#: src/app/models.tsx:275
+#: src/app/models.tsx:86
 msgid "Change model directory"
 msgstr "更改模型目录"
 
@@ -96,7 +96,11 @@ msgstr "已复制到剪贴板"
 msgid "Copy"
 msgstr "复制"
 
-#: src/components/tagText.tsx:333
+#: src/app/(dialogs)/error.tsx:27
+msgid "Copy error"
+msgstr "复制错误"
+
+#: src/components/tagText.tsx:342
 msgid "Copy tags"
 msgstr "复制标签"
 
@@ -116,23 +120,28 @@ msgstr "深色模式"
 msgid "Default"
 msgstr "默认"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Deselect"
 msgstr "取消选择"
 
+#: src/app/(dialogs)/error.tsx:31
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/app/(dialogs)/tag.tsx:32
+#: src/app/(dialogs)/tag.tsx:33
 msgid "Done"
 msgstr "完成"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Download"
 msgstr "下载"
 
 #: src/app/blacklist.tsx:27
 msgid "Enter tag..."
 msgstr "输入标签..."
+
+#: src/app/(dialogs)/error.tsx:23
+msgid "Error"
+msgstr "错误"
 
 #: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
@@ -154,13 +163,23 @@ msgstr "表现力调色板"
 msgid "Failed to delete {type}"
 msgstr "删除 {type} 失败"
 
+#: src/utils/fs.ts:69
+msgid "Failed to download all bytes: {bytesDownloaded} / {bytesTotal}"
+msgstr "未能下载全部字节：{bytesDownloaded} / {bytesTotal}"
+
 #: src/utils/fs.tauri.ts:49
 msgid "Failed to download model!"
 msgstr "模型下载失败！"
 
+#: src/onnx.ts:100
+#: src/utils/fs.ts:31
+#: src/utils/hash.ts:38
+msgid "Failed to download model."
+msgstr "下载模型失败。"
+
 #: src/onnx.tauri.ts:102
 #: src/onnx.tauri.ts:107
-#: src/onnx.ts:178
+#: src/onnx.ts:188
 msgid "Failed to inference!"
 msgstr "推理失败！"
 
@@ -222,10 +241,10 @@ msgstr "等级信息"
 msgid "Lvl."
 msgstr "Lv."
 
-#: src/app/(dialogs)/config.native.tsx:75
-#: src/app/(dialogs)/config.native.tsx:111
+#: src/app/(dialogs)/config.native.tsx:76
+#: src/app/(dialogs)/config.native.tsx:112
 #: src/app/(dialogs)/config.tsx:68
-#: src/app/(dialogs)/config.tsx:121
+#: src/app/(dialogs)/config.tsx:122
 msgid "Max tags"
 msgstr "最大标签数"
 
@@ -241,31 +260,31 @@ msgstr "内存"
 msgid "Meta"
 msgstr "元数据"
 
-#: src/app/(dialogs)/config.native.tsx:87
-#: src/app/(dialogs)/config.native.tsx:123
+#: src/app/(dialogs)/config.native.tsx:88
+#: src/app/(dialogs)/config.native.tsx:124
 #: src/app/(dialogs)/config.tsx:80
-#: src/app/(dialogs)/config.tsx:132
+#: src/app/(dialogs)/config.tsx:133
 msgid "Minimum thresholds"
 msgstr "最小阈值"
 
-#: src/app/models.tsx:97
+#: src/components/model.tsx:88
 msgid "Model"
 msgstr "模型"
 
 #: src/onnx.ts:142
-msgid "Model is too large for this device."
-msgstr "模型对于此设备来说过大。"
+#~ msgid "Model is too large for this device."
+#~ msgstr "模型对于此设备来说过大。"
 
-#: src/app/models.tsx:263
+#: src/app/models.tsx:74
 msgid "Model Manager"
 msgstr "模型管理器"
 
 #: src/onnx.tauri.ts:31
-#: src/onnx.ts:110
+#: src/onnx.ts:118
 msgid "Model not found!"
 msgstr "未找到模型！"
 
-#: src/app/(dialogs)/config.native.tsx:58
+#: src/app/(dialogs)/config.native.tsx:59
 #: src/app/(dialogs)/config.tsx:52
 #: src/app/(dialogs)/config.tsx:103
 msgid "Model Settings"
@@ -287,6 +306,10 @@ msgstr "单色"
 msgid "Neutral"
 msgstr "中性"
 
+#: src/components/model.tsx:229
+msgid "No free space available!"
+msgstr "没有可用的空闲空间！"
+
 #: src/components/section.tsx:97
 msgid "No Results"
 msgstr "无结果"
@@ -295,11 +318,11 @@ msgstr "无结果"
 msgid "No update available"
 msgstr "暂无可用更新"
 
-#: src/app/models.tsx:286
+#: src/app/models.tsx:97
 msgid "Open model directory"
 msgstr "打开模型目录"
 
-#: src/app/licenses.tsx:137
+#: src/app/licenses.tsx:138
 #: src/components/content/settings.tsx:330
 msgid "Open source licenses"
 msgstr "开源许可证"
@@ -312,7 +335,7 @@ msgstr "粘贴"
 msgid "Paste Image from Clipboard"
 msgstr "从剪贴板粘贴图片"
 
-#: src/app/models.tsx:270
+#: src/app/models.tsx:81
 msgid "Please download and select a model to get started!"
 msgstr "请先下载并选择一个模型以开始使用！"
 
@@ -324,7 +347,7 @@ msgstr "优先使用 GPU"
 msgid "Privacy policy"
 msgstr "隐私政策"
 
-#: src/app/(dialogs)/tag.tsx:36
+#: src/app/(dialogs)/tag.tsx:38
 msgid "Probability"
 msgstr "概率"
 
@@ -332,7 +355,7 @@ msgstr "概率"
 msgid "Processing image..."
 msgstr "正在处理图片..."
 
-#: src/components/tagText.tsx:160
+#: src/components/tagText.tsx:163
 msgid "Prompt"
 msgstr "提示词"
 
@@ -344,7 +367,7 @@ msgstr "彩虹"
 msgid "RAM - App usage"
 msgstr "内存 - 应用占用"
 
-#: src/app/(dialogs)/tag.tsx:42
+#: src/app/(dialogs)/tag.tsx:44
 msgid "Rank"
 msgstr "排名"
 
@@ -360,13 +383,13 @@ msgstr "分级"
 msgid "Reduced"
 msgstr "低"
 
-#: src/app/(dialogs)/config.native.tsx:69
+#: src/app/(dialogs)/config.native.tsx:70
 #: src/app/(dialogs)/config.tsx:63
 #: src/app/(dialogs)/config.tsx:106
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:78
+#: src/components/header.tsx:79
 msgid "Reset"
 msgstr "重置"
 
@@ -374,27 +397,27 @@ msgstr "重置"
 msgid "Reset progress?"
 msgstr "重置进度？"
 
-#: src/app/(app)/index.tsx:153
+#: src/app/(app)/index.tsx:158
 msgid "Run Inference"
 msgstr "运行推理"
 
-#: src/app/(dialogs)/config.native.tsx:64
+#: src/app/(dialogs)/config.native.tsx:65
 #: src/app/(dialogs)/config.tsx:58
 #: src/app/(dialogs)/config.tsx:115
 msgid "Save"
 msgstr "保存"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Select"
 msgstr "选择"
 
-#: src/app/(dialogs)/settings.native.tsx:15
+#: src/app/(dialogs)/settings.native.tsx:18
 #: src/app/(dialogs)/settings.tsx:26
 #: src/app/(dialogs)/settings.tsx:36
 msgid "Settings"
 msgstr "设置"
 
-#: src/components/tagText.tsx:329
+#: src/components/tagText.tsx:336
 msgid "Share"
 msgstr "分享"
 
@@ -406,12 +429,12 @@ msgstr "显示黑名单标签"
 msgid "Show explicit content"
 msgstr "显示色情或限制级内容"
 
-#: src/app/(dialogs)/updateChecker.tsx:44
-#: src/app/(dialogs)/updateChecker.tsx:105
+#: src/app/(dialogs)/updateChecker.tsx:45
+#: src/app/(dialogs)/updateChecker.tsx:106
 msgid "Skip"
 msgstr "跳过"
 
-#: src/app/models.tsx:105
+#: src/components/model.tsx:95
 msgid "Source"
 msgstr "来源"
 
@@ -419,7 +442,7 @@ msgstr "来源"
 msgid "Source code"
 msgstr "源代码"
 
-#: src/components/tagText.tsx:161
+#: src/components/tagText.tsx:164
 msgid "Space"
 msgstr "空格"
 
@@ -429,11 +452,11 @@ msgstr "空格"
 msgid "Statistics"
 msgstr "统计数据"
 
-#: src/app/models.tsx:291
+#: src/app/models.tsx:102
 msgid "Storage"
 msgstr "存储"
 
-#: src/components/tagText.tsx:164
+#: src/components/tagText.tsx:167
 msgid "Styled"
 msgstr "样式化"
 
@@ -442,13 +465,18 @@ msgstr "样式化"
 msgid "Tag blacklist"
 msgstr "标签黑名单"
 
-#: src/app/(dialogs)/tag.tsx:48
+#: src/app/(dialogs)/tag.tsx:50
 msgid "Tag count"
 msgstr "标签数量"
 
-#: src/components/tagText.tsx:164
+#: src/components/tagText.tsx:167
 msgid "Text"
 msgstr "文本"
+
+#: src/utils/fs.ts:78
+#: src/utils/hash.ts:39
+msgid "The model may be corrupted or incomplete. Please try again."
+msgstr "模型可能已损坏或不完整，请重试。"
 
 #: src/components/content/settings.tsx:300
 msgid "Theme"
@@ -474,16 +502,16 @@ msgstr "总推理次数"
 msgid "Trackers"
 msgstr "追踪器"
 
-#: src/components/tagText.tsx:162
+#: src/components/tagText.tsx:165
 msgid "Underscore"
 msgstr "下划线"
 
-#: src/app/models.tsx:295
+#: src/app/models.tsx:106
 msgid "Unknown"
 msgstr "未知"
 
-#: src/app/(dialogs)/updateChecker.tsx:38
-#: src/app/(dialogs)/updateChecker.tsx:104
+#: src/app/(dialogs)/updateChecker.tsx:39
+#: src/app/(dialogs)/updateChecker.tsx:105
 msgid "Update"
 msgstr "更新"
 
@@ -507,19 +535,19 @@ msgstr "版本"
 msgid "Vibrant"
 msgstr "鲜艳"
 
-#: src/app/licenses.tsx:53
+#: src/app/licenses.tsx:54
 msgid "View license"
 msgstr "查看许可证"
 
-#: src/app/(dialogs)/tag.tsx:64
+#: src/app/(dialogs)/tag.tsx:66
 msgid "View Wiki"
 msgstr "查看 Wiki"
 
-#: src/app/licenses.tsx:49
+#: src/app/licenses.tsx:50
 msgid "Website"
 msgstr "网站"
 
-#: src/app/(dialogs)/tag.tsx:60
+#: src/app/(dialogs)/tag.tsx:62
 msgid "Wiki - {label}"
 msgstr "Wiki - {label}"
 

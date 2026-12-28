@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/models.tsx:305
+#: src/app/models.tsx:116
 msgid "{recVariant} is recommended for your device."
 msgstr "{recVariant} est recommandé pour votre appareil."
 
-#: src/components/tagText.tsx:325
+#: src/components/tagText.tsx:332
 msgid "{tagAmountText} Tags"
 msgstr "{tagAmountText} tags"
 
@@ -29,8 +29,8 @@ msgstr "<0>Chargement de <1>{modelName}...</1></0>"
 msgid "About"
 msgstr "À propos"
 
-#: src/app/(dialogs)/updateChecker.tsx:31
-#: src/app/(dialogs)/updateChecker.tsx:91
+#: src/app/(dialogs)/updateChecker.tsx:32
+#: src/app/(dialogs)/updateChecker.tsx:92
 msgid "App Update"
 msgstr "Mise à jour de l'application"
 
@@ -47,7 +47,7 @@ msgid "Auto inference"
 msgstr "Inférence automatique"
 
 #: src/app/(dialogs)/config.tsx:111
-#: src/components/common/alert.android.tsx:38
+#: src/components/common/alert.android.tsx:33
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -60,7 +60,7 @@ msgstr "Catégories"
 msgid "Change model"
 msgstr "Changer de modèle"
 
-#: src/app/models.tsx:275
+#: src/app/models.tsx:86
 msgid "Change model directory"
 msgstr "Changer le dossier du modèle"
 
@@ -96,7 +96,11 @@ msgstr "Copié dans le presse-papiers"
 msgid "Copy"
 msgstr "Copier"
 
-#: src/components/tagText.tsx:333
+#: src/app/(dialogs)/error.tsx:27
+msgid "Copy error"
+msgstr "Copier l'erreur"
+
+#: src/components/tagText.tsx:342
 msgid "Copy tags"
 msgstr "Copier les tags"
 
@@ -116,23 +120,28 @@ msgstr "Mode sombre"
 msgid "Default"
 msgstr "Par défaut"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Deselect"
 msgstr "Désélectionner"
 
+#: src/app/(dialogs)/error.tsx:31
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/app/(dialogs)/tag.tsx:32
+#: src/app/(dialogs)/tag.tsx:33
 msgid "Done"
 msgstr "Terminé"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Download"
 msgstr "Télécharger"
 
 #: src/app/blacklist.tsx:27
 msgid "Enter tag..."
 msgstr "Saisir un tag..."
+
+#: src/app/(dialogs)/error.tsx:23
+msgid "Error"
+msgstr "Erreur"
 
 #: src/utils/selector/index.tauri.ts:93
 msgid "Error loading URL"
@@ -154,13 +163,23 @@ msgstr "Palette expressive"
 msgid "Failed to delete {type}"
 msgstr "Échec de la suppression de {type}"
 
+#: src/utils/fs.ts:69
+msgid "Failed to download all bytes: {bytesDownloaded} / {bytesTotal}"
+msgstr "Échec du téléchargement de tous les octets : {bytesDownloaded} / {bytesTotal}"
+
 #: src/utils/fs.tauri.ts:49
 msgid "Failed to download model!"
 msgstr "Échec du téléchargement du modèle !"
 
+#: src/onnx.ts:100
+#: src/utils/fs.ts:31
+#: src/utils/hash.ts:38
+msgid "Failed to download model."
+msgstr "Échec du téléchargement du modèle."
+
 #: src/onnx.tauri.ts:102
 #: src/onnx.tauri.ts:107
-#: src/onnx.ts:178
+#: src/onnx.ts:188
 msgid "Failed to inference!"
 msgstr "Échec de l'inférence !"
 
@@ -222,10 +241,10 @@ msgstr "Informations sur le niveau"
 msgid "Lvl."
 msgstr "Niv."
 
-#: src/app/(dialogs)/config.native.tsx:75
-#: src/app/(dialogs)/config.native.tsx:111
+#: src/app/(dialogs)/config.native.tsx:76
+#: src/app/(dialogs)/config.native.tsx:112
 #: src/app/(dialogs)/config.tsx:68
-#: src/app/(dialogs)/config.tsx:121
+#: src/app/(dialogs)/config.tsx:122
 msgid "Max tags"
 msgstr "Tags max"
 
@@ -241,31 +260,31 @@ msgstr "Mémoire"
 msgid "Meta"
 msgstr "Méta"
 
-#: src/app/(dialogs)/config.native.tsx:87
-#: src/app/(dialogs)/config.native.tsx:123
+#: src/app/(dialogs)/config.native.tsx:88
+#: src/app/(dialogs)/config.native.tsx:124
 #: src/app/(dialogs)/config.tsx:80
-#: src/app/(dialogs)/config.tsx:132
+#: src/app/(dialogs)/config.tsx:133
 msgid "Minimum thresholds"
 msgstr "Seuils minimaux"
 
-#: src/app/models.tsx:97
+#: src/components/model.tsx:88
 msgid "Model"
 msgstr "Modèle"
 
 #: src/onnx.ts:142
-msgid "Model is too large for this device."
-msgstr "Le modèle est trop volumineux pour cet appareil."
+#~ msgid "Model is too large for this device."
+#~ msgstr "Le modèle est trop volumineux pour cet appareil."
 
-#: src/app/models.tsx:263
+#: src/app/models.tsx:74
 msgid "Model Manager"
 msgstr "Gestionnaire de modèles"
 
 #: src/onnx.tauri.ts:31
-#: src/onnx.ts:110
+#: src/onnx.ts:118
 msgid "Model not found!"
 msgstr "Modèle introuvable !"
 
-#: src/app/(dialogs)/config.native.tsx:58
+#: src/app/(dialogs)/config.native.tsx:59
 #: src/app/(dialogs)/config.tsx:52
 #: src/app/(dialogs)/config.tsx:103
 msgid "Model Settings"
@@ -287,6 +306,10 @@ msgstr "Monochrome"
 msgid "Neutral"
 msgstr "Neutre"
 
+#: src/components/model.tsx:229
+msgid "No free space available!"
+msgstr "Aucun espace libre disponible !"
+
 #: src/components/section.tsx:97
 msgid "No Results"
 msgstr "Aucun résultat"
@@ -295,11 +318,11 @@ msgstr "Aucun résultat"
 msgid "No update available"
 msgstr "Aucune mise à jour disponible"
 
-#: src/app/models.tsx:286
+#: src/app/models.tsx:97
 msgid "Open model directory"
 msgstr "Ouvrir le dossier du modèle"
 
-#: src/app/licenses.tsx:137
+#: src/app/licenses.tsx:138
 #: src/components/content/settings.tsx:330
 msgid "Open source licenses"
 msgstr "Licences open source"
@@ -312,7 +335,7 @@ msgstr "Coller"
 msgid "Paste Image from Clipboard"
 msgstr "Coller l'image du presse-papiers"
 
-#: src/app/models.tsx:270
+#: src/app/models.tsx:81
 msgid "Please download and select a model to get started!"
 msgstr "Veuillez télécharger et sélectionner un modèle pour commencer !"
 
@@ -324,7 +347,7 @@ msgstr "Préférer le GPU"
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
-#: src/app/(dialogs)/tag.tsx:36
+#: src/app/(dialogs)/tag.tsx:38
 msgid "Probability"
 msgstr "Probabilité"
 
@@ -332,7 +355,7 @@ msgstr "Probabilité"
 msgid "Processing image..."
 msgstr "Traitement de l'image..."
 
-#: src/components/tagText.tsx:160
+#: src/components/tagText.tsx:163
 msgid "Prompt"
 msgstr "Prompt"
 
@@ -344,7 +367,7 @@ msgstr "Arc-en-ciel"
 msgid "RAM - App usage"
 msgstr "RAM - Utilisation par l'application"
 
-#: src/app/(dialogs)/tag.tsx:42
+#: src/app/(dialogs)/tag.tsx:44
 msgid "Rank"
 msgstr "Rang"
 
@@ -360,13 +383,13 @@ msgstr "Évaluation"
 msgid "Reduced"
 msgstr "Réduit"
 
-#: src/app/(dialogs)/config.native.tsx:69
+#: src/app/(dialogs)/config.native.tsx:70
 #: src/app/(dialogs)/config.tsx:63
 #: src/app/(dialogs)/config.tsx:106
 #: src/app/(dialogs)/stats.native.tsx:25
 #: src/app/(dialogs)/stats.tsx:47
 #: src/app/(dialogs)/stats.tsx:61
-#: src/components/header.tsx:78
+#: src/components/header.tsx:79
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -374,27 +397,27 @@ msgstr "Réinitialiser"
 msgid "Reset progress?"
 msgstr "Réinitialiser la progression ?"
 
-#: src/app/(app)/index.tsx:153
+#: src/app/(app)/index.tsx:158
 msgid "Run Inference"
 msgstr "Exécuter l'inférence"
 
-#: src/app/(dialogs)/config.native.tsx:64
+#: src/app/(dialogs)/config.native.tsx:65
 #: src/app/(dialogs)/config.tsx:58
 #: src/app/(dialogs)/config.tsx:115
 msgid "Save"
 msgstr "Enregistrer"
 
-#: src/app/models.tsx:203
+#: src/components/model.tsx:214
 msgid "Select"
 msgstr "Sélectionner"
 
-#: src/app/(dialogs)/settings.native.tsx:15
+#: src/app/(dialogs)/settings.native.tsx:18
 #: src/app/(dialogs)/settings.tsx:26
 #: src/app/(dialogs)/settings.tsx:36
 msgid "Settings"
 msgstr "Paramètres"
 
-#: src/components/tagText.tsx:329
+#: src/components/tagText.tsx:336
 msgid "Share"
 msgstr "Partager"
 
@@ -406,12 +429,12 @@ msgstr "Afficher les tags bloqués"
 msgid "Show explicit content"
 msgstr "Afficher le contenu explicite"
 
-#: src/app/(dialogs)/updateChecker.tsx:44
-#: src/app/(dialogs)/updateChecker.tsx:105
+#: src/app/(dialogs)/updateChecker.tsx:45
+#: src/app/(dialogs)/updateChecker.tsx:106
 msgid "Skip"
 msgstr "Passer"
 
-#: src/app/models.tsx:105
+#: src/components/model.tsx:95
 msgid "Source"
 msgstr "Source"
 
@@ -419,7 +442,7 @@ msgstr "Source"
 msgid "Source code"
 msgstr "Code source"
 
-#: src/components/tagText.tsx:161
+#: src/components/tagText.tsx:164
 msgid "Space"
 msgstr "Espace"
 
@@ -429,11 +452,11 @@ msgstr "Espace"
 msgid "Statistics"
 msgstr "Statistiques"
 
-#: src/app/models.tsx:291
+#: src/app/models.tsx:102
 msgid "Storage"
 msgstr "Stockage"
 
-#: src/components/tagText.tsx:164
+#: src/components/tagText.tsx:167
 msgid "Styled"
 msgstr "Stylisé"
 
@@ -442,13 +465,18 @@ msgstr "Stylisé"
 msgid "Tag blacklist"
 msgstr "Liste noire des tags"
 
-#: src/app/(dialogs)/tag.tsx:48
+#: src/app/(dialogs)/tag.tsx:50
 msgid "Tag count"
 msgstr "Nombre de tags"
 
-#: src/components/tagText.tsx:164
+#: src/components/tagText.tsx:167
 msgid "Text"
 msgstr "Texte"
+
+#: src/utils/fs.ts:78
+#: src/utils/hash.ts:39
+msgid "The model may be corrupted or incomplete. Please try again."
+msgstr "Le modèle est peut-être corrompu ou incomplet. Veuillez réessayer."
 
 #: src/components/content/settings.tsx:300
 msgid "Theme"
@@ -474,16 +502,16 @@ msgstr "Total des inférences"
 msgid "Trackers"
 msgstr "Suivis"
 
-#: src/components/tagText.tsx:162
+#: src/components/tagText.tsx:165
 msgid "Underscore"
 msgstr "Tiret bas"
 
-#: src/app/models.tsx:295
+#: src/app/models.tsx:106
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: src/app/(dialogs)/updateChecker.tsx:38
-#: src/app/(dialogs)/updateChecker.tsx:104
+#: src/app/(dialogs)/updateChecker.tsx:39
+#: src/app/(dialogs)/updateChecker.tsx:105
 msgid "Update"
 msgstr "Mettre à jour"
 
@@ -507,19 +535,19 @@ msgstr "Version"
 msgid "Vibrant"
 msgstr "Vibrant"
 
-#: src/app/licenses.tsx:53
+#: src/app/licenses.tsx:54
 msgid "View license"
 msgstr "Voir la licence"
 
-#: src/app/(dialogs)/tag.tsx:64
+#: src/app/(dialogs)/tag.tsx:66
 msgid "View Wiki"
 msgstr "Voir le Wiki"
 
-#: src/app/licenses.tsx:49
+#: src/app/licenses.tsx:50
 msgid "Website"
 msgstr "Site web"
 
-#: src/app/(dialogs)/tag.tsx:60
+#: src/app/(dialogs)/tag.tsx:62
 msgid "Wiki - {label}"
 msgstr "Wiki - {label}"
 
