@@ -58,7 +58,7 @@ const StatsDialog = () => {
             visible={true} 
             title={t`Statistics`} 
             scrollable 
-            actions={[{title: t`Reset`, onPress: onReset, autoDismiss: false}, {title: t`Done`}]}
+            actions={[{title: t`Reset`, onPress: onReset}, {title: t`Done`, autoDismiss: true}]}
             content={
                 <StatsContent />
             }

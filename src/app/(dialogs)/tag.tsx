@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Dialog } from "../../components/dialogs/dialog";
 import { Button } from "react-native-paper";
 import { BOORU_URL, KAOMOJIS } from "../../constants";
@@ -30,7 +30,7 @@ const TagDialog = () => {
 						? tag.label
 						: tag.label.replaceAll('_', ' ')
 					: tag.label}
-            actions={[{title: t`Done`}]}
+            actions={[{title: t`Done`, autoDismiss: true}]}
             content={
                 <View>
                     <List>
@@ -59,11 +59,11 @@ const TagDialog = () => {
                             openBrowser(`${BOORU_URL}/wiki_pages/${label}`, {
                                 toolbarColor: colors.surfaceContainer,
                                 showTitle: true,
-                            }, t`Wiki - ${label}`)
+                            }, t({ message: `Wiki - ${label}` }))
                         }
                         style={{marginTop: 6}}
                     >
-                        {t`View Wiki`}
+                        <Trans>View Wiki</Trans>
                     </Button>
                 </View>
             }
