@@ -16,12 +16,14 @@
             "QUINT8": {
                 "filename": "wd_convnext_tagger_v3_quint8_mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/wd-convnext-tagger-v3-mobile/resolve/main/wd-convnext-tagger-v3-quint8-mobile.onnx",
-                "size": "106 MB"
+                "size": 112,
+                "sha256": "5c2054b78896769d9218825b368103821359e757a9cb35543d6f7c5c292e74cb"
             },
             "FP16": {
                 "filename": "wd-convnext-tagger-v3-fp16-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/wd-convnext-tagger-v3-mobile/resolve/main/wd-convnext-tagger-v3-fp16-mobile.onnx",
-                "size": "188 MB"
+                "size": 199,
+                "sha256": "9742ac81bb34dfb88b3822932400ddd10e49849d01e74a9d8df91086464679ec"
             }
         }
     },
@@ -41,12 +43,14 @@
             "QUINT8": {
                 "filename": "wd-swinv2-tagger-v3-quint8-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/wd-swinv2-tagger-v3-onnx-mobile/resolve/main/wd-swinv2-tagger-v3-quint8-mobile.onnx",
-                "size": "167 MB"
+                "size": 171,
+                "sha256": "797a411136e9b46c21dbf79b354a071cfc39764ea02b9bdddefcd44fd4177702"
             },
             "FP16": {
                 "filename": "wd-swinv2-tagger-v3-fp16-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/wd-swinv2-tagger-v3-onnx-mobile/resolve/main/wd-swinv2-tagger-v3-fp16-mobile.onnx",
-                "size": "224 MB"
+                "size": 233,
+                "sha256": "0d894a0bb71df2ad2318c6d945fc40f8c3522f3d10b863fae4cdd30f39bc9c2a"
             }
         }
     },
@@ -66,12 +70,14 @@
             "QUINT8": {
                 "filename": "camie-tagger-v2-quint8-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/camie-tagger-v2-onnx-mobile/resolve/main/camie-tagger-v2-quint8-mobile.onnx",
-                "size": "196 MB"
+                "size": 207,
+                "sha256": "d3975e62f8995a629fde213988b188bffed0c5adb89897a5c1c35fcd72143b66"
             },
             "FP16": {
                 "filename": "camie-tagger-v2-fp16-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/camie-tagger-v2-onnx-mobile/resolve/main/camie-tagger-v2-fp16-mobile.onnx",
-                "size": "377 MB"
+                "size": 396,
+                "sha256": "a42e5c3a71b353452ad367ff6b8bf9b674309c62ea9ca0c2dcb3a9400870f194"
             }
         }
     },
@@ -98,12 +104,14 @@
             "QUINT8": {
                 "filename": "haruka-tagger-quint8-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/haruka-tagger-onnx-mobile/resolve/main/haruka-tagger-quint8-mobile.onnx",
-                "size": "200 MB"
+                "size": 211,
+                "sha256": "48c88fe4ed1f2c8d5cb1014527cee704e898ba5b50aa4762d6fcff347e8bd68c"
             },
             "FP16": {
                 "filename": "haruka-tagger-fp16-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/haruka-tagger-onnx-mobile/resolve/main/haruka-tagger-fp16-mobile.onnx",
-                "size": "386 MB"
+                "size": 406,
+                "sha256": "8fa4d2738d4bd4fcb2ce23d4b3b5eef8915728e3afec82ed152dbe896c5fcfec"
             }
         }
     },
@@ -130,12 +138,14 @@
             "QUINT8": {
                 "filename": "pixai-tagger-v1.0-quint8-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/pixai-tagger-v1.0-onnx-mobile/resolve/main/pixai-tagger-v1.0-quint8-mobile.onnx",
-                "size": "548 MB"
+                "size": 549,
+                "sha256": "d1f1617ba2743dafaafae031f70e9932df4fb1395d4664614b1dacd51228ca4a"
             },
             "FP16": {
                 "filename": "pixai-tagger-v1.0-fp16-mobile.onnx",
                 "url": "https://huggingface.co/Smashinfries/pixai-tagger-v1.0-onnx-mobile/resolve/main/pixai-tagger-v1.0-fp16-mobile.onnx",
-                "size": "993 MB"
+                "size": 994,
+                "sha256": "c37fe68c16519763dfa997ef77adbc08f3b3f09bd15daa340f52520bb75b9cec"
             }
         }
     }

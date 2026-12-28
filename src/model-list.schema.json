@@ -16,10 +16,11 @@
       "properties": {
         "filename": { "type": "string" },
         "url": { "type": "string", "format": "uri" },
-        "size": { "type": "string" },
-        "allowMobile": { "type": "boolean" }
+        "size": { "type": "number" },
+        "allowMobile": { "type": "boolean" },
+        "sha256": { "type": "string" }
       },
-      "required": ["filename", "url", "size"],
+      "required": ["filename", "url", "size", "sha256"],
       "additionalProperties": false
     },
     "model": {
