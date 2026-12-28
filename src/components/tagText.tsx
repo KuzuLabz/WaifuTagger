@@ -4,7 +4,7 @@ import { Platform, Pressable, TextStyle, View, ViewStyle } from 'react-native';
 import { useFormattedTags } from '../hooks/useFormattedText';
 import { InferenceTag, InferenceTags, TagCategories, TagCategoryType, TextFormat } from '../types';
 import { ReactNode, useEffect, useState } from 'react';
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useAppTheme } from '../providers/theme';
 import Animated, { SequencedTransition, useAnimatedStyle, useSharedValue, withRepeat, withTiming, } from 'react-native-reanimated';
 import { getPlatformOS } from '../utils/platform';
@@ -329,7 +329,7 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
                     }}
                 >
                     <View style={{paddingLeft: 10}}>
-                        <Text variant='labelLarge' style={{color: colors.onSurface}}>{t`${tagAmountText} Tags`}</Text>
+                        <Text variant='labelLarge' style={{color: colors.onSurface}}><Trans>{tagAmountText} Tags</Trans></Text>
                     </View>
                     <View style={{flexDirection: 'row'}}>
                         {getPlatformOS() !== 'linux' && 
