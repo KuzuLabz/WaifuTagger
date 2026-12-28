@@ -55,3 +55,6 @@ Feel free to send a PR to add a new model!
 - File name: "{model-name}-{quant}-mobile.onnx"
 
 For reference, checkout the [WaifuTagger Model Collection](https://huggingface.co/collections/Smashinfries/waifutagger-models). Most model repos in the collection should contain a python notebook.
+
+## License
+Copyright (C) 2026 KuzuLabz — Licensed under the GNU GPLv3.
