@@ -7,6 +7,7 @@ import { deleteModel, downloadModel, getDirectoryUri, moveModels, verifyModels }
 import { MAX_TAGS, MODEL_CATALOG } from '../constants';
 import { getModelKey } from '../utils/utils';
 import { ModelKey, SupportedModels, TagCategories, TagCategoryType, VariantType } from '../types';
+import { router } from 'expo-router';
 
 export type ThresholdSettings = Record<TagCategoryType, number>;
 
@@ -25,7 +26,12 @@ export type ModelsState =  {
 };
 
 type ModelsAction = {
-    download: (type: SupportedModels, variant: VariantType, onProgress: (val: number) => void, onComplete?: () => void) => Promise<void>;
+    download: (
+        type: SupportedModels, variant: VariantType, 
+        onProgress: (val: number) => void, 
+        onComplete?: () => void,
+        onError?: (title: string, message: string, errorCode?: number) => void
+    ) => Promise<void>;
     delete: (type: SupportedModels, variant: VariantType) => Promise<void>;
     changeDirectory: (onBeforeMove?: () => void) => Promise<void>;
     resetDirectory: () => Promise<void>;
@@ -73,25 +79,32 @@ export const useModelsStore = create<ModelsState & ModelsAction>()(
                     }}}));
                 }
             },
-            async download(type, variant, onProgress, onComplete) {
+            async download(type, variant, onProgress, onComplete, onError) {
                 const dir = get().modelsDir;
                 const key = getModelKey({type, variant});
-                await downloadModel(type, variant, dir, onProgress, () => {
-                    set((state) => ({ downloaded: {...state.downloaded, [key]: true} }));
-                    if (!get().settings[type]) {
-                        set(state => ({
-                            settings: { 
-                                ...state.settings,
-                                [type]: {
-                                    thresholds: getDefaultThresholds(type), 
-                                    maxTags: MAX_TAGS 
+                await downloadModel(type, variant, dir, 
+                    onProgress, 
+                    () => {
+                        set((state) => ({ downloaded: {...state.downloaded, [key]: true} }));
+                        if (!get().settings[type]) {
+                            set(state => ({
+                                settings: { 
+                                    ...state.settings,
+                                    [type]: {
+                                        thresholds: getDefaultThresholds(type), 
+                                        maxTags: MAX_TAGS 
+                                    }
                                 }
-                            }
-                        }));
+                            }));
+                        }
+                        onComplete?.();
+                    },
+                    (title, message, errorCode) => {
+                        onError(title, message, errorCode);
+                        get().delete(type, variant);
+                        console.log('Deleted corrupted model.');
                     }
-                    onComplete?.();
-                });
-                
+                );
             },
             async delete(type, variant) {
                 const key = getModelKey({type, variant});
