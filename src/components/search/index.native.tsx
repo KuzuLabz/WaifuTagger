@@ -40,7 +40,7 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                         marginTop: 4,
                     }}
                 >
-                    <Searchbar.Results>
+                    <Searchbar.Results style={{overflow: 'hidden'}}>
                         <List.Item 
                             title={query} 
                             onPress={() => onSelection(query)} 
