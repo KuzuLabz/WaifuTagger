@@ -25,6 +25,7 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                 placeholder={placeholder}
                 placeholderTextColor={colors.onSurfaceVariant}
                 onChangeText={onQueryChange}
+                autoCapitalize="none"
             />
             <View>
             {query.length > 0 && 
@@ -44,6 +45,7 @@ export const SearchBarView = ({ query, placeholder, results = [], onQueryChange,
                             title={query} 
                             onPress={() => onSelection(query)} 
                         />
+                        <List.Subheader>Results</List.Subheader>
                         {results?.map((t, idx) => 
                             <List.Item key={idx} title={t} onPress={() => onSelection(t)} />
                         )}
