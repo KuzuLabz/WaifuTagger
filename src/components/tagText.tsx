@@ -15,6 +15,9 @@ import { ButtonGroup } from './common/buttonGroup';
 import { useStatsStore } from '../store/stats';
 import { useCategoryTitles } from '../hooks/translations/useCategoryTitles';
 import { TagContextMenuTrigger } from './tagContext';
+import { useImageStore } from '../store/image';
+import { useShallow } from 'zustand/shallow';
+import Color from 'color';
 
 type CategoryConfig = {
     key: TagCategoryType;
@@ -261,6 +264,11 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
     const showBlacklisted = useSettingsStore(state => state.showBlTags);
     const rankEnabled = useStatsStore(state => state.isEnabled);
 
+    const { imageHash, currentHash } = useImageStore(useShallow((state) => ({
+        imageHash: state.image.hash,
+        currentHash: state.currentHash
+    })));
+
     const categoryKeys = Object.keys(formattedTags);
     const categories = Object.fromEntries(
         Object.keys(TagCategories).map(key => [
@@ -294,7 +302,7 @@ const TagText = ({ tags, totalTags, isLoading }: TagTextProps) => {
                 {isPlainText ? 
                     <PulseText
                         isLoading={isLoading}
-                        style={{ color: colors.onSurface }}
+                        style={{ color: (currentHash !== imageHash) && !isLoading ? Color(colors.onSurfaceVariant).alpha(0.4).rgb().string() : colors.onSurface, }}
                     >
                         {text}
                     </PulseText>
