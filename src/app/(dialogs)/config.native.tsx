@@ -14,7 +14,7 @@ import { List as PaperList } from "react-native-paper";
 import { List } from "../../components/common/list";
 import { useWindowWidthClass, WindowWidthClass } from "../../hooks/useWindowWidthClass";
 import { PaperSection } from "../../components/listSection";
-import { View } from "react-native";
+import { ScrollView } from "react-native";
 import { ThemedHost } from "../../components/common/host";
 
 const ConfigSheet = () => {
@@ -108,7 +108,7 @@ const ConfigSheet = () => {
         <ThemedHost style={{ flex: 1 }}>
             <BottomSheet isPresented={true} onDismiss={onClose} snapPoints={['full']} contentPadding={{left: 0, right: 0, bottom: 0}}>
                 <RNHostView>
-                    <View style={{padding: 12}}>
+                    <ScrollView nestedScrollEnabled contentContainerStyle={{padding: 12}}>
                             <PaperSection title={t`Max tags`}>
                                 <List>
                                     <ListSlider 
@@ -136,7 +136,7 @@ const ConfigSheet = () => {
                                     ))}
                                 </List>
                             </PaperSection>
-                    </View>
+                    </ScrollView>
                 </RNHostView>
             </BottomSheet>
         </ThemedHost>
