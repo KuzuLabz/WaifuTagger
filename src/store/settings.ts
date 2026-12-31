@@ -52,7 +52,7 @@ const initialState: SettingsState = {
         meta: false,
         year: false,
     },
-	autoInfer: false,
+	autoInfer: true,
 	copyTagsToClipboard: false,
 	lastOpenedDir: '',
     autoUpdate: true,
